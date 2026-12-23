@@ -1,0 +1,20 @@
+# secrets and runtime state
+state/
+.env
+.env.*
+!.env.example
+# working notes, never published
+dalaman/
+# build output
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+# large data and media
+data-besar/
+*.sqlite
+*.zip
+*.safetensors
+*.mp4
+*.wav
