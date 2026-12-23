@@ -58,3 +58,10 @@ One process loads the foundation once and serves every adapter:
 - `GET /skor/healthz`: foundation hash and the list of loaded adapters.
 
 No redirect, no HTML in front of it, and no proxy that cuts requests at 100 seconds: a batch takes minutes.
+
+## A GPU run
+
+`kaggle/tolak.py hantar <name> <payload> --jam <limit>` pushes one private kernel: one file in (a `.py`, or a `.pyz` archive with its data), one folder out.
+`kaggle/kernel.py` prepares the pinned kit and runs the payload with `KIT` (kit checkout), `BASE` (training weights; the tokenizer is next to it),
+`KELUAR` (output folder) and `HAD_SAAT` (seconds left). The kernel source, payload included, stays under 1 MB. `tuai` downloads the folder and books the measured hours.
+Step size, precision and batch sizes are in `config/latihan.json` `training`; the reasons are in `docs/decisions/0001-training-place-and-step-size.md`.

@@ -1,0 +1,56 @@
+{
+ "machine": "16 vCPU lab server",
+ "cpus": 4,
+ "measured_at": "2026-12-23T23:41:00Z",
+ "train_seconds_per_step": 115.84,
+ "train_step": {"pairs": 16, "tokens": 261, "note": "one optimiser update on the lab server; seconds per pair times pairs"},
+ "score_seconds_per_text": 24.76,
+ "score_text": {"tokens": 512, "cpus": 2, "note": "the kit's adapterexec, one text at a time, the longest text a node can send"},
+ "lab_cpu": {
+  "train": [
+   {"tokens": 133, "s_per_pair": 4.53},
+   {"tokens": 261, "s_per_pair": 7.24}
+  ],
+  "train_memory_gb": 6.2,
+  "score": [
+   {"tokens": 150, "s_per_text": 6.48, "same_bits": true},
+   {"tokens": 250, "s_per_text": 10.92, "same_bits": true},
+   {"tokens": 512, "s_per_text": 24.76, "same_bits": true}
+  ],
+  "score_memory_gb": 3.0,
+  "score_load_s": 36,
+  "note": "training and scoring ran at the same time in two containers of the shared server"
+ },
+ "kaggle_gpu": {
+  "measured_at": "2026-12-23T23:52:00Z",
+  "gpu": "Tesla T4",
+  "gpus": 2,
+  "torch": "2.8.0+cu126",
+  "setup_s": 64.4,
+  "train": [
+   {"precision": "fp16", "checkpointing": 0, "micro": 4, "tokens": 133, "s_per_pair": 0.0669, "memory_gb": 5.7},
+   {"precision": "fp16", "checkpointing": 0, "micro": 4, "tokens": 261, "s_per_pair": 0.1178, "memory_gb": 8.5},
+   {"precision": "fp16", "checkpointing": 0, "micro": 4, "tokens": 512, "out_of_memory": true},
+   {"precision": "fp16", "checkpointing": 0, "micro": 8, "tokens": 133, "s_per_pair": 0.0504, "memory_gb": 8.3},
+   {"precision": "fp16", "checkpointing": 0, "micro": 8, "tokens": 261, "s_per_pair": 0.1126, "memory_gb": 13.8},
+   {"precision": "fp16", "checkpointing": 0, "micro": 8, "tokens": 512, "out_of_memory": true},
+   {"precision": "fp16", "checkpointing": 0, "micro": 1, "tokens": 133, "s_per_pair": 0.287, "memory_gb": 3.7},
+   {"precision": "fp16", "checkpointing": 0, "micro": 1, "tokens": 261, "s_per_pair": 0.2819, "memory_gb": 4.5},
+   {"precision": "fp16", "checkpointing": 0, "micro": 1, "tokens": 512, "s_per_pair": 0.3235, "memory_gb": 6.4},
+   {"precision": "fp16", "checkpointing": 0, "micro": 16, "tokens": 133, "s_per_pair": 0.0479, "memory_gb": 13.4},
+   {"precision": "fp16", "checkpointing": 0, "micro": 16, "tokens": 261, "out_of_memory": true},
+   {"precision": "fp16", "checkpointing": 1, "micro": 4, "tokens": 261, "s_per_pair": 0.1745, "memory_gb": 2.2},
+   {"precision": "fp16", "checkpointing": 1, "micro": 8, "tokens": 512, "s_per_pair": 0.3985, "memory_gb": 3.4},
+   {"precision": "bf16", "checkpointing": 0, "micro": 4, "tokens": 261, "s_per_pair": 0.4067, "memory_gb": 8.6}
+  ],
+  "score": [
+   {"micro": 16, "tokens": 133, "s_per_text": 0.0105},
+   {"micro": 16, "tokens": 261, "s_per_text": 0.0234},
+   {"micro": 16, "tokens": 512, "s_per_text": 0.0571}
+  ],
+  "two_gpus_at_once": [
+   {"precision": "fp16", "checkpointing": 0, "micro": 4, "tokens": 261, "s_per_pair": 0.1273, "memory_gb": 8.5},
+   {"precision": "fp16", "checkpointing": 0, "micro": 4, "tokens": 261, "s_per_pair": 0.1214, "memory_gb": 8.5}
+  ]
+ }
+}
