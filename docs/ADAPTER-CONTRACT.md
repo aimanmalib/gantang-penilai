@@ -1,0 +1,60 @@
+# Adapter contract
+
+What an adapter is, how it is trained and checked here, and what the scoring server must answer. Values live in `config/latihan.json`.
+
+## What the node scores
+
+One text per answer, cut to 512 tokens, end of the answer first:
+
+    ### Task:
+    <question, first 400 characters>
+
+    ### Reference:
+    <reference answer, first 700 characters>
+
+    ### Answer:
+    <the answer being judged>
+
+The reward is `logit[1] - logit[0]`. An adapter wins a pair when it scores the better answer strictly above the worse one.
+The kit's own renderer builds this text; this repository does not reimplement it.
+
+## The package
+
+`lora-v2` safetensors, class `judgment`, rank 1 to 16 (8 here), attention query and value, plus the two-class head. Built by the kit at the commit
+named in `config/latihan.json`, checked with `adapterbuild lora --score`. The registered hash is Keccak-256 of the bytes downloaded from the public URL.
+The training record inside the package says where the data came from: pairs computed by code in this repository.
+
+## Training pairs
+
+- `prompt`, `truth`, `chosen`, `rejected`. Numbers, units, dates and yes/no decisions are computed by code; no language model writes a row.
+- A second path, which does not import the first, computes the same value. Rows where the two disagree are dropped.
+- `rejected` carries exactly one named error and code proves that it is wrong. `chosen` is worded differently from `truth` in at least half of the rows.
+- At least 12 templates and 3,000 pairs for a family. Test pairs come from templates that training never sees.
+- The kit's own dataset check must pass (`python -m float_runtime.train_adapter --check-data`).
+- No row from the evaluation pool, ours or anyone's, and no question from the node is used.
+
+## Local gate before registering
+
+On 300 held-out pairs, compare the adapter with its opponent: the adapter that is active on the family, or the foundation when there is none.
+Draw 30 pairs 2,000 times (fixed seed). The share of draws where the adapter wins at least 2 more pairs than the opponent must be 0.7 or higher.
+A family where the foundation already reaches 0.95 is skipped. These pairs are easier than the hidden ones, and every record says so.
+
+## Registration
+
+- `registerWasm(bytes32 hash, string url, string FAMILY, address fee, string runnableUrl)` on the family name, never on `<FAMILY>_GENERAL`.
+- Dry run first, intent record on disk before sending, one sender at a time.
+- Two per window, windows at least 3 hours apart. Send the second one only after the node has finished checking the first endpoint, or after 30 minutes: one batch of 30 long texts takes about 14 minutes on 2 CPUs, and both share one queue.
+- The node first asks the runnable URL for 30 texts (15 public pairs) and needs 70 % in the right order. Then it downloads the package,
+  repeats the scores bit for bit, and runs 30 hidden pairs against the opponent. The adapter must win at least 2 more.
+
+## Scoring server
+
+One process loads the foundation once and serves every adapter:
+
+- `POST /skor/<slug>` with `{"batch":[{"tokens":[...]}], "foundation_hash", "adapter_hash", "tokenizer_hash", "input_root"}`.
+  Reply: `{"results":[{"score": <f32 bits as uint32>}], ...}` in order, plus the identity that was actually used. Same bits as the kit's `adapterexec`.
+- 400 without a `batch` array, at most 100 items and 1 MiB. Requests wait in one queue. A full queue answers 503, never a partial result.
+- `GET /adapter/<slug>-v<n>.safetensors`: immutable bytes. A new version is a new name.
+- `GET /skor/healthz`: foundation hash and the list of loaded adapters.
+
+No redirect, no HTML in front of it, and no proxy that cuts requests at 100 seconds: a batch takes minutes.

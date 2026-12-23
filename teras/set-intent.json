@@ -1,0 +1,397 @@
+{
+ "note": "Three intent sets that never overlap. M+R = our miners answer; K = we contribute evaluation rows; A = we train evaluators. 'intent' is the canonical id used to register a miner; 'family' is the parent name used by adapters.",
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents",
+ "read_at": "2026-12-23T18:44Z",
+ "M": [
+  {
+   "family": "INVOICE_LEDGER_RECONCILE",
+   "intent": "INVOICE_LEDGER_RECONCILE_GENERAL"
+  },
+  {
+   "family": "FX_NOW_EUR",
+   "intent": "FX_NOW_EUR"
+  },
+  {
+   "family": "FX_NOW_CAD",
+   "intent": "FX_NOW_CAD"
+  },
+  {
+   "family": "FX_NOW_SEK",
+   "intent": "FX_NOW_SEK"
+  },
+  {
+   "family": "CURRENCY_EXCHANGE_CONVERT",
+   "intent": "CURRENCY_EXCHANGE_CONVERT"
+  },
+  {
+   "family": "DNS_RECORD_LOOKUP",
+   "intent": "DNS_RECORD_LOOKUP_GENERAL"
+  },
+  {
+   "family": "PURCHASE_ORDER_VERIFY",
+   "intent": "PURCHASE_ORDER_VERIFY_GENERAL"
+  },
+  {
+   "family": "CODE_PATCH_VERIFY",
+   "intent": "CODE_PATCH_VERIFY_GENERAL"
+  },
+  {
+   "family": "REGRESSION_VERIFY",
+   "intent": "REGRESSION_VERIFY_GENERAL"
+  },
+  {
+   "family": "DATACENTER_TELEMETRY_VERIFY",
+   "intent": "DATACENTER_TELEMETRY_VERIFY_GENERAL"
+  },
+  {
+   "family": "SHIPMENT_DELAY_RISK",
+   "intent": "SHIPMENT_DELAY_RISK_GENERAL"
+  },
+  {
+   "family": "WASH_TRADING_DETECTION",
+   "intent": "WASH_TRADING_DETECTION_GENERAL"
+  },
+  {
+   "family": "SSL_VERIFICATION_CERT",
+   "intent": "SSL_VERIFICATION_CERT"
+  },
+  {
+   "family": "CORPORATE_REGISTRY_LOOKUP",
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+  },
+  {
+   "family": "TOKEN_TOTAL_SUPPLY_VERIFY",
+   "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL"
+  },
+  {
+   "family": "SANCTIONS_SCREENING_MATCH",
+   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL"
+  },
+  {
+   "family": "WEATHER_FORECAST",
+   "intent": "WEATHER_FORECAST_GENERAL"
+  },
+  {
+   "family": "WEATHER_CHECK_TEMPERATURE",
+   "intent": "WEATHER_CHECK_TEMPERATURE"
+  },
+  {
+   "family": "VALIDATOR_PERFORMANCE_VERIFY",
+   "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL"
+  },
+  {
+   "family": "IP_GEOLOCATION",
+   "intent": "IP_GEOLOCATION_GENERAL"
+  },
+  {
+   "family": "DOCUMENT_AUTHENTICITY",
+   "intent": "DOCUMENT_AUTHENTICITY_GENERAL"
+  },
+  {
+   "family": "CROSS_CHAIN_STATE_VERIFY",
+   "intent": "CROSS_CHAIN_STATE_VERIFY_GENERAL"
+  },
+  {
+   "family": "PRODUCT_AUTHENTICITY",
+   "intent": "PRODUCT_AUTHENTICITY_GENERAL"
+  },
+  {
+   "family": "CRYPTO_YIELD_RATE",
+   "intent": "CRYPTO_YIELD_RATE_GENERAL"
+  },
+  {
+   "family": "PLAGIARISM_DETECTION",
+   "intent": "PLAGIARISM_DETECTION_GENERAL"
+  },
+  {
+   "family": "FARE_RULE_VERIFY",
+   "intent": "FARE_RULE_VERIFY_GENERAL"
+  },
+  {
+   "family": "WAREHOUSE_INVENTORY",
+   "intent": "WAREHOUSE_INVENTORY_GENERAL"
+  },
+  {
+   "family": "VULNERABILITY_TRIAGE",
+   "intent": "VULNERABILITY_TRIAGE_GENERAL"
+  },
+  {
+   "family": "CVE_LOOKUP_CVSS",
+   "intent": "CVE_LOOKUP_CVSS"
+  },
+  {
+   "family": "SECURITY_REVIEW",
+   "intent": "SECURITY_REVIEW_GENERAL"
+  },
+  {
+   "family": "VENDOR_VERIFY",
+   "intent": "VENDOR_VERIFY_GENERAL"
+  },
+  {
+   "family": "B2B_IDENTITY_ENRICHMENT",
+   "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL"
+  },
+  {
+   "family": "ACADEMIC_SEARCH",
+   "intent": "ACADEMIC_SEARCH_GENERAL"
+  },
+  {
+   "family": "MACRO_ECONOMIC_INDICATOR",
+   "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL"
+  },
+  {
+   "family": "ASSET_RESERVE_ATTESTATION",
+   "intent": "ASSET_RESERVE_ATTESTATION_GENERAL"
+  },
+  {
+   "family": "DELIVERY_WINDOW_VERIFY",
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL"
+  },
+  {
+   "family": "GAS_PRICE",
+   "intent": "GAS_PRICE_GENERAL"
+  },
+  {
+   "family": "GRID_POWER_PRICE",
+   "intent": "GRID_POWER_PRICE_GENERAL"
+  },
+  {
+   "family": "REGULATORY_FILING_MONITOR",
+   "intent": "REGULATORY_FILING_MONITOR_GENERAL"
+  },
+  {
+   "family": "LIQUIDITY_DEPTH_VERIFY",
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL"
+  },
+  {
+   "family": "EMAIL_SECURITY",
+   "intent": "EMAIL_SECURITY_GENERAL"
+  },
+  {
+   "family": "MINING_HASHPRICE_VERIFY",
+   "intent": "MINING_HASHPRICE_VERIFY_GENERAL"
+  },
+  {
+   "family": "WALLET_BALANCE_CHECK",
+   "intent": "WALLET_BALANCE_CHECK_GENERAL"
+  },
+  {
+   "family": "PAYMENT_METHOD_VERIFY",
+   "intent": "PAYMENT_METHOD_VERIFY_GENERAL"
+  },
+  {
+   "family": "SLA_COMPLIANCE",
+   "intent": "SLA_COMPLIANCE_GENERAL"
+  },
+  {
+   "family": "RETURN_POLICY_VERIFY",
+   "intent": "RETURN_POLICY_VERIFY_GENERAL"
+  },
+  {
+   "family": "TVL_LOOKUP",
+   "intent": "TVL_LOOKUP_GENERAL"
+  },
+  {
+   "family": "TRAVEL_DISRUPTION",
+   "intent": "TRAVEL_DISRUPTION_GENERAL"
+  },
+  {
+   "family": "URL_SAFE",
+   "intent": "URL_SAFE_GENERAL"
+  },
+  {
+   "family": "URL_SCAN_VERDICT",
+   "intent": "URL_SCAN_VERDICT"
+  },
+  {
+   "family": "ONCHAIN_TX_LOOKUP",
+   "intent": "ONCHAIN_TX_LOOKUP_GENERAL"
+  },
+  {
+   "family": "CRYPTO_TRANSFER_VERIFY",
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL"
+  },
+  {
+   "family": "SERVER_UPTIME_MONITOR",
+   "intent": "SERVER_UPTIME_MONITOR_GENERAL"
+  },
+  {
+   "family": "API_HEALTH_CHECK",
+   "intent": "API_HEALTH_CHECK_GENERAL"
+  },
+  {
+   "family": "THREAT_IP_REPUTATION",
+   "intent": "THREAT_IP_REPUTATION_GENERAL"
+  },
+  {
+   "family": "THREAT_INTELLIGENCE_INDICATOR",
+   "intent": "THREAT_INTELLIGENCE_INDICATOR"
+  }
+ ],
+ "R": [
+  {
+   "family": "STORM_ALERT",
+   "intent": "STORM_ALERT_GENERAL"
+  },
+  {
+   "family": "LIVE_PORT_CONGESTION",
+   "intent": "LIVE_PORT_CONGESTION_GENERAL"
+  },
+  {
+   "family": "ONCHAIN_METRIC_VERIFY",
+   "intent": "ONCHAIN_METRIC_VERIFY_GENERAL"
+  },
+  {
+   "family": "MALWARE_DETECTION_HASH",
+   "intent": "MALWARE_DETECTION_HASH"
+  },
+  {
+   "family": "TRANSACTION_RISK",
+   "intent": "TRANSACTION_RISK_GENERAL"
+  },
+  {
+   "family": "ROUTE_ETA",
+   "intent": "ROUTE_ETA_GENERAL"
+  },
+  {
+   "family": "SMART_CONTRACT_AUDIT",
+   "intent": "SMART_CONTRACT_AUDIT_GENERAL"
+  },
+  {
+   "family": "VESSEL_TELEMETRY_VERIFY",
+   "intent": "VESSEL_TELEMETRY_VERIFY_GENERAL"
+  }
+ ],
+ "K": [
+  {
+   "family": "FACT_CHECK",
+   "intent": "FACT_CHECK_GENERAL"
+  },
+  {
+   "family": "QUESTION_ANSWERING",
+   "intent": "QUESTION_ANSWERING_GENERAL"
+  },
+  {
+   "family": "WEATHER_FORECAST_VERIFY",
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL"
+  },
+  {
+   "family": "GAME_RESULT",
+   "intent": "GAME_RESULT_GENERAL"
+  },
+  {
+   "family": "TEXT_SUMMARIZATION",
+   "intent": "TEXT_SUMMARIZATION_GENERAL"
+  },
+  {
+   "family": "EVENT_OUTCOME_RESOLUTION",
+   "intent": "EVENT_OUTCOME_RESOLUTION_GENERAL"
+  },
+  {
+   "family": "FINANCIAL_DATA",
+   "intent": "FINANCIAL_DATA_GENERAL"
+  },
+  {
+   "family": "RESEARCH_QUERY",
+   "intent": "RESEARCH_QUERY_GENERAL"
+  },
+  {
+   "family": "TEXT_CLASSIFICATION",
+   "intent": "TEXT_CLASSIFICATION_GENERAL"
+  },
+  {
+   "family": "CONTENT_EXTRACTION",
+   "intent": "CONTENT_EXTRACTION_GENERAL"
+  },
+  {
+   "family": "LOAN_INTEREST_RATE_QUOTE",
+   "intent": "LOAN_INTEREST_RATE_QUOTE_GENERAL"
+  },
+  {
+   "family": "ENTITY_EXTRACTION",
+   "intent": "ENTITY_EXTRACTION_GENERAL"
+  },
+  {
+   "family": "SENSOR_TELEMETRY_VERIFY",
+   "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL"
+  },
+  {
+   "family": "AIR_QUALITY_INDEX",
+   "intent": "AIR_QUALITY_INDEX_GENERAL"
+  },
+  {
+   "family": "KEYWORD_EXTRACTION",
+   "intent": "KEYWORD_EXTRACTION_GENERAL"
+  },
+  {
+   "family": "CONTENT_VERIFICATION",
+   "intent": "CONTENT_VERIFICATION_GENERAL"
+  },
+  {
+   "family": "OPTIMAL_EXECUTION_ROUTE",
+   "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL"
+  },
+  {
+   "family": "LIVE_SHELF_PRICE",
+   "intent": "LIVE_SHELF_PRICE_GENERAL"
+  }
+ ],
+ "A": [
+  {
+   "family": "CREDIT_SCORE_VERIFY",
+   "intent": "CREDIT_SCORE_VERIFY_GENERAL"
+  },
+  {
+   "family": "SHIP_RATE_ETA",
+   "intent": "SHIP_RATE_ETA_GENERAL"
+  },
+  {
+   "family": "CARRIER_SERVICEABILITY",
+   "intent": "CARRIER_SERVICEABILITY_GENERAL"
+  },
+  {
+   "family": "TRAVEL_TRANSIT_LOCK",
+   "intent": "TRAVEL_TRANSIT_LOCK_GENERAL"
+  },
+  {
+   "family": "COMMERCE_PURCHASE_VERIFY",
+   "intent": "COMMERCE_PURCHASE_VERIFY_GENERAL"
+  },
+  {
+   "family": "FLIGHT_AVAILABILITY",
+   "intent": "FLIGHT_AVAILABILITY_GENERAL"
+  },
+  {
+   "family": "HOTEL_AVAILABILITY",
+   "intent": "HOTEL_AVAILABILITY_GENERAL"
+  },
+  {
+   "family": "CLOUD_RESOURCE_USAGE",
+   "intent": "CLOUD_RESOURCE_USAGE_GENERAL"
+  },
+  {
+   "family": "FRAUD_DETECTION",
+   "intent": "FRAUD_DETECTION_GENERAL"
+  },
+  {
+   "family": "SEMANTIC_SIMILARITY",
+   "intent": "SEMANTIC_SIMILARITY_GENERAL"
+  },
+  {
+   "family": "TASK_COMPLETION",
+   "intent": "TASK_COMPLETION_GENERAL"
+  },
+  {
+   "family": "AGENT_TASK",
+   "intent": "AGENT_TASK_GENERAL"
+  },
+  {
+   "family": "PORT_SCAN_AUDIT",
+   "intent": "PORT_SCAN_AUDIT_GENERAL"
+  },
+  {
+   "family": "SOCIAL_BOT_DETECTION",
+   "intent": "SOCIAL_BOT_DETECTION_GENERAL"
+  }
+ ]
+}
