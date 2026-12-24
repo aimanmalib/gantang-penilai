@@ -176,3 +176,42 @@ def test_source_carries_the_payload_and_compiles(door, payload):
     exec(compile(text, "kernel.py", "exec"), scope)
     assert scope["PARAMS"]["args"] == ["--x"] and scope["PARAMS"]["kit_commit"] == door.config["kit"]["commit"]
     assert tolak.base64.b64decode(scope["PARAMS"]["payload"]) == payload.read_bytes()
+
+
+def test_an_earlier_kernel_of_ours_can_be_read(door, account, payload):
+    door.push(NAME + "-dua", payload, 0.3, [], True, earlier=NAME)
+    assert account.pushed[0]["kernelDataSources"] == [f"someone/{NAME}"] and "'earlier': 'gantang-latih-uji'" in account.pushed[0]["text"]
+    account.kernels[f"someone/{NAME}-dua"]["status"] = "COMPLETE"
+    push(door, payload)
+    assert account.pushed[1]["kernelDataSources"] == []
+
+
+@pytest.mark.parametrize("earlier", ["other-entry", NAME])
+def test_only_another_kernel_of_ours_is_read(door, account, payload, earlier):
+    with pytest.raises(tolak.Refused):
+        door.push(NAME, payload, 0.3, [], True, earlier=earlier)
+    assert not account.pushed
+
+
+def test_every_page_of_the_output_is_collected(door, account, payload, tmp_path):
+    push(door, payload)
+    finished(account, [], "[]")
+    pages = {None: {"files": [{"fileName": "a", "url": "u"}], "log": "[]", "nextPageToken": "2"}, "2": {"files": [{"fileName": "b", "url": "u"}]}}
+    door.api = lambda method, body: pages[body.get("pageToken")] if method == "ListKernelSessionOutput" else account(method, body)
+    assert door.collect(NAME, tmp_path / "out", lambda url: b"x")["files"] == ["a", "b"]
+
+
+def test_the_kernel_finds_the_earlier_output(tmp_path):
+    scope = {"__name__": "kernel"}
+    exec(compile((ROOT / "kaggle" / "kernel.py").read_text(), "kernel.py", "exec"), scope)
+    with pytest.raises(RuntimeError):
+        scope["earlier"](tmp_path)
+    (tmp_path / "x" / "keluar").mkdir(parents=True)
+    (tmp_path / "x" / "keluar" / "kernel.json").write_text("{}")
+    assert scope["earlier"](tmp_path) == str(tmp_path / "x" / "keluar")
+
+
+def test_words_after_two_dashes_go_to_the_payload(monkeypatch, payload, capsys):
+    monkeypatch.setattr(tolak.Door, "push", lambda self, *a: {"got": [str(x) for x in a]})
+    assert tolak.main(["hantar", NAME, str(payload), "--jam", "0.2", "--dari", "gantang-latih-a", "--hidup", "--", "run", "x", "--steps", "3"]) == 0
+    assert json.loads(capsys.readouterr().out)["got"] == [NAME, str(payload), "0.2", "['run', 'x', '--steps', '3']", "True", "gantang-latih-a"]

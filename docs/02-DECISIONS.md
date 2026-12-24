@@ -66,3 +66,23 @@ the generator with the one in `rekod/data.json`, so a changed generator without 
 
 1,500 steps of 16 pairs would repeat 3,000 pairs eight times. With 12,000 pairs each is seen twice. The kinds of question are the ones the families ask, in simpler form, so the
 family runs start from a judge that already compares amounts, dates, durations, shares, counts and verdicts.
+
+## D14. Our own training loop around the kit's parts
+
+The kit's trainer works in epochs, cannot go on after a crash, cannot start from another adapter and picks bf16 on a T4, which decision 0001 rejects. Model, text, tokenizer,
+reward and loss still come from the kit; `penilai/latih.py` decides which pairs form a step and when to save. Way back: the kit's `train_adapter` reads the same pairs.
+
+## D15. Scores in full precision, checked by the engine
+
+Training uses fp16, the 300 held-out pairs are scored in fp32. On two trial packages the largest difference to the node's engine over 30 texts was 0.000034, so
+the limit is 0.001. It is there to catch a package that is not the model that was judged.
+
+## D16. The package check takes the class from the node
+
+`adapterbuild lora` refuses most of our families, because the list of intents compiled into the kit is older than they are. The kit prefers a loaded classification
+over that list, but its command has no option to load one. `pelayan/semak` calls the same `CheckLoRA` after loading `rekod/kelas.json`, the node's own answer (`ukur/kelas.py`).
+A package of another class than the node's is still refused. Way back: use `adapterbuild` once its list knows the families.
+
+## D17. A later kernel reads the output of an earlier one
+
+The shared start is 3 MB and does not fit into a kernel source of 1 MB. `tolak.py hantar --dari <name>` mounts the output of one of our own kernels, so no data set is uploaded.

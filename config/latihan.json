@@ -18,6 +18,14 @@
     "lora_rank": 8,
     "lora_alpha": 16,
     "seed": 42,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "dropout": 0.1,
+    "warmup_share": 0.06,
+    "clip_norm": 1.0,
+    "checkpoint_steps": 50,
+    "reserve_seconds": 150,
+    "score_batch": 16,
     "max_hours_per_adapter": 3,
     "gpu_hours_total_max": 8,
     "place": {"shared_start": "kaggle-gpu", "family": "kaggle-gpu"}
@@ -37,7 +45,8 @@
     "question_chars": 400, "shared_start_pairs": 12000,
     "writing": {"record_share": 0.2, "right_copies_reference": 0.3, "wrong_copies_reference": 0.45},
     "reference_chars": 700, "attempts_factor": 3, "seed": 20261224, "value_kinds": ["number", "unit", "date", "yes_no"]},
-  "gate": {"draws": 2000, "sample": 30, "margin_pairs": 2, "probability_min": 0.7, "skip_if_base_at_least": 0.95, "seed": 20261224},
+  "gate": {"draws": 2000, "sample": 30, "margin_pairs": 2, "probability_min": 0.7, "skip_if_base_at_least": 0.95, "seed": 20261224,
+    "engine_texts": 30, "engine_tolerance": 0.001},
   "registration": {
     "network": "ethereum-sepolia",
     "chain_id": 11155111,
@@ -46,7 +55,8 @@
     "gap_hours_min": 3,
     "closes_at": "2026-12-29T12:00:00+08:00",
     "stop_after_first_losses": 3,
-    "attempts_max": 14
+    "attempts_max": 14,
+    "public_url": "https://gantang.aimanmalib.com"
   },
   "families": [
     {"name": "HOTEL_AVAILABILITY", "slug": "hotel-availability", "wave": 1, "active": true},

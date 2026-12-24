@@ -35,3 +35,12 @@
 - Questions are read only up to the 400th character now, as the node cuts them there.
 - Reading a sample by eye found what no check saw: for one passenger, a wrong total was the fare multiplied by itself. It was wrong, as it should be, but absurd. A test now
   walks the cases of every kind of question and refuses wrong amounts far out of proportion.
+
+## 24 December 2026: training, scoring, export
+
+- `penilai/latih.py` trains, `penilai/nilai.py` scores, `penilai/eksport.py` makes the package and its record. The same code ran in two short GPU trials (0.11 hours together):
+  60 steps of the shared start and 20 steps for each of three families. The second trial continued from the first one's output and repeated its scores exactly.
+- One step of 16 pairs took 1.2 seconds, because the texts are shorter than the 261 tokens of the plan.
+- Two trial packages went through the whole export with the node's engine: 30 texts each, largest difference 0.000034, no win changed. They are trials and will not be registered.
+- That export found what the stand-ins in the tests could not: the kit's checker does not know most of our families. See decision D16.
+- `kaggle/tolak.py` put words after `--` in the wrong place when options stood before them. It now takes them off first. It also reads every page of a kernel's output.

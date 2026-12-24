@@ -26,6 +26,8 @@ LIMITS = [
     ("gate", "margin_pairs", operator.ge, 2),
     ("gate", "probability_min", operator.ge, 0.7),
     ("gate", "skip_if_base_at_least", operator.le, 0.95),
+    ("gate", "engine_texts", operator.ge, 30),
+    ("gate", "engine_tolerance", operator.le, 0.001),
     ("registration", "chain_id", operator.eq, 11155111),
     ("registration", "batch", operator.le, 2),
     ("registration", "gap_hours_min", operator.ge, 3),

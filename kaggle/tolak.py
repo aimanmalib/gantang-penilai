@@ -1,7 +1,7 @@
 """The only door to Kaggle: private GPU kernels named `<prefix>*`, never more than eight hours in total.
 
   python3 kaggle/tolak.py jam                                       hours used, weekly quota left, GPU kernels running
-  python3 kaggle/tolak.py hantar <name> <payload> --jam 0.3 [--hidup] [-- args]   without --hidup nothing is pushed
+  python3 kaggle/tolak.py hantar <name> <payload> --jam 0.3 [--dari <earlier name>] [--hidup] [-- args]   without --hidup nothing is pushed
   python3 kaggle/tolak.py tuai <name> --ke <folder>                 status; when finished, download and book the hours
 
 The account is shared with other projects. A push is refused while any other GPU kernel of the account runs or its state
@@ -118,10 +118,13 @@ class Door:
         q = self.api("GetAcceleratorQuotaStatistics", {}).get("gpuQuota") or {}
         return (seconds(q.get("totalTimeAllowed")) - seconds(q.get("timeUsed")) - seconds(q.get("timeReserved"))) / 3600
 
-    def check(self, name: str, hours: float) -> str:
+    def check(self, name: str, hours: float, earlier: str | None = None) -> str:
         """Every rule, before anything is sent. Returns the kernel reference."""
-        if not re.fullmatch(re.escape(self.kaggle["name_prefix"]) + r"[a-z0-9]+(-[a-z0-9]+)*", name):
-            raise Refused(f"{name}: a kernel name starts with {self.kaggle['name_prefix']}")
+        for given in filter(None, (name, earlier)):
+            if not re.fullmatch(re.escape(self.kaggle["name_prefix"]) + r"[a-z0-9]+(-[a-z0-9]+)*", given):
+                raise Refused(f"{given}: a kernel name starts with {self.kaggle['name_prefix']}")
+        if earlier == name:
+            raise Refused(f"{name}: a kernel cannot read its own output, choose another name")
         if not hours > 0:
             raise Refused("the time limit must be positive")
         used = self.ledger.hours()
@@ -136,13 +139,13 @@ class Door:
             raise Refused(f"the weekly quota has {left:.2f} h left, {hours:.2f} h asked")
         return listed[0]["ref"].partition("/")[0] + "/" + name
 
-    def source(self, payload: pathlib.Path, hours: float, args: list[str]) -> str:
+    def source(self, payload: pathlib.Path, hours: float, args: list[str], earlier: str | None = None) -> str:
         kit, k = self.config["kit"], self.kaggle
         params = {
             "kit_repo": kit["repo"], "kit_commit": kit["commit"], "foundation_repo": kit["foundation_repo"],
             "foundation_release": kit["foundation_release"], "foundation_sha256": kit["foundation_sha256"],
             "torch": k["torch"], "torch_index": k["torch_index"], "seconds": int(hours * 3600), "closing_seconds": k["closing_seconds"],
-            "args": args, "payload_name": payload.name, "payload": base64.b64encode(payload.read_bytes()).decode()}
+            "args": args, "earlier": earlier, "payload_name": payload.name, "payload": base64.b64encode(payload.read_bytes()).decode()}
         template = (ROOT / "kaggle" / "kernel.py").read_text()
         if template.count("\nPARAMS = {}\n") != 1:
             raise Refused("kernel.py has no PARAMS line to fill")
@@ -151,17 +154,19 @@ class Door:
             raise Refused(f"the kernel source is {len(text.encode())} bytes, limit {k['source_bytes_max']}")
         return text
 
-    def push(self, name: str, payload: pathlib.Path, hours: float, args: list[str], live: bool) -> dict:
+    def push(self, name: str, payload: pathlib.Path, hours: float, args: list[str], live: bool, earlier: str | None = None) -> dict:
         self.state.mkdir(parents=True, exist_ok=True)
         with (self.state / "gpu.lock").open("w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            text, ref = self.source(payload, hours, args), self.check(name, hours)
+            text, ref = self.source(payload, hours, args, earlier), self.check(name, hours, earlier)
             if not live:
                 return {"dry": True, "kernel": ref, "hours": hours, "bytes": len(text.encode())}
             run = f"{name}@{self.clock().strftime('%Y%m%dT%H%M%SZ')}"
             self.ledger.add(event="reserve", run=run, kernel=ref, hours=hours, payload=payload.name)
+            user = ref.partition("/")[0]
             try:
                 reply = self.api("SaveKernel", {
+                    "kernelDataSources": [f"{user}/{earlier}"] if earlier else [],
                     "slug": ref, "newTitle": name, "text": text, "language": "python", "kernelType": "script", "isPrivate": True,
                     "enableGpu": True, "enableTpu": False, "enableInternet": True, "machineShape": self.kaggle["accelerator"],
                     "sessionTimeoutSeconds": int(hours * 3600)})
@@ -189,10 +194,14 @@ class Door:
         if status not in FINISHED:
             return {"run": run, "status": status}
         out = self.api("ListKernelSessionOutput", who)
+        files, page = list(out.get("files") or []), out.get("nextPageToken")
+        while page:
+            more = self.api("ListKernelSessionOutput", {**who, "pageToken": page})
+            files, page = files + list(more.get("files") or []), more.get("nextPageToken")
         folder.mkdir(parents=True, exist_ok=True)
         root = folder.resolve()
         names = []
-        for f in out.get("files") or []:
+        for f in files:
             target = (root / f["fileName"]).resolve()
             if not target.is_relative_to(root):
                 raise RuntimeError(f"output name leaves the folder: {f['fileName']}")
@@ -230,19 +239,22 @@ def main(argv: list[str]) -> int:
     push.add_argument("name")
     push.add_argument("payload", type=pathlib.Path)
     push.add_argument("--jam", type=float, required=True, help="time limit in hours, reserved in full")
+    push.add_argument("--dari", help="earlier kernel of ours whose output the payload reads (env MASUK)")
     push.add_argument("--hidup", action="store_true", help="really push")
-    push.add_argument("args", nargs="*")
     collect = sub.add_parser("tuai")
     collect.add_argument("name")
     collect.add_argument("--ke", type=pathlib.Path, required=True)
-    a = parser.parse_args(argv)
+    # argparse gives words after `--` to the wrong place when options stand before them, so they are taken off first.
+    cut = argv.index("--") if "--" in argv else len(argv)
+    ours, for_payload = argv[:cut], argv[cut + 1:]
+    a = parser.parse_args(ours)
     door = Door(json.loads((ROOT / "config" / "latihan.json").read_text()), ROOT / "state")
     try:
         if a.action == "jam":
             result = {"used_h": round(door.ledger.hours(), 3), "limit_h": door.max_hours, "weekly_quota_left_h": round(door.quota_left(), 2),
                       "running": door.running_gpu(door.kernels())}
         elif a.action == "hantar":
-            result = door.push(a.name, a.payload, a.jam, a.args, a.hidup)
+            result = door.push(a.name, a.payload, a.jam, for_payload, a.hidup, a.dari)
         else:
             result = door.collect(a.name, a.ke, fetch_url)
     except Refused as e:

@@ -21,7 +21,7 @@ The kit's own renderer builds this text; this repository does not reimplement it
 ## The package
 
 `lora-v2` safetensors, class `judgment`, rank 1 to 16 (8 here), attention query and value, plus the two-class head. Built by the kit at the commit
-named in `config/latihan.json`, checked with `adapterbuild lora --score`. The registered hash is Keccak-256 of the bytes downloaded from the public URL.
+named in `config/latihan.json`, checked as `adapterbuild lora --score` does (`pelayan/semak`, decision D16). The registered hash is Keccak-256 of the bytes downloaded from the public URL.
 The training record inside the package says where the data came from: pairs computed by code in this repository.
 
 ## Training pairs
@@ -65,6 +65,32 @@ What it cannot see: a value from the question that is repeated next to the wrong
 The kit trains a word-counting probe on the answers alone. A unit, date format or phrase that only wrong answers use gives them away, so every form must
 appear in right answers too. The kit's warnings count as failures here. Run it on the lab server for a full set.
 
+## Training
+
+    uv run python -m penilai.latih pack latih.pyz
+    python3 kaggle/tolak.py hantar gantang-latih-<name> latih.pyz --jam <limit> [--dari <earlier kernel>] --hidup -- run <slug>...
+
+One session trains the shared start on one GPU while the other scores the foundation on every family; then the families train, one on each GPU, from the shared start.
+A family where the foundation already reaches `gate.skip_if_base_at_least` is skipped. Every part leaves `<slug>/step-<n>/adapter`, `run.json` and, for a family,
+`base.json` and `scores.json`. `session.json` names the state of every part.
+
+- A checkpoint is written every `training.checkpoint_steps` steps. A step depends only on its number and the weights before it, so a run that goes on after a crash
+  ends with the same weights as one that was never cut.
+- When time runs out the last step is saved and `finished` is false. That checkpoint can be exported, or continued by a new kernel that names the old one with `--dari`.
+- A checkpoint of other data, another start or other settings is refused, never mixed in.
+- `--shared-steps` and `--family-steps` shorten a trial. The record shows the steps, and a shortened start cannot be continued as a full one.
+
+`scripts/gate-torch.sh` tests this with real torch on a tiny model.
+
+## Export
+
+    bash ukur/eksport.sh <session output> <slug>:<version>...
+
+It runs on a machine with the kit, writes `<slug>-v<n>.safetensors` and `<slug>-v<n>.json` (the record for `rekod/adapter/`) and registers nothing. The training record in the
+package says where the data came from. The engine the node runs scores `gate.engine_texts` of the held-out texts again; a difference above `gate.engine_tolerance` fails the adapter.
+The record is written for a failing adapter too: read `verdict`. Any class but `judgment` is refused. When an adapter is active on the family, score it with
+`python -m penilai.nilai score <package> <slug> …` and pass that sheet with `--active`: it is then the opponent.
+
 ## Local gate before registering
 
 On 300 held-out pairs, compare the adapter with its opponent: the adapter that is active on the family, or the foundation when there is none.
@@ -102,5 +128,5 @@ No redirect, no HTML in front of it, and no proxy that cuts requests at 100 seco
 
 `kaggle/tolak.py hantar <name> <payload> --jam <limit>` pushes one private kernel: one file in (a `.py`, or a `.pyz` archive with its data), one folder out.
 `kaggle/kernel.py` prepares the pinned kit and runs the payload with `KIT` (kit checkout), `BASE` (training weights; the tokenizer is next to it),
-`KELUAR` (output folder) and `HAD_SAAT` (seconds left). The kernel source, payload included, stays under 1 MB. `tuai` downloads the folder and books the measured hours.
+`KELUAR` (output folder), `HAD_SAAT` (seconds left) and `MASUK` (output of the kernel named with `--dari`). The kernel source, payload included, stays under 1 MB. `tuai` downloads the folder and books the measured hours.
 Step size, precision and batch sizes are in `config/latihan.json` `training`; the reasons are in `docs/decisions/0001-training-place-and-step-size.md`.

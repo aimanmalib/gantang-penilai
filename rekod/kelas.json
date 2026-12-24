@@ -1,0 +1,20 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents",
+ "read_at": "2026-12-24T21:52Z",
+ "classes": {
+  "AGENT_TASK": "judgment",
+  "CARRIER_SERVICEABILITY": "judgment",
+  "CLOUD_RESOURCE_USAGE": "judgment",
+  "COMMERCE_PURCHASE_VERIFY": "judgment",
+  "CREDIT_SCORE_VERIFY": "judgment",
+  "FLIGHT_AVAILABILITY": "judgment",
+  "FRAUD_DETECTION": "judgment",
+  "HOTEL_AVAILABILITY": "judgment",
+  "PORT_SCAN_AUDIT": "judgment",
+  "SEMANTIC_SIMILARITY": "judgment",
+  "SHIP_RATE_ETA": "judgment",
+  "SOCIAL_BOT_DETECTION": "judgment",
+  "TASK_COMPLETION": "judgment",
+  "TRAVEL_TRANSIT_LOCK": "judgment"
+ }
+}
