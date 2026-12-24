@@ -1,0 +1,37 @@
+# Example templates for the tests.
+phrases:
+  fits:
+    "yes": ["it fits"]
+    "no": ["it does not fit"]
+train:
+  - id: s01
+    prompt: "A backup is {each_gb} GB and we keep {copies} copies on a disk of {disk_gb} GB. The job starts {start} and runs {days} days. Total, fit and end date?"
+  - id: s02
+    prompt: "A backup is {each_gb} GB and we keep {copies} copies on a disk of {disk_gb} GB. Start: {start}, length {days} days. Does it fit, and when is the end?"
+  - id: s03
+    prompt: "A backup is {each_gb} GB and we keep {copies} copies on a disk of {disk_gb} GB. It begins on {start} and takes {days} days; give the size and the last day."
+  - id: s04
+    prompt: "Each of {copies} backup copies takes {each_gb} GB; the disk holds {disk_gb} GB. The job starts {start} and runs {days} days. Total, fit and end date?"
+  - id: s05
+    prompt: "Each of {copies} backup copies takes {each_gb} GB; the disk holds {disk_gb} GB. Start: {start}, length {days} days. Does it fit, and when is the end?"
+  - id: s06
+    prompt: "Each of {copies} backup copies takes {each_gb} GB; the disk holds {disk_gb} GB. It begins on {start} and takes {days} days; give the size and the last day."
+  - id: s07
+    prompt: "Disk size {disk_gb} GB, copy size {each_gb} GB, copies kept {copies}. The job starts {start} and runs {days} days. Total, fit and end date?"
+  - id: s08
+    prompt: "Disk size {disk_gb} GB, copy size {each_gb} GB, copies kept {copies}. Start: {start}, length {days} days. Does it fit, and when is the end?"
+  - id: s09
+    prompt: "Disk size {disk_gb} GB, copy size {each_gb} GB, copies kept {copies}. It begins on {start} and takes {days} days; give the size and the last day."
+  - id: s10
+    prompt: "We store {copies} snapshots of {each_gb} GB each on {disk_gb} GB of space. The job starts {start} and runs {days} days. Total, fit and end date?"
+  - id: s11
+    prompt: "We store {copies} snapshots of {each_gb} GB each on {disk_gb} GB of space. Start: {start}, length {days} days. Does it fit, and when is the end?"
+  - id: s12
+    prompt: "We store {copies} snapshots of {each_gb} GB each on {disk_gb} GB of space. It begins on {start} and takes {days} days; give the size and the last day."
+test:
+  - id: s13
+    prompt: "Our disk offers {disk_gb} GB and every one of {copies} copies needs {each_gb} GB. The job starts {start} and runs {days} days. Total, fit and end date?"
+  - id: s14
+    prompt: "Our disk offers {disk_gb} GB and every one of {copies} copies needs {each_gb} GB. Start: {start}, length {days} days. Does it fit, and when is the end?"
+  - id: s15
+    prompt: "Our disk offers {disk_gb} GB and every one of {copies} copies needs {each_gb} GB. It begins on {start} and takes {days} days; give the size and the last day."

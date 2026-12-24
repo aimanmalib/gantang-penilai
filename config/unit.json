@@ -1,0 +1,26 @@
+{
+  "note": "Units a generated text may use. Two quantities are equal when dimension and number x factor are equal. Factors are fractions. A 'before' sign stands in front of the number.",
+  "units": [
+    {"dimension": "usd", "factor": "1", "words": ["USD", "US dollars", "dollars"], "before": ["$", "US$"]},
+    {"dimension": "eur", "factor": "1", "words": ["EUR", "euros"], "before": ["€"]},
+    {"dimension": "gbp", "factor": "1", "words": ["GBP", "pounds sterling"], "before": ["£"]},
+    {"dimension": "myr", "factor": "1", "words": ["MYR", "ringgit"], "before": ["RM"]},
+    {"dimension": "share", "factor": "1/100", "words": ["%", "percent", "per cent"]},
+    {"dimension": "seconds", "factor": "1", "words": ["s", "seconds", "second"]},
+    {"dimension": "seconds", "factor": "60", "words": ["min", "minutes", "minute"]},
+    {"dimension": "seconds", "factor": "3600", "words": ["h", "hours", "hour"]},
+    {"dimension": "seconds", "factor": "86400", "words": ["days", "day"]},
+    {"dimension": "bytes", "factor": "1000000", "words": ["MB", "megabytes"]},
+    {"dimension": "bytes", "factor": "1000000000", "words": ["GB", "gigabytes"]},
+    {"dimension": "bytes", "factor": "1000000000000", "words": ["TB", "terabytes"]},
+    {"dimension": "bytes", "factor": "1048576", "words": ["MiB"]},
+    {"dimension": "bytes", "factor": "1073741824", "words": ["GiB"]},
+    {"dimension": "bytes", "factor": "1099511627776", "words": ["TiB"]},
+    {"dimension": "grams", "factor": "1", "words": ["g", "grams"]},
+    {"dimension": "grams", "factor": "1000", "words": ["kg", "kilograms"]},
+    {"dimension": "grams", "factor": "45359237/100000", "words": ["lb", "lbs"]},
+    {"dimension": "metres", "factor": "1/100", "words": ["cm", "centimetres"]},
+    {"dimension": "metres", "factor": "1000", "words": ["km", "kilometres"]},
+    {"dimension": "metres", "factor": "1609344/1000", "words": ["mi", "miles"]}
+  ]
+}

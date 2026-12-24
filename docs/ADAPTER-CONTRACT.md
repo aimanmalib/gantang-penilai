@@ -33,6 +33,26 @@ The training record inside the package says where the data came from: pairs comp
 - The kit's own dataset check must pass (`python -m float_runtime.train_adapter --check-data`).
 - No row from the evaluation pool, ours or anyone's, and no question from the node is used.
 
+### A generator
+
+Three files with the same name, `<module>` being the slug with underscores (`umum` for the shared start):
+
+- `penjana/<module>.py`, the first path: `KINDS` (field to number, unit, date or yes_no), `ERRORS` (error name to the one field it makes wrong) and
+  `make(rng, template) -> Row`. Texts come from `penilai.pasangan.write`, which records which words state which field.
+- `penjana/kedua/<module>.py`, the second path: `answer(facts) -> {field: value}`. Standard library only, and by another method than the first.
+- `penjana/templat/<module>.yaml`: `train` and `test`, lists of templates with `id` and `prompt`, and `phrases` with the words for yes and no of each yes/no field.
+
+`ujian/fikstur/contoh/` holds a complete small example. `penilai/pasangan.py` reads every claimed value back out of the text and drops a row when the two paths
+disagree, a claim cannot be read, the reference or the right answer is wrong, the wrong answer has no error, two errors or another error than the named one,
+a number, quantity, date or yes/no phrase is neither claimed nor in the question, or the question does not show the facts. The report counts the drops.
+What it cannot see: a value from the question that is repeated next to the wrong noun. Units and their words are in `config/unit.json`.
+
+    uv run python -m penilai.pasangan build <slug> --out data-besar/<slug>
+    uv run python -m penilai.pasangan kit <slug> data-besar/<slug>/train.jsonl --kit <checkout> --python <interpreter with numpy and pyyaml>
+
+The kit trains a word-counting probe on the answers alone. A unit, date format or phrase that only wrong answers use gives them away, so every form must
+appear in right answers too. The kit's warnings count as failures here. Run it on the lab server for a full set.
+
 ## Local gate before registering
 
 On 300 held-out pairs, compare the adapter with its opponent: the adapter that is active on the family, or the foundation when there is none.
