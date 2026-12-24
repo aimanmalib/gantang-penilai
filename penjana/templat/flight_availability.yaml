@@ -1,0 +1,82 @@
+# Wording for the flight availability generator. See penilai/bentuk.py. Carriers and flight numbers are made up.
+names:
+  carrier: [QX, ZV, XJ, YQ, ZL, QN, XW, VZ]
+  city: [Lisbon, Osaka, Nairobi, Penang, Bergen, Quito, Perth, Jaipur, Dakar, Cork, Turin, Halifax, Cebu, Tallinn, Muscat, Cusco, Leeds, Hobart, Izmir, Malaga]
+  fare: [basic, saver, standard, flex, plus, comfort, premium, business]
+phrases:
+  available:
+    "yes": ["yes", "true"]
+    "no": ["no", "false", "unavailable", "sold out"]
+shapes:
+  seats:
+    label: flight
+    phrases:
+      available:
+        "yes": ["seats are available", "the group can be booked", "yes, there are enough seats", "the request fits"]
+        "no": ["seats are not available", "the group cannot be booked", "no, there are not enough seats", "the request does not fit"]
+    sentences:
+      - "{flight} on {date}: {available}. Seats left to sell: {seats_left}."
+      - "For {party} on {flight}, {available}."
+      - "Seats left on {flight}: {seats_left}."
+      - "Of {seats} seats, {sold} are sold and {held} are held back, which leaves {seats_left}. With {party} on {flight}, {available}."
+      - "Held seats cannot be sold, so {flight} has {seats_left} to offer on {date}."
+      - "Checked {flight} ({route}) for {date}. The count that can still be sold is {seats_left}, and the request is for {party}. In short, {available}."
+      - "On {date}, {route}: {available} for {party}."
+  cabins:
+    label: flight
+    sentences:
+      - "The lowest fare on {flight} with enough seats is {price} per person, {total} for everyone."
+      - "{flight}: {price} per passenger."
+      - "All together {total} for {party} on {flight}."
+      - "Fares with too few seats are left out. The cheapest of the others on {flight} costs {price} each."
+      - "On {date} the party pays {total} to fly {route}, at {price} a head."
+      - "Best fare {price}; bill {total}; flight {flight}."
+      - "For {party} travelling {route}, plan {total}. That uses the cheapest fare that can seat all of them on {flight}."
+  weekdays:
+    label: flight
+    phrases:
+      available:
+        "yes": ["the flight operates that day", "it flies on the date asked", "yes, there is a departure", "the date works"]
+        "no": ["the flight does not operate that day", "it does not fly on the date asked", "no, there is no departure", "the date does not work"]
+    sentences:
+      - "{flight} on {date}: {available}. First departure on or after that date: {next_date}."
+      - "For {date}, {available} ({flight}, {route})."
+      - "The first departure of {flight} from then on is {next_date}."
+      - "{flight} runs on {days}, so for {date} the result is that {available}."
+      - "Book {next_date} on {flight}; that is the earliest day it runs, counting {date} itself."
+      - "The timetable of {flight} names {days}. Compared with {date}, {available}, and the earliest date a traveller from {route} can use is {next_date}."
+  closing:
+    label: flight
+    phrases:
+      available:
+        "yes": ["booking is still open", "a seat can still be booked", "yes, there is time", "the request is in time"]
+        "no": ["booking is already closed", "a seat can no longer be booked", "no, it is too late", "the request is too late"]
+    sentences:
+      - "{flight}: {available}. Sales close at {closes}."
+      - "As of {asked}, {available} for {flight}."
+      - "Sales for {flight} end at {closes}."
+      - "The deadline is {hours} before departure, that is {closes}. The request for {flight} came at {asked}, so {available}."
+      - "{closes} is the last moment to book {flight}, {hours} ahead of departure."
+      - "Departure of {flight} ({route}) is {leaves}. Taking off {hours} gives {closes}. Seen from {asked}, {available}."
+train:
+  - {id: s1, shape: seats, prompt: "Flight {flight}, {route}, {date}: {seats} seats, {sold} sold, {held} held for crew. Are there seats for {party}, and how many are left before this booking?"}
+  - {id: s2, shape: seats, prompt: "Can {party} still book {flight} on {date}? The aircraft has {seats} seats. {sold} are sold and {held} are blocked and cannot be sold."}
+  - {id: s3, shape: seats, prompt: "FLIGHT_AVAILABILITY request. flight: {flight}; date: {date}; party: {party}. Inventory: capacity {seats}, sold {sold}, held {held}. Return available and seats left."}
+  - {id: s4, shape: seats, prompt: "We are {party} flying {route} on {date}. {flight} sold {sold} of its {seats} seats and keeps {held} back for operations. Do we fit?"}
+  - {id: c1, shape: cabins, prompt: "Fares on {flight}, {date}, per person with seats left: {offers}. What is the lowest fare that seats {party} together, and what is the total?"}
+  - {id: c2, shape: cabins, prompt: "{party} want to fly {route} on {date} with {flight}, all on the same fare. Offers: {offers}. Give the cheapest usable price and the full bill in {currency}."}
+  - {id: c3, shape: cabins, prompt: "flight: {flight}; date: {date}; {party}; offers: {offers}. Which price applies if everyone must have the same fare, and what do they pay in all?"}
+  - {id: c4, shape: cabins, prompt: "Look at these fares for {flight} on {date}: {offers}. A fare can only be used when it has a seat for each of the {party}. Name the lowest one and add up the cost."}
+  - {id: w1, shape: weekdays, prompt: "{flight} from {route} operates on {days} only. Is there a flight on {date}? What is the first operating date on or after that day?"}
+  - {id: w2, shape: weekdays, prompt: "A customer asks for {flight} on {date}. The timetable says: {days}. Does it fly that day, and if not, when is the next departure?"}
+  - {id: w3, shape: weekdays, prompt: "Operating days of {flight}: {days}. Requested date: {date}. Return available and the next date it runs, counting the requested date."}
+  - {id: w4, shape: weekdays, prompt: "I hope to travel {route} on {date}. The only flight, {flight}, runs on {days}. Would that date work, or which is the first one after it?"}
+  - {id: d1, shape: closing, prompt: "{flight} departs {leaves}. Sales close {hours} before departure. It is now {asked}. Can a seat still be booked, and when exactly do sales close?"}
+  - {id: d2, shape: closing, prompt: "Booking for {flight}, {route}, ends {hours} before it leaves. Departure: {leaves}. Request received: {asked}. Is it in time?"}
+  - {id: d3, shape: closing, prompt: "flight: {flight}; departure: {leaves}; booking cut-off: {hours} before departure; time of request: {asked}. Is booking open, and what is the cut-off time?"}
+  - {id: d4, shape: closing, prompt: "On {asked} someone tries to buy a ticket for {flight}, which leaves at {leaves}. The airline stops selling {hours} ahead. Does the sale go through?"}
+test:
+  - {id: s9, shape: seats, prompt: "How many places can the airline still sell on {flight} ({date}) if {seats} were installed, {held} are kept empty and {sold} passengers have tickets? Would {party} be accepted?"}
+  - {id: c9, shape: cabins, prompt: "Our group counts {party}. On {date}, {flight} shows {offers}. Everyone books the same fare. Tell us the best price each and what the group owes."}
+  - {id: w9, shape: weekdays, prompt: "Please check {date} for the {route} service {flight}. It leaves every week on {days}. If the date is wrong, suggest the earliest later one."}
+  - {id: d9, shape: closing, prompt: "The desk must refuse bookings later than {hours} before take-off. {flight} takes off {leaves}, and a booking arrives {asked}. Accept or refuse, and at what time did or will the desk close?"}

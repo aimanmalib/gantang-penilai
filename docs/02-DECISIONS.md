@@ -46,3 +46,23 @@ once on 2 CPUs. That nearly halves the time (60.1 to 32.8 seconds for four texts
 
 The image is about 40 MB and does not change when a model file moves. The server checks the pinned hashes at start and refuses anything else. The health check allows
 300 seconds for the start, since loading takes about half a minute on 2 free CPUs and longer on busy ones.
+
+## D10. One writer for all generators, wording in YAML
+
+`penilai/bentuk.py` turns a case into the three texts. A generator only computes. That way the rules against giving the answer away are written and tested once, and wording
+can be changed without touching code. The second path does not use it. Way back: a generator may still write its own rows; `penilai/pasangan.py` checks them all the same.
+
+## D11. Copies of the reference on both sides
+
+A judge that only picks the answer closest to the reference would look good on pairs where the right answer repeats it. Here the wrong answer repeats the reference's wording
+at least as often as the right one (`data.writing` in `config/latihan.json`), and the measured share where the closest answer wins must stay between 35 % and 65 %.
+
+## D12. Full sets are measured on the lab server, small samples in the gate
+
+A full build with the kit's check takes minutes of processor time. The gate builds about 120 rows of each generator with every check, and compares a digest of
+the generator with the one in `rekod/data.json`, so a changed generator without a new measurement turns the gate red.
+
+## D13. The shared start covers nine trades, with 12,000 pairs
+
+1,500 steps of 16 pairs would repeat 3,000 pairs eight times. With 12,000 pairs each is seen twice. The kinds of question are the ones the families ask, in simpler form, so the
+family runs start from a judge that already compares amounts, dates, durations, shares, counts and verdicts.

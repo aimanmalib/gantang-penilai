@@ -29,7 +29,7 @@ The training record inside the package says where the data came from: pairs comp
 - `prompt`, `truth`, `chosen`, `rejected`. Numbers, units, dates and yes/no decisions are computed by code; no language model writes a row.
 - A second path, which does not import the first, computes the same value. Rows where the two disagree are dropped.
 - `rejected` carries exactly one named error and code proves that it is wrong. `chosen` is worded differently from `truth` in at least half of the rows.
-- At least 12 templates and 3,000 pairs for a family. Test pairs come from templates that training never sees.
+- At least 12 templates and 3,000 pairs for a family; 12,000 pairs for the shared start. Test pairs come from templates that training never sees.
 - The kit's own dataset check must pass (`python -m float_runtime.train_adapter --check-data`).
 - No row from the evaluation pool, ours or anyone's, and no question from the node is used.
 
@@ -41,6 +41,18 @@ Three files with the same name, `<module>` being the slug with underscores (`umu
   `make(rng, template) -> Row`. Texts come from `penilai.pasangan.write`, which records which words state which field.
 - `penjana/kedua/<module>.py`, the second path: `answer(facts) -> {field: value}`. Standard library only, and by another method than the first.
 - `penjana/templat/<module>.yaml`: `train` and `test`, lists of templates with `id` and `prompt`, and `phrases` with the words for yes and no of each yes/no field.
+
+The real generators write their texts with `penilai/bentuk.py`. A generator names one function for each kind of question; it returns a `Case`: the facts, the right values,
+one wrong value for each named error, a form for each field, and the words of the question. The YAML file holds the wording under `shapes`: `sentences`, `phrases` and
+`label` for each kind, and every template names its `shape`. Rules that keep the wording from giving the answer away:
+
+- The reference, the right and the wrong answer draw from the same sentences and forms. A record such as `available: yes; check_out: 2027-05-08` is one of the forms.
+- Either answer may repeat the wording of the reference (`data.writing`), so neither the closest nor the furthest answer is a rule that solves the set.
+- Everything the answer depends on stands in the first 400 characters of the question, which is all the node shows.
+- Phrases of yes and no must not need the question to be understood: ask "does it fit", never "should it be blocked".
+
+After changing a generator, measure it again on the lab server (`ukur/data.sh`, then `ukur/data.py record`). `rekod/data.json` keeps the sizes, the kit's figures and the
+token lengths, and a test compares its `digest` with the files.
 
 `ujian/fikstur/contoh/` holds a complete small example. `penilai/pasangan.py` reads every claimed value back out of the text and drops a row when the two paths
 disagree, a claim cannot be read, the reference or the right answer is wrong, the wrong answer has no error, two errors or another error than the named one,

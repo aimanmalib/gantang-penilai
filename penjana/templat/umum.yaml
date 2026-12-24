@@ -1,0 +1,147 @@
+# Wording for the shared start. See penilai/bentuk.py. All references are made up.
+names:
+  item: [lamps, chairs, filters, cables, notebooks, mugs, batteries, brackets, gloves, printers, tiles, helmets]
+  task: [draft, review, translate, publish, test, archive, notify, label, export, deploy, backup, clean, invoice, survey]
+  word: [river, bridge, market, engine, winter, garden, signal, copper, harbour, ticket, window, forest, camera, bread, island, letter, mirror, pilot, rocket, salad]
+phrases:
+  ok:
+    "yes": ["yes", "true"]
+    "no": ["no", "false", "rejected"]
+shapes:
+  purchase:
+    label: ref
+    phrases:
+      ok:
+        "yes": ["the charge is right", "the amounts agree", "yes, it matches"]
+        "no": ["the charge is wrong", "the amounts differ", "no, it does not match"]
+    sentences:
+      - "{ref}: {ok}. The total should be {amount}."
+      - "For {ref}, {ok}."
+      - "{pieces} {item} at {each}, plus {shipping} shipping, less {discount}, makes {amount}, so for {ref} {ok}."
+      - "The correct total of {ref} is {amount}."
+      - "Shipping is added and the discount taken off, which gives {amount}. The card was charged {charged}. For {ref}, {ok}."
+  delivery:
+    label: ref
+    phrases:
+      ok:
+        "yes": ["it arrives in time", "the date can be kept", "yes, that works"]
+        "no": ["it arrives too late", "the date cannot be kept", "no, that does not work"]
+    sentences:
+      - "{ref}: {ok}. Expected on {due}."
+      - "For {ref}, {ok}."
+      - "{ref} should arrive on {due}."
+      - "Sent on {sent} with {days} days on the road, {ref} arrives on {due}. It is needed by {needed}, so {ok}."
+      - "Counting {days} days from {sent} leads to {due} for {ref}."
+  freight:
+    label: ref
+    phrases:
+      ok:
+        "yes": ["the carrier accepts it", "the weight is allowed", "yes, it can go"]
+        "no": ["the carrier refuses it", "the weight is not allowed", "no, it cannot go"]
+    sentences:
+      - "{ref}: {ok}. The price is {amount}."
+      - "For {ref}, {ok}."
+      - "Sending {ref} costs {amount}."
+      - "{base} plus {rate} for each of the {weight} comes to {amount}. With a limit of {limit}, {ok} ({ref})."
+      - "At {weight} against a limit of {limit}, {ok}. The calculated price of {ref} is {amount}."
+  connection:
+    label: ref
+    phrases:
+      ok:
+        "yes": ["the connection is possible", "there is enough time", "yes, it can be made"]
+        "no": ["the connection is not possible", "there is not enough time", "no, it cannot be made"]
+    sentences:
+      - "{ref}: {ok}. Time between the two: {time}."
+      - "For {ref}, {ok}."
+      - "The traveller on {ref} has {time} to change."
+      - "From {lands} to {leaves} is {time}. The minimum is {needed}, so for {ref} {ok}."
+      - "Transfer time {time}, reference {ref}."
+  tasks:
+    label: ref
+    phrases:
+      ok:
+        "yes": ["the target is reached", "enough is done", "yes, it is on track"]
+        "no": ["the target is not reached", "too little is done", "no, it is behind"]
+    sentences:
+      - "{ref}: {ok}. Done: {percent}. Still open: {count}."
+      - "For {ref}, {ok}."
+      - "{ref} is {percent} complete."
+      - "Still open in {ref}: {count}."
+      - "The finished steps are {done}. That is {percent} of {ref} with {count} still open. The target was {target}, so {ok}."
+  ports:
+    label: ref
+    phrases:
+      ok:
+        "yes": ["the host follows the policy", "nothing unexpected is open", "yes, the scan is clean"]
+        "no": ["the host breaks the policy", "something unexpected is open", "no, the scan is not clean"]
+    sentences:
+      - "{ref}: {ok}. Unexpected open ports: {count}."
+      - "For {ref}, {ok}."
+      - "Number of open ports on {ref} that the policy does not list: {count}."
+      - "The scan of {ref} found {found}. The policy allows {allowed}. Ports outside the policy: {count}. Result: {ok}."
+      - "Compared with the allowed list, {ref} has {count} too many. In short, {ok}."
+  spending:
+    label: ref
+    phrases:
+      ok:
+        "yes": ["the limit is respected", "nothing has to be blocked", "yes, this is allowed"]
+        "no": ["the limit is broken", "the card has to be blocked", "no, this is not allowed"]
+    sentences:
+      - "{ref}: {ok}. Spent in total: {amount}."
+      - "For {ref}, {ok}."
+      - "All payments with {ref} add up to {amount}."
+      - "The payments {paid} make {amount} together. The daily limit is {limit}, so for {ref} {ok}."
+      - "{ref} spent {amount} that day against a limit of {limit}."
+  posting:
+    label: ref
+    phrases:
+      ok:
+        "yes": ["the account looks normal", "the pace is acceptable", "yes, it is under the limit"]
+        "no": ["the account looks automated", "the pace is not acceptable", "no, it is over the limit"]
+    sentences:
+      - "{ref}: {ok}. Posts per day: {count}."
+      - "For {ref}, {ok}."
+      - "{ref} posts {count} times a day on average."
+      - "{posts} posts in {days} days is {count} a day. The rule allows {limit}, so for {ref} {ok}."
+      - "The daily average of {ref} is {count}. Next to a limit of {limit}, {ok}."
+  overlap:
+    label: ref
+    phrases:
+      ok:
+        "yes": ["the lists are similar enough", "the two match", "yes, they are close"]
+        "no": ["the lists are not similar enough", "the two do not match", "no, they are not close"]
+    sentences:
+      - "{ref}: {ok}. Shared words: {count}, similarity {percent}."
+      - "For {ref}, {ok}."
+      - "The similarity of {ref} is {percent}."
+      - "Number of words that both lists of {ref} contain: {count}."
+      - "Shared words divided by all different words gives {percent} for {ref}. The threshold is {target}, so {ok}."
+train:
+  - {id: a1, shape: purchase, prompt: "Verify {ref}: {pieces} {item} at {each} each, shipping {shipping}, discount {discount}. The card was charged {charged}. Is that the right amount?"}
+  - {id: a2, shape: purchase, prompt: "A buyer was charged {charged} for {ref}. The basket held {pieces} {item} priced {each} each; shipping was {shipping} and a voucher took off {discount}. What should the total be, and does it match?"}
+  - {id: b1, shape: delivery, prompt: "{ref} left on {sent} and takes {days} days, weekends included. The customer needs it by {needed}. When does it arrive, and is that in time?"}
+  - {id: b2, shape: delivery, prompt: "Delivery check for {ref}. Shipped: {sent}. Transit time: {days} days. Latest useful date: {needed}. Give the arrival date and a verdict."}
+  - {id: c1, shape: freight, prompt: "{ref} weighs {weight}. The carrier charges {base} plus {rate} per kg and accepts up to {limit}. What does it cost, and will the carrier take it?"}
+  - {id: c2, shape: freight, prompt: "Rate request, {ref}: weight {weight}, base fee {base}, fee per kg {rate}, maximum weight {limit}. Return the price and whether the weight is allowed."}
+  - {id: d1, shape: connection, prompt: "On {ref} the first flight lands {lands} and the next one leaves {leaves}, same time zone. At least {needed} are needed to change. How long is the connection, and is it possible?"}
+  - {id: d2, shape: connection, prompt: "{ref}: arrival {lands}, onward departure {leaves}, minimum connection time {needed}. Local time is the same. Can the traveller make it?"}
+  - {id: e1, shape: tasks, prompt: "{ref} has these steps: {tasks}. Finished so far: {done}. The target for today is {target}. What percentage is complete (one decimal), how many steps are open, and is the target reached?"}
+  - {id: e2, shape: tasks, prompt: "Check progress of {ref}. All steps: {tasks}. Completed: {done}. Required share: {target}. Report the share to one decimal and the number of open steps."}
+  - {id: f1, shape: ports, prompt: "A scan of {ref} found these open ports: {found}. The policy allows only {allowed}. How many open ports are outside the policy, and does the host pass?"}
+  - {id: f2, shape: ports, prompt: "Audit result for {ref}. Open: {found}. Permitted: {allowed}. Count the ports that should not be open and say whether the scan is clean."}
+  - {id: g1, shape: spending, prompt: "Payments with {ref} today, in {currency}: {paid}. The daily limit is {limit}. What is the sum, and is the limit respected?"}
+  - {id: g2, shape: spending, prompt: "Fraud rule: block a card when one day of payments goes above {limit}. {ref} paid {paid} (all {currency}). Does the card pass? Give the total."}
+  - {id: h1, shape: posting, prompt: "{ref} wrote {posts} posts in {days} days. More than {limit} a day counts as automated. What is the daily average, and does the account look normal?"}
+  - {id: h2, shape: posting, prompt: "Bot check on {ref}: {posts} posts, period {days} days, limit {limit} posts per day. Return the average per day and the decision."}
+  - {id: i1, shape: overlap, prompt: "Compare the word lists of {ref}. First: {left}. Second: {right}. Similarity is shared words divided by all different words. Is it at least {target}? Give it to one decimal."}
+  - {id: i2, shape: overlap, prompt: "{ref}: list A is {left}; list B is {right}. How many words are in both, what percentage of all different words is that (one decimal), and does it reach {target}?"}
+test:
+  - {id: a9, shape: purchase, prompt: "The receipt of {ref} shows {charged}. The shop sold {pieces} {item} for {each} apiece, asked {shipping} for shipping and granted {discount} off. Is the receipt correct?"}
+  - {id: b9, shape: delivery, prompt: "Will {ref} reach us before the end of {needed}? The courier picked it up on {sent} and promises {days} days."}
+  - {id: c9, shape: freight, prompt: "How much would we pay to send {ref}, a box of {weight}, if the tariff is {rate} for every kg on top of {base}? Boxes above {limit} are turned away."}
+  - {id: d9, shape: connection, prompt: "Is the stopover on {ref} long enough? The plane touches down {lands}, the train starts {leaves}, and people need {needed} between the two."}
+  - {id: e9, shape: tasks, prompt: "Somebody reports {ref} as nearly finished. Of the steps {tasks}, only {done} are ticked. The plan asked for {target}. How far is it really, to one decimal?"}
+  - {id: f9, shape: ports, prompt: "Only {allowed} may answer on {ref}. The scanner got replies from {found}. Does this follow the rule, and how many ports break it?"}
+  - {id: g9, shape: spending, prompt: "The owner of {ref} may use at most {limit} per day. The statement lists {paid} for one day, in {currency}. Sum them and decide."}
+  - {id: h9, shape: posting, prompt: "Over {days} days we counted {posts} messages from {ref}. Does it keep to a rule of no more than {limit} messages daily? State the daily figure."}
+  - {id: i9, shape: overlap, prompt: "Two people described {ref}. One used {left}; the other used {right}. Take the common words as a share of all distinct words, to one decimal, and tell us if {target} is reached."}

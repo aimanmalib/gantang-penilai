@@ -20,6 +20,7 @@ def test_the_configuration_is_within_the_limits():
 
 LOOSER = [("data", "pairs_min", 2999), ("data", "test_pairs", 299), ("data", "templates_min", 11), ("data", "test_templates_min", 2),
           ("data", "reworded_share_min", 0.49), ("data", "reference_chars", 701),
+          ("data", "question_chars", 401), ("data", "shared_start_pairs", 2999),
           ("gate", "draws", 1999), ("gate", "sample", 29), ("gate", "margin_pairs", 1), ("gate", "probability_min", 0.69), ("gate", "skip_if_base_at_least", 0.96),
           ("registration", "chain_id", 1), ("registration", "batch", 3), ("registration", "gap_hours_min", 2.9), ("registration", "stop_after_first_losses", 4),
           ("registration", "attempts_max", 15), ("registration", "closes_at", "2026-12-29T12:00:01+08:00"),

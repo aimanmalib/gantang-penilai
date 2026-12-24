@@ -1,0 +1,87 @@
+# Wording for the hotel availability generator. See penilai/bentuk.py.
+names:
+  first: [Harbour, Maple, Silver, Northgate, Linden, Coral, Juniper, Old Mill, Riverside, Amber, Beacon, Cedar, Falcon, Granite, Hillcrest, Ivory, Lakeview, Meridian, Orchard, Palm Court, Quayside, Rosewood, Saffron, Tamarind, Willow]
+  last: [Inn, Hotel, Lodge, House, Suites, Resort, Residence, Guesthouse, Plaza, Retreat, Court, Rooms, Manor, Palace]
+  room: [standard, queen, king, twin, family, studio, deluxe, garden, attic, corner]
+phrases:
+  available:
+    "yes": ["yes", "true"]
+    "no": ["no", "false", "unavailable", "sold out"]
+shapes:
+  nights:
+    label: hotel
+    phrases:
+      available:
+        "yes": ["it is available", "the stay can be booked", "yes, there is room", "there are enough rooms"]
+        "no": ["it is not available", "the stay cannot be booked", "no, there is no room", "there are not enough rooms"]
+    sentences:
+      - "{hotel}, {nights} from {check_in}: {available}. The tightest night has {rooms_left} free, and check-out is {check_out}."
+      - "For {rooms} at {hotel} {available}."
+      - "Checking every night of the stay at {hotel}: {available}, since the lowest count is {rooms_left}."
+      - "The lowest number of free rooms during the stay at {hotel} is {rooms_left}."
+      - "Rooms left for the whole stay: {rooms_left}. The guests leave {hotel} on {check_out}."
+      - "Arriving {check_in} and leaving {check_out}, {available} at {hotel}."
+      - "The last figure belongs to the night of departure, so it does not count. Of the {nights} that do, the smallest figure is {rooms_left}. The request is for {rooms}, so {available}. Departure from {hotel}: {check_out}."
+      - "Check-out from {hotel} falls on {check_out}."
+  stock:
+    label: hotel
+    phrases:
+      available:
+        "yes": ["the request fits", "the rooms can be booked", "yes, there is availability", "it is available"]
+        "no": ["the request does not fit", "the rooms cannot be booked", "no, there is no availability", "it is not available"]
+    sentences:
+      - "{hotel}: {available}. Rooms left to sell: {rooms_left}. The stay would cost {total} and end on {check_out}."
+      - "At {hotel} {available}, with {rooms_left} left to sell."
+      - "Taking the {booked} booked and the {closed} closed rooms from {all_rooms} leaves {rooms_left}, so for {rooms} at {hotel} {available}."
+      - "Still free at {hotel}: {rooms_left}."
+      - "The price of the whole stay at {hotel} is {total}, with check-out on {check_out}."
+      - "Total for {rooms} over {nights}: {total}."
+      - "From {check_in} for {nights} at {hotel}: {available}. Check-out {check_out}, total {total}."
+      - "Guests arriving at {hotel} on {check_in} leave on {check_out}. The rate is {rate} per room, which makes {total} for everything. Closed rooms cannot be sold, so the house has {rooms_left} left."
+      - "Looking at {hotel} for {rooms}, {available}."
+  rates:
+    label: hotel
+    sentences:
+      - "The lowest rate at {hotel} that can really be booked for {rooms} is {price_per_night} per night."
+      - "{hotel}: {price_per_night} a night, {total} in all."
+      - "The stay at {hotel} comes to {total}."
+      - "{nights} for {rooms} cost {total}, at a nightly rate of {price_per_night}."
+      - "Room types with too few rooms are out. Among the rest at {hotel}, the cheapest costs {price_per_night} per room and night."
+      - "The guest should budget {total} for {hotel}, based on the cheapest type that still has {rooms} free, from {check_in} for {nights}."
+      - "Best nightly price: {price_per_night}. Whole stay: {total}. Hotel: {hotel}."
+  closure:
+    label: hotel
+    phrases:
+      available:
+        "yes": ["the stay is possible", "the stay can be booked", "yes, the hotel is open", "the dates are available"]
+        "no": ["the stay is not possible", "the stay cannot be booked", "no, the hotel is closed", "the dates are not available"]
+    sentences:
+      - "{hotel}, arrival {check_in}: {available}. Departure would be {check_out}."
+      - "For {nights} from {check_in} at {hotel}, {available}."
+      - "The guests would leave {hotel} on {check_out}."
+      - "With the closure from {closed_from} to {closed_to}, {available} at {hotel}."
+      - "The stay runs from {check_in} to check-out on {check_out}. Compared with the closed nights at {hotel}, {available}."
+      - "{nights} after {check_in} is {check_out}, the day of departure from {hotel}."
+      - "Only the nights count, not the day of departure from {hotel} ({check_out}). Put next to the closed period, {available}."
+train:
+  - {id: n1, shape: nights, prompt: "{hotel} lists its free rooms per night from {check_in}: {free}. The last figure is the night of check-out. A guest wants {rooms} for {nights} from that date. Is it available, and when is check-out?"}
+  - {id: n2, shape: nights, prompt: "Free rooms at {hotel}, one figure per night, first night {check_in}, last figure the night of departure: {free}. Can {rooms} be booked for a stay of {nights}?"}
+  - {id: n3, shape: nights, prompt: "HOTEL_AVAILABILITY request. hotel: {hotel}; check_in: {check_in}; nights: {nights}; rooms: {rooms}. Free rooms by night, check-out night included: {free}. How many rooms are left for the whole stay?"}
+  - {id: n4, shape: nights, prompt: "We need {rooms} at {hotel} for {nights}, arriving {check_in}. The calendar shows {free} free rooms, night after night up to and including the night we leave. Do we get them?"}
+  - {id: s1, shape: stock, prompt: "{hotel} has {all_rooms} rooms. {booked} are booked and {closed} are closed for repair on every night of the stay. Someone asks for {rooms} from {check_in}, {nights}, at {rate} per room and night. Available? Total and check-out date?"}
+  - {id: s2, shape: stock, prompt: "Check {hotel}: rooms {all_rooms}, booked {booked}, out of service {closed}. Request: {rooms}, check-in {check_in}, {nights}, rate {rate} each per night. Report availability, rooms left, cost and check-out."}
+  - {id: s3, shape: stock, prompt: "Is there space at {hotel} for a group needing {rooms}? The house counts {all_rooms} rooms, of which {closed} cannot be used and {booked} are taken. They come on {check_in} for {nights} and pay {rate} per room per night."}
+  - {id: s4, shape: stock, prompt: "Inventory of {hotel} for the nights from {check_in}: total {all_rooms}, sold {booked}, blocked {closed}. How many can still be sold, and what do {rooms} cost for {nights} at {rate} per room and night?"}
+  - {id: r1, shape: rates, prompt: "{hotel} offers, per room and night: {offers}. What is the lowest rate for {rooms} of one type from {check_in} for {nights}, and what is the total?"}
+  - {id: r2, shape: rates, prompt: "A traveller wants {rooms}, all of one type, at {hotel}, {nights} from {check_in}. Rates: {offers}. Find the cheapest nightly rate with enough rooms and the cost of the stay in {currency}."}
+  - {id: r3, shape: rates, prompt: "Rate sheet of {hotel} for {check_in}: {offers}. Give price_per_night and the total for {nights} and {rooms}, all of one type that has enough free rooms."}
+  - {id: r4, shape: rates, prompt: "Which nightly rate can still be booked for {rooms} of one type at {hotel}? {offers}. The stay is {nights} from {check_in}. Please also add up the bill."}
+  - {id: c1, shape: closure, prompt: "{hotel} takes no guests on the nights from {closed_from} to {closed_to}, both included. Can someone stay {nights} from {check_in}? When would they check out?"}
+  - {id: c2, shape: closure, prompt: "Closed nights at {hotel}: {closed_from} through {closed_to}. All other nights are free. Requested: check-in {check_in}, {nights}. Is the stay possible?"}
+  - {id: c3, shape: closure, prompt: "I would like to arrive at {hotel} on {check_in} and stay {nights}. The hotel is shut for renovation, first closed night {closed_from}, last closed night {closed_to}. Does that work, and what is my check-out date?"}
+  - {id: c4, shape: closure, prompt: "hotel: {hotel}; check_in: {check_in}; nights: {nights}; fully booked nights: {closed_from} to {closed_to} inclusive. Return available and the check-out date."}
+test:
+  - {id: n9, shape: nights, prompt: "A family plans {nights} at {hotel} and needs {rooms}. Arrival is {check_in}. Night by night the hotel still has {free} rooms, where the final number is for the night after they have gone. Will it work?"}
+  - {id: s9, shape: stock, prompt: "Of the {all_rooms} rooms in {hotel}, {booked} are reserved and {closed} are being painted. Please confirm {rooms} for {nights} starting {check_in}. Each costs {rate} a night. What is the bill, and what is left before this booking?"}
+  - {id: r9, shape: rates, prompt: "Compare the room types of {hotel} on {check_in} ({offers}) and name the best price per night for a party that needs {rooms} of one type during {nights}. What will they pay altogether?"}
+  - {id: c9, shape: closure, prompt: "Because of a private event nobody can sleep at {hotel} between the night of {closed_from} and the night of {closed_to}, first and last included. A booking for {nights} begins {check_in}. Accept it?"}

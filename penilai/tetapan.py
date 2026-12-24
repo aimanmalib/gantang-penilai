@@ -8,6 +8,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "latihan.json"
+SHARED = "umum"  # the generator of the shared start; every other generator is a family
 SETS = ROOT / "teras" / "set-intent.json"
 
 # The configuration may be stricter than these, never looser.
@@ -18,6 +19,8 @@ LIMITS = [
     ("data", "test_templates_min", operator.ge, 3),
     ("data", "reworded_share_min", operator.ge, 0.5),
     ("data", "reference_chars", operator.le, 700),
+    ("data", "question_chars", operator.le, 400),
+    ("data", "shared_start_pairs", operator.ge, 3000),
     ("gate", "draws", operator.ge, 2000),
     ("gate", "sample", operator.eq, 30),
     ("gate", "margin_pairs", operator.ge, 2),

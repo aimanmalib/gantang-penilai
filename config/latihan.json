@@ -34,6 +34,8 @@
     "source_bytes_max": 1000000
   },
   "data": {"pairs_min": 3000, "test_pairs": 300, "templates_min": 12, "test_templates_min": 3, "reworded_share_min": 0.5,
+    "question_chars": 400, "shared_start_pairs": 12000,
+    "writing": {"record_share": 0.2, "right_copies_reference": 0.3, "wrong_copies_reference": 0.45},
     "reference_chars": 700, "attempts_factor": 3, "seed": 20261224, "value_kinds": ["number", "unit", "date", "yes_no"]},
   "gate": {"draws": 2000, "sample": 30, "margin_pairs": 2, "probability_min": 0.7, "skip_if_base_at_least": 0.95, "seed": 20261224},
   "registration": {

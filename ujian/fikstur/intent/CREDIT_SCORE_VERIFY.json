@@ -1,0 +1,8 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/CREDIT_SCORE_VERIFY",
+ "read_at": "2026-12-24T21:02Z",
+ "family": "CREDIT_SCORE_VERIFY",
+ "class": "judgment",
+ "request": null,
+ "response": null
+}

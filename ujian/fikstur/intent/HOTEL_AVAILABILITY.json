@@ -1,0 +1,97 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/HOTEL_AVAILABILITY",
+ "read_at": "2026-12-24T21:02Z",
+ "family": "HOTEL_AVAILABILITY",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "hotel",
+    "type": "string",
+    "required": true,
+    "description": "The hotel"
+   },
+   {
+    "name": "check_in",
+    "type": "date",
+    "required": true,
+    "description": "Check-in date"
+   },
+   {
+    "name": "nights",
+    "type": "integer",
+    "required": true,
+    "description": "Number of nights",
+    "min": 1,
+    "max": 365,
+    "unit": "nights"
+   }
+  ],
+  "schema_version": 4,
+  "served_by": "HOTEL_AVAILABILITY"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "hotel",
+    "description": "The hotel checked",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "check_in",
+    "description": "Check-in date",
+    "type": "date",
+    "off_chain": true
+   },
+   {
+    "name": "available",
+    "description": "Whether rooms are available for the dates",
+    "type": "bool",
+    "true_when": [
+     "true",
+     "yes",
+     "available"
+    ],
+    "false_when": [
+     "false",
+     "no",
+     "0",
+     "unavailable",
+     "not available",
+     "sold out"
+    ],
+    "scored": true,
+    "aliases": [
+     "availability",
+     "vacancy"
+    ]
+   },
+   {
+    "name": "price_per_night",
+    "description": "Lowest nightly rate",
+    "type": "number",
+    "unit": "currency units",
+    "range": [
+     0,
+     1000000
+    ],
+    "decimals": 6,
+    "off_chain": true,
+    "aliases": [
+     "nightly price",
+     "nightly rate",
+     "room rate"
+    ]
+   },
+   {
+    "name": "currency",
+    "description": "Currency of the rate",
+    "type": "string",
+    "off_chain": true
+   }
+  ],
+  "format_version": 4,
+  "served_by": "HOTEL_AVAILABILITY"
+ }
+}

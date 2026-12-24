@@ -1,0 +1,99 @@
+# Wording for the cloud usage generator. See penilai/bentuk.py. Project names are made up.
+names:
+  first: [atlas, birch, cobalt, delta, ember, fjord, garnet, helix, indigo, jade, kite, lunar, mosaic, nova, onyx, prism]
+  last: [api, web, etl, data, mail, shop, maps, search, media, batch, auth, logs]
+  store: [backups, images, logs, databases, snapshots, archives, exports, video]
+  service: [gateway, worker, cache, indexer, scheduler, frontend, collector, billing]
+phrases:
+  within_limit:
+    "yes": ["yes", "true"]
+    "no": ["no", "false", "exceeded"]
+shapes:
+  quota:
+    label: project
+    phrases:
+      within_limit:
+        "yes": ["the project is within its quota", "the quota is respected", "yes, it fits", "there is still space"]
+        "no": ["the project is over its quota", "the quota is broken", "no, it does not fit", "there is no space left"]
+    sentences:
+      - "{project} uses {usage}, {usage_percent} of the quota: {within_limit}."
+      - "For {project}, {within_limit}."
+      - "Total storage of {project}: {usage}."
+      - "Adding everything up ({parts}) gives {usage}. The quota is {quota}, so {within_limit} for {project}."
+      - "{project} stands at {usage_percent} of its quota."
+      - "With a quota of {quota} and a total of {usage}, {project} is at {usage_percent}. In other words, {within_limit}."
+      - "Usage {usage}, share {usage_percent}, project {project}."
+  bill:
+    label: project
+    phrases:
+      within_limit:
+        "yes": ["the budget is enough", "the bill stays inside the budget", "yes, it is covered", "no extra money is needed"]
+        "no": ["the budget is not enough", "the bill goes over the budget", "no, it is not covered", "extra money is needed"]
+    sentences:
+      - "{project} costs {cost}; {within_limit}."
+      - "For {project}, {within_limit}."
+      - "The bill of {project} is {cost}."
+      - "{machines} machines for {hours} hours each, less {free} free hours, at {price} per hour makes {cost}. Against {budget}, {within_limit} for {project}."
+      - "The free hours come off before the price is applied. That way {project} owes {cost}, and with a budget of {budget} {within_limit}."
+      - "Amount due for {project}: {cost}. Budget: {budget}."
+  load:
+    label: project
+    phrases:
+      within_limit:
+        "yes": ["the average is within the limit", "no alert is raised", "yes, the load is acceptable", "the target is met"]
+        "no": ["the average is over the limit", "an alert is raised", "no, the load is too high", "the target is missed"]
+    sentences:
+      - "{project} averages {usage_percent} with a peak of {peak}; {within_limit}."
+      - "For {project}, {within_limit}."
+      - "Average load of {project}: {usage_percent}."
+      - "The five readings of {project} average {usage_percent}. The limit is {limit}, so {within_limit}."
+      - "The highest reading of {project} is {peak}."
+      - "The limit of {limit} applies to the average ({usage_percent}) and not to the highest reading ({peak}). For {project} this means that {within_limit}."
+  growth:
+    label: project
+    phrases:
+      within_limit:
+        "yes": ["there is still space on that day", "the volume is not full yet", "yes, it lasts until then", "the space is enough"]
+        "no": ["there is no space on that day", "the volume is already full", "no, it does not last until then", "the space is not enough"]
+    sentences:
+      - "{project}: {within_limit}. The volume is full on {full_on}."
+      - "On {asked}, {within_limit} for {project}."
+      - "The volume of {project} fills up on {full_on}."
+      - "Growing by {daily} a day from {used}, {project} reaches {size} on {full_on}, so for {asked} the result is that {within_limit}."
+      - "Plan a larger volume for {project} before {full_on}."
+      - "Starting from {used} on {start}, the size of {size} is reached on {full_on}. The question was about {asked}: {within_limit}. Project: {project}."
+  pods:
+    label: project
+    phrases:
+      within_limit:
+        "yes": ["the node has enough memory", "the pods fit", "yes, they can all run", "the request is accepted"]
+        "no": ["the node has too little memory", "the pods do not fit", "no, they cannot all run", "the request is turned down"]
+    sentences:
+      - "{project} asks for {usage}; {within_limit}."
+      - "For {project}, {within_limit}."
+      - "Memory requested by {project}: {usage}."
+      - "Together that is {usage}. The node offers {node}, so {within_limit} ({project})."
+      - "Counting {pods}, {project} needs {usage} in total. Compared with a node of {node}, {within_limit}."
+      - "The sum of all requests in {project} is {usage}."
+train:
+  - {id: q1, shape: quota, prompt: "Project {project} stores {parts}. The quota is {quota}. What is the total, what share of the quota is it (one decimal), and is the project within its quota?"}
+  - {id: q2, shape: quota, prompt: "Storage report for {project}: {parts}. Allowed: {quota}. Sum it up, give the percentage used to one decimal, and say whether it fits."}
+  - {id: q3, shape: quota, prompt: "CLOUD_RESOURCE_USAGE for {project}. quota: {quota}; usage by type: {parts}. Return total usage, share used with one decimal, and whether the quota is respected."}
+  - {id: b1, shape: bill, prompt: "{project} ran {machines} machines for {hours} hours each at {price} per machine hour. The first {free} machine hours are free. What is the bill, and is a budget of {budget} enough?"}
+  - {id: b2, shape: bill, prompt: "Compute cost check, project {project}: instances {machines}, each up for {hours} hours, free hours in total {free}, price per hour {price}, budget {budget}. Is it covered?"}
+  - {id: b3, shape: bill, prompt: "Our budget for {project} is {budget}. We keep {machines} instances up for {hours} hours each, pay {price} an hour, and have a free allowance of {free} instance hours. How much do we owe?"}
+  - {id: l1, shape: load, prompt: "CPU readings of {project}: {readings}. The average may not go above {limit}. What are the average (one decimal) and the peak, and is the limit kept?"}
+  - {id: l2, shape: load, prompt: "Five load samples for {project} read {readings}. An alert is raised when their mean is higher than {limit}. Is the load acceptable? Give the mean and the highest value."}
+  - {id: l3, shape: load, prompt: "project: {project}; cpu samples: {readings}; allowed average: up to {limit}. Report average load to one decimal, peak load, and whether the target is met."}
+  - {id: g1, shape: growth, prompt: "On {start} the volume of {project} holds {used}. It grows by {daily} every day and its size is {size}. On which day is it full, and is there still space on {asked}?"}
+  - {id: g2, shape: growth, prompt: "Forecast for {project}: used {used} on {start}, plus {daily} per day, capacity {size}. Will it last until {asked} without being full? Name the day the capacity is reached."}
+  - {id: g3, shape: growth, prompt: "When does the disk of {project} reach its capacity of {size}, if it holds {used} on {start} and gains {daily} each day after that? We check it on {asked}."}
+  - {id: p1, shape: pods, prompt: "{project} wants to run {pods} on one node with {node} of memory. 1 GiB is 1024 MiB. How much memory is requested in total, and does it fit?"}
+  - {id: p2, shape: pods, prompt: "Memory check for {project}. Requests: {pods}. Node memory: {node} (1024 MiB per GiB). Do all pods fit, and what is the sum?"}
+  - {id: p3, shape: pods, prompt: "Can a node with {node} of memory take {pods}? The project is {project}. Use 1024 MiB for one GiB and give the total."}
+test:
+  - {id: q9, shape: quota, prompt: "How close is {project} to its storage ceiling of {quota}? It keeps {parts}. Please answer with the sum, the percentage to one decimal, and a clear verdict."}
+  - {id: b9, shape: bill, prompt: "Finance put aside {budget} for {project}. Usage this month was {hours} hours on every one of {machines} servers, {free} of those server hours cost nothing, and the rest cost {price} each. Is the money enough?"}
+  - {id: l9, shape: load, prompt: "Monitoring of {project} shows {readings} at five moments. Somebody asks if the mean load respects the ceiling of {limit}, and what the worst moment was."}
+  - {id: g9, shape: growth, prompt: "A {size} disk belongs to {project}. At the start, {start}, {used} are taken, and each following day adds {daily}. Tell the team when nothing more fits and if {asked} is still safe."}
+  - {id: p9, shape: pods, prompt: "Before the rollout of {project}: the cluster has one node of {node}, and the plan is {pods}. With 1024 MiB to the GiB, will the scheduler place everything?"}

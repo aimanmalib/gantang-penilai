@@ -1,0 +1,79 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/FLIGHT_AVAILABILITY",
+ "read_at": "2026-12-24T21:02Z",
+ "family": "FLIGHT_AVAILABILITY",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "flight",
+    "type": "string",
+    "required": true,
+    "description": "Flight number or route"
+   },
+   {
+    "name": "date",
+    "type": "date",
+    "required": true,
+    "description": "Date of travel"
+   }
+  ],
+  "schema_version": 4,
+  "served_by": "FLIGHT_AVAILABILITY"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "flight",
+    "description": "Flight number or route checked",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "date",
+    "description": "Date of travel",
+    "type": "date",
+    "off_chain": true
+   },
+   {
+    "name": "available",
+    "description": "Whether seats are available",
+    "type": "bool",
+    "true_when": [
+     "true",
+     "yes",
+     "available"
+    ],
+    "false_when": [
+     "false",
+     "no",
+     "0",
+     "unavailable",
+     "not available",
+     "sold out"
+    ],
+    "scored": true
+   },
+   {
+    "name": "price",
+    "description": "Lowest available fare",
+    "type": "number",
+    "unit": "currency units",
+    "range": [
+     0,
+     1000000
+    ],
+    "decimals": 6,
+    "off_chain": true
+   },
+   {
+    "name": "currency",
+    "description": "Currency of the fare",
+    "type": "string",
+    "off_chain": true
+   }
+  ],
+  "format_version": 4,
+  "served_by": "FLIGHT_AVAILABILITY"
+ }
+}

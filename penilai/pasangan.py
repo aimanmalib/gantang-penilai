@@ -6,7 +6,8 @@
 A generator is three files:
   penjana/<module>.py            KINDS {field: kind}, ERRORS {name: field it makes wrong}, make(rng, template) -> Row   (first path)
   penjana/kedua/<module>.py      answer(facts) -> {field: value}, standard library only                                (second path)
-  penjana/templat/<module>.yaml  train, test: lists of templates with `id` and `prompt`; phrases: {yes/no field: {yes: [...], no: [...]}}
+  penjana/templat/<module>.yaml  train, test: lists of templates with `id` and `prompt`; phrases: {yes/no field: {yes: [...], no: [...]}},
+                                 at the top and in each of the `shapes` (see penilai/bentuk.py)
 
 Each answer text carries its claims: the field and the exact words that state it. The checks read those words back, so a text cannot say
 one thing while the record says another, and a number, quantity, date or yes/no phrase that is neither claimed nor in the question drops the row.
@@ -159,8 +160,9 @@ def nothing_unclaimed(row: Row, gen: Generator, config: dict) -> bool:
 
 
 def facts_in_question(row: Row, gen: Generator, config: dict) -> bool:
-    """The question shows every number, date and word the second path computes from."""
-    numbers, dates, prompt = bacaan.find_numbers(row.prompt), bacaan.find_dates(row.prompt), row.prompt.lower()
+    """The part of the question the node shows holds every number, date and word the second path computes from."""
+    seen = row.prompt[:config["data"]["question_chars"]]
+    numbers, dates, prompt = bacaan.find_numbers(seen), bacaan.find_dates(seen), seen.lower()
 
     def shown(value) -> bool:
         if isinstance(value, dict):
@@ -259,6 +261,22 @@ def template_findings(templates: dict[str, list[dict]], config: dict) -> list[st
     return found
 
 
+def all_phrases(spec: dict) -> dict:
+    """The yes/no words of the whole generator: the checks must know every phrase of every shape."""
+    out: dict = {}
+    for part in (spec, *(spec.get("shapes") or {}).values()):
+        for field, sides in (part.get("phrases") or {}).items():
+            known = out.setdefault(field, {"yes": [], "no": []})
+            for side in known:
+                known[side] += [p for p in sides[side] if p not in known[side]]
+    return out
+
+
+def pairs_wanted(slug: str, config: dict) -> int:
+    """Training pairs to build: the shared start sees many more steps than a family, so it gets more pairs."""
+    return config["data"]["shared_start_pairs" if slug == tetapan.SHARED else "pairs_min"]
+
+
 def load(slug: str, config: dict, package: str = "penjana") -> Generator:
     module = slug.replace("-", "_")
     first = importlib.import_module(f"{package}.{module}")
@@ -266,7 +284,7 @@ def load(slug: str, config: dict, package: str = "penjana") -> Generator:
     here = pathlib.Path(first.__file__).parent
     spec = yaml.safe_load((here / "templat" / f"{module}.yaml").read_text())
     templates = {key: spec[key] for key in ("train", "test")}
-    phrases = spec.get("phrases") or {}
+    phrases = all_phrases(spec)
     found = path_findings(pathlib.Path(first.__file__), pathlib.Path(second.__file__)) + template_findings(templates, config)
     found += [f"{f}: kind {k} is not allowed" for f, k in first.KINDS.items() if k not in config["data"]["value_kinds"]]
     found += [f"{f}: yes/no field without phrases" for f, k in first.KINDS.items() if k == "yes_no" and f not in phrases]
@@ -281,7 +299,7 @@ def build(gen: Generator, config: dict, seed: int | None = None) -> tuple[list[R
     rule = config["data"]
     seed = rule["seed"] if seed is None else seed
     out, dropped, tried = {}, Counter(), 0
-    for split, wanted in (("train", rule["pairs_min"]), ("test", rule["test_pairs"])):
+    for split, wanted in (("train", pairs_wanted(gen.name, config)), ("test", rule["test_pairs"])):
         rows, seen, templates = [], set(), gen.templates[split]
         for n in range(wanted * rule["attempts_factor"]):
             if len(rows) == wanted:

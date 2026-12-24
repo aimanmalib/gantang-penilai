@@ -73,6 +73,19 @@ def test_facts_from_the_question_may_be_repeated():
     assert row_findings(row, GEN, CONFIG) == []
 
 
+def test_facts_behind_the_cut_do_not_count():
+    """The node cuts the question; a fact after the cut is not shown to the judge."""
+    late = "Please read this note about our backups first. " * 8 + GOOD.prompt
+    assert row_findings(replace(GOOD, prompt=late), GEN, CONFIG) == ["facts_in_question"]
+
+
+def test_the_shared_start_gets_more_pairs():
+    assert pasangan.pairs_wanted("umum", CONFIG) == CONFIG["data"]["shared_start_pairs"] > pasangan.pairs_wanted("stor", CONFIG) == CONFIG["data"]["pairs_min"]
+    small = copy.deepcopy(SMALL)
+    small["data"].update(pairs_min=20, test_pairs=5, shared_start_pairs=40)
+    assert [pasangan.build(replace(GEN, name=n), small)[2]["train"] for n in ("umum", "stor")] == [40, 20]
+
+
 def test_one_changed_value_breaks_the_agreement():
     """A fact, or a value of the first path, or only its unit: the two paths disagree and the row is dropped."""
     for change in ({"total": "1200 TB"}, {"end": "2027-03-12"}, {"copies": 13}, {"fits": False}):

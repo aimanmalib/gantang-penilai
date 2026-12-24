@@ -1,0 +1,86 @@
+# Wording for the credit score generator. See penilai/bentuk.py. The people are made up.
+names:
+  first: [Aida, Boris, Carla, Dewi, Emil, Farah, Goran, Hana, Imran, Jonas, Katya, Liang, Mira, Nadia, Oscar, Priya, Rafael, Sofia, Tomas, Umar, Vera, Wen, Yusuf, Zara]
+  last: [Adler, Brandt, Castillo, Dahl, Eriksen, Fontaine, Gupta, Hassan, Ivanov, Jensen, Kaya, Lim, Moreau, Novak, Okafor, Petrov, Quinn, Rossi, Silva, Tan]
+  ceiling: [10, 20, 25, 30, 35, 40, 50]
+phrases:
+  confirmed:
+    "yes": ["yes", "true", "verified"]
+    "no": ["no", "false", "refused"]
+shapes:
+  middle:
+    label: person
+    phrases:
+      confirmed:
+        "yes": ["the requirement is met", "the applicant qualifies", "yes, the score is high enough", "the check passes"]
+        "no": ["the requirement is not met", "the applicant does not qualify", "no, the score is too low", "the check fails"]
+    sentences:
+      - "{person}: {confirmed}. The middle score is {score}, {points} points away from the minimum."
+      - "For {person}, {confirmed}."
+      - "The score that counts for {person} is {score}."
+      - "Ordering the three scores puts {score} in the middle. Against a minimum of {minimum}, {confirmed} (file of {person})."
+      - "The distance to the minimum of {minimum} is {points} points for {person}."
+      - "Neither the best nor the worst report is used. That leaves {score} for {person}; compared with {minimum} the gap is {points} points, so {confirmed}."
+      - "Middle score {score}, gap {points}, file of {person}."
+  changes:
+    label: person
+    phrases:
+      confirmed:
+        "yes": ["the stated score is right", "the claim holds", "yes, the figures agree", "the score is verified"]
+        "no": ["the stated score is wrong", "the claim does not hold", "no, the figures differ", "the score cannot be verified"]
+    sentences:
+      - "{person}: {confirmed}. The changes lead to {score}."
+      - "The changes ({steps}) take {person} from {start} to {score}, so {confirmed}."
+      - "For {person}, {confirmed}."
+      - "The current score of {person} should be {score}."
+      - "Difference between the stated and the computed score of {person}: {points} points."
+      - "Starting at {start} and applying every change in turn gives {score}. The application of {person} says {claimed}, a difference of {points} points. Therefore {confirmed}."
+      - "Computed score {score}; stated {claimed}; off by {points}; applicant {person}."
+  cards:
+    label: person
+    phrases:
+      confirmed:
+        "yes": ["the use is under the ceiling", "the rule is respected", "yes, it stays below", "the check passes"]
+        "no": ["the use is over the ceiling", "the rule is broken", "no, it goes above", "the check fails"]
+    sentences:
+      - "{person} uses {utilisation} of the total limit; {confirmed}."
+      - "Utilisation for {person}: {utilisation}."
+      - "For {person}, {confirmed}."
+      - "All balances over all limits gives {utilisation}. The ceiling is {ceiling}%, so for {person} {confirmed}."
+      - "Balances and limits are added up first and divided afterwards, card by card shares are not averaged. For {person} this gives {utilisation}. Next to the ceiling of {ceiling}%, {confirmed}."
+      - "The cards of {person} are drawn to {utilisation} in total."
+  validity:
+    label: person
+    phrases:
+      confirmed:
+        "yes": ["the report can still be used", "the report is still valid", "yes, it is in time", "the score counts"]
+        "no": ["the report can no longer be used", "the report has expired", "no, it is too old", "the score does not count"]
+    sentences:
+      - "{person}: {confirmed}. Last valid day: {valid_until}."
+      - "On {used}, {confirmed} for {person}."
+      - "The report on {person} runs out after {valid_until}."
+      - "Issued {issued} and good for {days} days, the report on {person} is valid up to {valid_until}; {confirmed}."
+      - "The score of {listed} is not the question here, only the age of the report. Counting {days} days from {issued} ends on {valid_until}. The file of {person} was opened on {used}, so {confirmed}."
+      - "Last usable day for {person}: {valid_until}."
+train:
+  - {id: m1, shape: middle, prompt: "Three bureaus report {a}, {b} and {c} for {person}. The lender uses the middle score and asks for at least {minimum}. Does the applicant qualify, and by how many points is the minimum met or missed?"}
+  - {id: m2, shape: middle, prompt: "Verify the credit score of {person}. Bureau scores: {a}, {b}, {c}. Rule: take the median. Minimum: {minimum}. Report the score used and whether it passes."}
+  - {id: m3, shape: middle, prompt: "CREDIT_SCORE_VERIFY for {person}: bureau 1 says {a}, bureau 2 says {b}, bureau 3 says {c}. The highest and the lowest are ignored. Is the remaining score {minimum} or more?"}
+  - {id: m4, shape: middle, prompt: "A loan needs a middle score of {minimum} or better. {person} has {a}, {b} and {c} on file. Which score counts, and is it enough?"}
+  - {id: h1, shape: changes, prompt: "{person} had a credit score of {start}. Since then it changed by {steps}. The application states {claimed}. Is that right, and what should the score be?"}
+  - {id: h2, shape: changes, prompt: "Check the stated score of {person}: {claimed}. History: opening score {start}, then changes {steps}. Give the correct score and the difference in points."}
+  - {id: h3, shape: changes, prompt: "opening score: {start}; monthly changes: {steps}; claimed score now: {claimed}; applicant: {person}. Verify the claim."}
+  - {id: h4, shape: changes, prompt: "According to {person} the score is now {claimed}. The file shows {start} at first and these movements afterwards: {steps}. Do the numbers agree?"}
+  - {id: u1, shape: cards, prompt: "{person} has these card balances and limits: {cards}. What is the total utilisation, rounded to one decimal, and is it below {ceiling}%?"}
+  - {id: u2, shape: cards, prompt: "Credit check on {person}. Cards (balance of limit): {cards}. The policy wants overall utilisation under {ceiling}%. Work it out to one decimal place and decide."}
+  - {id: u3, shape: cards, prompt: "Does {person} keep card use under {ceiling}% of the combined limit? Balances: {cards}. Please state the percentage with one decimal."}
+  - {id: u4, shape: cards, prompt: "applicant: {person}; cards: {cards}; maximum utilisation: below {ceiling}%. Return the overall share, one decimal, and whether the rule is respected."}
+  - {id: v1, shape: validity, prompt: "The credit report of {person} (score {listed}) was issued on {issued} and is valid for {days} days after that date. The bank reads it on {used}. Can it still be used, and what is its last valid day?"}
+  - {id: v2, shape: validity, prompt: "Can a report dated {issued} with a score of {listed} support the application {person} files on {used}? Reports stay valid until {days} days after issue, that day included."}
+  - {id: v3, shape: validity, prompt: "applicant: {person}; score: {listed}; report date: {issued}; validity: {days} days from the report date; decision date: {used}. Is the report valid on the decision date? Until when?"}
+  - {id: v4, shape: validity, prompt: "We hold a score of {listed} for {person}, pulled on {issued}. Our rule lets us rely on it for {days} days. Today is {used}. Is it still valid, and up to which date?"}
+test:
+  - {id: m9, shape: middle, prompt: "Someone claims that {person} clears the bar of {minimum}. The bank looks at the second best of three reports, which read {b}, {a} and {c}. Confirm or deny, with the margin in points."}
+  - {id: h9, shape: changes, prompt: "Last year the score of {person} stood at {start}. The bureau has since booked {steps}. A broker quotes {claimed} today. Should we trust the quote?"}
+  - {id: u9, shape: cards, prompt: "Add up what {person} owes on every card and compare it with the sum of the limits ({cards}). Is the ratio, to one decimal, smaller than {ceiling}%?"}
+  - {id: v9, shape: validity, prompt: "How long may we lean on the {listed} score for {person}? It was drawn {issued}, and the policy allows {days} days of use. The meeting is on {used}; tell us if that is in time."}

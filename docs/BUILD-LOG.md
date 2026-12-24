@@ -23,3 +23,13 @@
 - An adapter refused by a passing engine fault used to stay refused until a restart. Now only a fault of the file itself is final.
 - The tests use the kit's small foundation and its recorded bits, with the race detector. They share one engine, because compiling it took most of the first run's
   three minutes.
+
+## 24 December 2026: the shared start and the first four families
+
+- Generators for the shared start (nine kinds of question), hotel and flight availability, credit score checks and cloud usage. Each has a second path and a YAML file with
+  the wording; `penilai/bentuk.py` writes the texts.
+- Full sets on the lab server: 12,000 pairs for the shared start, 3,000 for each family, 300 test pairs each, no row dropped. The kit's check passes without a warning.
+  Its word count finds the wrong answer in 50.7 to 54.5 % of cases, and the answer closest to the reference is right in 54.0 to 58.4 %. Figures: `rekod/data.json`.
+- The checks caught wording faults while the generators were written: a question that gave hours without their unit, a phrase that was also the name of a field, and a slot
+  with the name of an answer.
+- Questions are read only up to the 400th character now, as the node cuts them there.
