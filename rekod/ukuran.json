@@ -52,5 +52,15 @@
    {"precision": "fp16", "checkpointing": 0, "micro": 4, "tokens": 261, "s_per_pair": 0.1273, "memory_gb": 8.5},
    {"precision": "fp16", "checkpointing": 0, "micro": 4, "tokens": 261, "s_per_pair": 0.1214, "memory_gb": 8.5}
   ]
+ },
+ "scoring_server": {
+  "measured_at": "2026-12-24T02:16:00Z", "cpus": 2, "texts_tokens": [24, 150, 512, 512],
+  "runs": [
+   {"server": "adapterexec", "lanes": 1, "s_per_batch": 57.2, "memory_gb": 2.8},
+   {"server": "pelayan", "lanes": 1, "s_per_batch": 60.1, "memory_gb": 2.8},
+   {"server": "pelayan", "lanes": 2, "s_per_batch": 32.8, "memory_gb": 3.0}
+  ],
+  "same_bits": true, "adapters": 2,
+  "note": "ukur/skor_sama.sh: two random test adapters asked at the same time; the first batch is timed, the second one waits its turn"
  }
 }
