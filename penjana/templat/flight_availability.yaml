@@ -64,7 +64,7 @@ train:
   - {id: s3, shape: seats, prompt: "FLIGHT_AVAILABILITY request. flight: {flight}; date: {date}; party: {party}. Inventory: capacity {seats}, sold {sold}, held {held}. Return available and seats left."}
   - {id: s4, shape: seats, prompt: "We are {party} flying {route} on {date}. {flight} sold {sold} of its {seats} seats and keeps {held} back for operations. Do we fit?"}
   - {id: c1, shape: cabins, prompt: "Fares on {flight}, {date}, per person with seats left: {offers}. What is the lowest fare that seats {party} together, and what is the total?"}
-  - {id: c2, shape: cabins, prompt: "{party} want to fly {route} on {date} with {flight}, all on the same fare. Offers: {offers}. Give the cheapest usable price and the full bill in {currency}."}
+  - {id: c2, shape: cabins, prompt: "Booking for {party}, {route}, {date}, on {flight}, all on the same fare. Offers: {offers}. Give the cheapest usable price and the full bill in {currency}."}
   - {id: c3, shape: cabins, prompt: "flight: {flight}; date: {date}; {party}; offers: {offers}. Which price applies if everyone must have the same fare, and what do they pay in all?"}
   - {id: c4, shape: cabins, prompt: "Look at these fares for {flight} on {date}: {offers}. A fare can only be used when it has a seat for each of the {party}. Name the lowest one and add up the cost."}
   - {id: w1, shape: weekdays, prompt: "{flight} from {route} operates on {days} only. Is there a flight on {date}? What is the first operating date on or after that day?"}

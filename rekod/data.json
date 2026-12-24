@@ -78,7 +78,7 @@
    }
   },
   "flight-availability": {
-   "digest": "d6d986d4b819144478093b383544ad001e863f4f538a2d366ad48c08fef4b9ea",
+   "digest": "aa1900af6b5727444479bf693f3f28b3fd82c7d3f63bc2530aa49bfa73f28521",
    "train": 3000,
    "test": 300,
    "tried": 3300,
@@ -88,13 +88,13 @@
     "miscounted_seats": 281,
     "forgot_held_seats": 264,
     "flipped_decision": 768,
-    "total_currency": 170,
-    "full_cabin_fare": 173,
-    "one_passenger_off": 178,
+    "total_currency": 154,
+    "one_passenger_off": 190,
     "week_off": 269,
     "closing_day_off": 212,
     "hour_off": 186,
     "single_fare": 119,
+    "full_cabin_fare": 177,
     "wrong_currency": 187,
     "neighbour_day": 260,
     "departure_time": 233
@@ -103,12 +103,12 @@
    "kit_percent": {
     "unique negatives": 100.0,
     "largest single neg": 0.0,
-    "length shortcut": 50.7,
+    "length shortcut": 50.4,
     "held-out leak": 0.0,
-    "surface probe": 50.7,
+    "surface probe": 50.4,
     "with a reference": 100.0,
-    "reference overlap": 54.0,
-    "better == reference": 31.8
+    "reference overlap": 53.9,
+    "better == reference": 32.1
    },
    "tokens": {
     "median": 109,

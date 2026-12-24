@@ -29,7 +29,9 @@
 - Generators for the shared start (nine kinds of question), hotel and flight availability, credit score checks and cloud usage. Each has a second path and a YAML file with
   the wording; `penilai/bentuk.py` writes the texts.
 - Full sets on the lab server: 12,000 pairs for the shared start, 3,000 for each family, 300 test pairs each, no row dropped. The kit's check passes without a warning.
-  Its word count finds the wrong answer in 50.7 to 54.5 % of cases, and the answer closest to the reference is right in 54.0 to 58.4 %. Figures: `rekod/data.json`.
+  Its word count finds the wrong answer in 50.4 to 54.5 % of cases, and the answer closest to the reference is right in 53.9 to 58.4 %. Figures: `rekod/data.json`.
 - The checks caught wording faults while the generators were written: a question that gave hours without their unit, a phrase that was also the name of a field, and a slot
   with the name of an answer.
 - Questions are read only up to the 400th character now, as the node cuts them there.
+- Reading a sample by eye found what no check saw: for one passenger, a wrong total was the fare multiplied by itself. It was wrong, as it should be, but absurd. A test now
+  walks the cases of every kind of question and refuses wrong amounts far out of proportion.

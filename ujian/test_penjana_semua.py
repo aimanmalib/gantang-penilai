@@ -2,7 +2,9 @@
 import calendar
 import copy
 import datetime as dt
+import importlib
 import json
+import random
 import re
 from dataclasses import replace
 
@@ -99,3 +101,21 @@ def test_names_on_every_text_are_filled(made):
     for row in made[1] + made[2]:
         for text in (row.prompt, row.truth.text, row.chosen.text, row.rejected.text):
             assert not re.search(r"\{\w+\}", text) and "None" not in text
+
+
+SCALE_ERRORS = {"unit_slip", "point_slip"}  # wrong by a factor on purpose
+
+
+@pytest.mark.parametrize("slug", SLUGS)
+def test_wrong_amounts_stay_believable(slug):
+    """A wrong value thousands of times too large would be spotted without reading the question. Looks at the cases themselves, so rare ones are met."""
+    module = importlib.import_module(f"penjana.{slug.replace('-', '_')}")
+    for shape in module.SPEC["shapes"]:
+        for n in range(300):
+            case = getattr(module, shape)(random.Random(n))
+            for error, wrong in case.wrong.items():
+                right = case.right[module.ERRORS[error]]
+                if isinstance(right, tuple):
+                    right, wrong = right[0], wrong[0]
+                if type(right) is int and right and error not in SCALE_ERRORS:
+                    assert 0 <= wrong <= 100 * right, (shape, error, right, wrong)

@@ -45,7 +45,7 @@ def cabins(rng):
     return Case({"offers": [[k, bentuk.cash(f), n] for k, f, n in offers], "party": party, "currency": code},
                 {"price": (fare, code), "total": (fare * party, code)},
                 {"full_cabin_fare": (other, code), "wrong_currency": (fare, bentuk.other_currency(rng, code)),
-                 "one_passenger_off": (fare * (party + rng.choice([-1, 1]) if party > 1 else 2 * fare), code), "single_fare": (fare, code),
+                 "one_passenger_off": (fare * (party + rng.choice([-1, 1] if party > 1 else [1])), code), "single_fare": (fare, code),
                  "total_currency": (fare * party, bentuk.other_currency(rng, code))}, FORMS,
                 _flight(rng) | {"date": bentuk.day(rng, bentuk.random_day(rng)), "party": _party(party), "currency": code,
                                 "offers": "; ".join(f"{k} {bentuk.cash(f)} {code}, {bentuk.plural(n, 'seat')}" for k, f, n in offers)})
