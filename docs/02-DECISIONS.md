@@ -31,3 +31,18 @@ vectors. The sampling error at 0.7 is about 0.01.
 
 `scripts/gate.sh` needs only `uv`: no model, GPU or network access to the node. The kit's data check needs its own checkout and numpy, so it runs as a separate command
 before training; its warnings are treated as failures.
+
+## D7. The scoring server is the kit's runtime behind our own routes
+
+The kit's `adapterexec` serves one adapter per process, and each process holds the whole foundation (2.9 GB). Ours loads the foundation once and keeps every adapter
+on it, with the kit imported as a Go module at the pinned commit, so no scoring code is copied. `ukur/skor_sama.sh` checks the bits against `adapterexec`.
+
+## D8. One batch at a time, two texts at once
+
+One queue, three batches waiting, then 503: the node retries a 503, but a batch that waits past its 30 minutes is lost anyway. Within a batch two texts are scored at
+once on 2 CPUs. That halves the time and leaves the bits alone; measurements in `rekod/ukuran.json` `scoring_server`. Way back: `lanes` in `config/pelayan.json`.
+
+## D9. The foundation is mounted, not baked into the image
+
+The image is about 40 MB and does not change when a model file moves. The server checks the pinned hashes at start and refuses anything else. The health check allows
+300 seconds for the start, since loading takes about half a minute on 2 free CPUs and longer on busy ones.

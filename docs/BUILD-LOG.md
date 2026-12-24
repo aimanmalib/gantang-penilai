@@ -16,3 +16,10 @@
 - `penilai/tetapan.py` refuses a configuration that is looser than the fixed limits.
 - The kit's own data check refused the example generator twice. In 3,000 pairs only wrong answers used terabytes, and a word count found them in 77.6 % of cases.
   With that repaired, wrong answers still used the full sentence more often (67.3 % of 900 pairs). Now both sides draw from the same forms and it passes at 51.6 %.
+
+## 24 December 2026: the scoring server
+
+- `pelayan/` serves every adapter in a folder from one foundation: scores, package downloads, health. New files are loaded while it runs.
+- An adapter refused by a passing engine fault used to stay refused until a restart. Now only a fault of the file itself is final.
+- The tests use the kit's small foundation and its recorded bits, with the race detector. They share one engine, because compiling it took most of the first run's
+  three minutes.

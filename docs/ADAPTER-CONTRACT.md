@@ -73,9 +73,16 @@ One process loads the foundation once and serves every adapter:
 
 - `POST /skor/<slug>` with `{"batch":[{"tokens":[...]}], "foundation_hash", "adapter_hash", "tokenizer_hash", "input_root"}`.
   Reply: `{"results":[{"score": <f32 bits as uint32>}], ...}` in order, plus the identity that was actually used. Same bits as the kit's `adapterexec`.
+  A slug may have several versions: the one named by `adapter_hash` answers, or else the newest. A registered version keeps working after the next one arrives.
+- A text that cannot be scored (no tokens, a token outside the vocabulary) gets `{"error": ...}` in its own place. A fault of the server is a 503 for the whole
+  batch, because the node counts an item error against the adapter.
 - 400 without a `batch` array, at most 100 items and 1 MiB. Requests wait in one queue. A full queue answers 503, never a partial result.
 - `GET /adapter/<slug>-v<n>.safetensors`: immutable bytes. A new version is a new name.
-- `GET /skor/healthz`: foundation hash and the list of loaded adapters.
+- `GET /skor/healthz`: foundation hash, the list of loaded adapters, the reason for each refused file, and the queue.
+- Packages are read from one folder, checked every few seconds. A file is refused when its name is not `<slug>-v<n>.safetensors`, when the package was built for another
+  family or class, or when its bytes changed after it was loaded.
+- `config/pelayan.json` holds the settings, `Dockerfile` the image; the foundation and the adapters are mounted. `scripts/gate-go.sh` runs the tests.
+  `ukur/skor_sama.sh` compares the server with `adapterexec` on the real foundation.
 
 No redirect, no HTML in front of it, and no proxy that cuts requests at 100 seconds: a batch takes minutes.
 

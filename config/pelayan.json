@@ -1,0 +1,15 @@
+{
+  "note": "The scoring server. The model and engine identities come from latihan.json; the batch limit of 100 comes from the kit.",
+  "listen": ":8080",
+  "class": "judgment",
+  "foundation_version": "minicheck-deberta-v3-large",
+  "lanes": 2,
+  "memory_mib": 3584,
+  "resident_adapters_max": 16,
+  "score_timeout_seconds": 300,
+  "waiting_max": 3,
+  "body_bytes_max": 1048576,
+  "body_seconds": 30,
+  "scan_seconds": 10,
+  "stop_seconds": 8
+}

@@ -1,0 +1,6 @@
+# only what the scoring server needs
+*
+!pelayan
+pelayan/*_test.go
+!config/pelayan.json
+!config/latihan.json
