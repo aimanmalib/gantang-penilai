@@ -34,13 +34,13 @@ before training; its warnings are treated as failures.
 
 ## D7. The scoring server is the kit's runtime behind our own routes
 
-The kit's `adapterexec` serves one adapter per process, and each process holds the whole foundation (2.9 GB). Ours loads the foundation once and keeps every adapter
+The kit's `adapterexec` serves one adapter per process, and each process holds the whole foundation (about 3 GB). Ours loads the foundation once and keeps every adapter
 on it, with the kit imported as a Go module at the pinned commit, so no scoring code is copied. `ukur/skor_sama.sh` checks the bits against `adapterexec`.
 
 ## D8. One batch at a time, two texts at once
 
 One queue, three batches waiting, then 503: the node retries a 503, but a batch that waits past its 30 minutes is lost anyway. Within a batch two texts are scored at
-once on 2 CPUs. That halves the time and leaves the bits alone; measurements in `rekod/ukuran.json` `scoring_server`. Way back: `lanes` in `config/pelayan.json`.
+once on 2 CPUs. That nearly halves the time (60.1 to 32.8 seconds for four texts) and leaves the bits alone; measurements in `rekod/ukuran.json` `scoring_server`. Way back: `lanes` in `config/pelayan.json`.
 
 ## D9. The foundation is mounted, not baked into the image
 
