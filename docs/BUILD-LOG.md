@@ -123,7 +123,7 @@
 - Registrations 2111, 2112, 2120, 2121, 2123, 2124, 2132 and 2133 all wait at the node, so nothing has been won or lost yet. The first six are past the endpoint check and wait for the next seed
   epoch. The last two are at the stage before that check.
 
-## 26 December 2026: the last six families are queued
+## 25 December 2026: the last six families are queued
 
 - The two registrations that were at the stage before the endpoint check, 2132 and 2133, are past it. All eight now wait for the next seed epoch of the node.
 - A third kernel is in `config/barisan.json`: agent tasks, port scan audits, carrier serviceability, shipping rates, purchase checks and social bot detection. It may use 0.8 GPU hours at
