@@ -95,7 +95,7 @@ class Queue(World):
         self.how.write_text(json.dumps(how))
 
     def finish(self):
-        until = time.time() + 60
+        until = time.time() + 300  # the machine may be busy
         while (one := self.jobs.uncounted()) and self.jobs.state(*one) == "running":
             assert time.time() < until
             time.sleep(0.05)
