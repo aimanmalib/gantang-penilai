@@ -152,6 +152,17 @@ One process loads the foundation once and serves every adapter:
 - `config/pelayan.json` holds the settings, `Dockerfile` the image; the foundation and the adapters are mounted. `scripts/gate-go.sh` runs the tests.
   `ukur/skor_sama.sh` compares the server with `adapterexec` on the real foundation.
 
+### Running it
+
+    bash deploy/model.sh state/skor/model      the foundation, 1.8 GB, every hash checked
+    bash deploy/deploy.sh                      build the commit, start it, score two texts through the public address (--status, --undur)
+    bash deploy/terbit.sh <package>            put one package on the running server; ends when the public address shows it
+
+- `deploy/deploy.conf` holds the settings; `state/deploy/host.conf` changes them for one machine. A release waits for running batches first, and a failed one goes back by itself.
+- One address may have two batches in the queue of four, and send 30 a minute (`deploy/traefik.yaml`). More gets a 429, which the node takes as "try again".
+- `foundation-only` is a package whose LoRA is zero: the foundation itself, for comparison. It is never registered.
+- `python3 ukur/skor_sama.py live <https://host>` checks a running server, `long <endpoint> 30` times the longest batch the node sends.
+
 No redirect, no HTML in front of it, and no proxy that cuts requests at 100 seconds: a batch takes minutes.
 
 ## A GPU run

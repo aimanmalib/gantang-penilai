@@ -1,0 +1,46 @@
+# Routes of the scoring server. deploy.sh copies this file into the proxy. The rules are longer than the one of the API on the same name, so they win;
+# the API's router also turns http into https. Batches take minutes, so nothing here limits the time of a reply.
+http:
+  routers:
+    gantang-skor:
+      entryPoints: [https]
+      rule: Host(`gantang.aimanmalib.com`) && (PathPrefix(`/skor/`) || PathPrefix(`/adapter/`))
+      service: gantang-skor
+      middlewares: [gantang-skor-headers, gantang-skor-retry]
+      tls:
+        certResolver: letsencrypt
+    gantang-skor-batch:
+      entryPoints: [https]
+      rule: Host(`gantang.aimanmalib.com`) && (PathPrefix(`/skor/`) || PathPrefix(`/adapter/`)) && Method(`POST`)
+      service: gantang-skor
+      middlewares: [gantang-skor-headers, gantang-skor-rate, gantang-skor-share, gantang-skor-retry]
+      tls:
+        certResolver: letsencrypt
+  middlewares:
+    gantang-skor-headers:
+      headers:
+        stsSeconds: 31536000
+        contentTypeNosniff: true
+        referrerPolicy: no-referrer
+        frameDeny: true
+    # The server holds four batches. One address gets two of them, so nobody can fill the queue alone. The node takes a 429 as "try again".
+    gantang-skor-share:
+      inFlightReq:
+        amount: 2
+        sourceCriterion:
+          ipStrategy: {depth: 0}
+    gantang-skor-rate:
+      rateLimit:
+        average: 30
+        period: 1m
+        burst: 20
+    # Loading the model takes about a minute. A request that arrives meanwhile waits for the new container.
+    gantang-skor-retry:
+      retry:
+        attempts: 40
+        initialInterval: 2s
+  services:
+    gantang-skor:
+      loadBalancer:
+        servers:
+          - url: http://gantang-skor:8080

@@ -38,6 +38,27 @@ def test_a_difference_is_named(answers, said):
     assert any(said in line for line in skor_sama.differences(answers))
 
 
+HEALTH = {"foundation_hash": "f", "refused": {}, "adapters": [{"score": "/skor/a"}, {"score": "/skor/b"}]}
+
+
+@pytest.mark.parametrize("health, bits, said", [
+    (HEALTH, [[1, 2], [1, 2]], None),
+    (HEALTH, [[1, 2], [1, 3]], "then"),
+    (HEALTH, [[1], [1]], "then"),
+    (HEALTH | {"foundation_hash": "other"}, [[1, 2], [1, 2]], "not the pinned"),
+    (HEALTH | {"refused": {"b-v1.safetensors": "bad"}}, [[1, 2], [1, 2]], "refused: bad"),
+    (HEALTH | {"adapters": []}, [], "no adapter"),
+])
+def test_a_running_server_is_judged_by_its_scores(health, bits, said):
+    answers = iter(bits)
+    wrong = skor_sama.faults(health, "f", lambda path: {"bits": next(answers)})
+    assert (wrong == []) if said is None else (len(wrong) == 1 and said in wrong[0])
+
+
+def test_a_server_that_does_not_answer_is_a_fault():
+    assert "127.0.0.1:9" in skor_sama.live("http://127.0.0.1:9")[0]
+
+
 def test_the_test_adapter_is_a_whole_package():
     entries = {"head.weight": {"shape": [1024, 2], "data_offsets": [0, 8192]}, "head.bias": {"shape": [2], "data_offsets": [8192, 8200]}}
     text = json.dumps(entries).encode()

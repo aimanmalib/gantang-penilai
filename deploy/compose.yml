@@ -1,0 +1,28 @@
+# Started by deploy/deploy.sh, which sets IMAGE_TAG, MODEL_DIR and ADAPTERS_DIR. No published port: the shared proxy reaches the container by name.
+name: gantang-skor
+
+services:
+  gantang-skor:
+    image: gantang-skor:${IMAGE_TAG:?set by deploy.sh}
+    container_name: gantang-skor
+    restart: unless-stopped
+    networks: [coolify]
+    volumes:
+      - ${MODEL_DIR:?set by deploy.sh}:/data/model:ro
+      - ${ADAPTERS_DIR:?set by deploy.sh}:/data/adapters:ro
+    labels:
+      entri: 2027-telegraph-season-ii-hackathon-part-2
+    cpus: 2
+    mem_limit: 5g
+    pids_limit: 256
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+networks:
+  coolify:
+    external: true

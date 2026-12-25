@@ -112,3 +112,13 @@ after checking the registered hash, and fetches the package itself.
 
 The active adapter on one of our families trains four parts of the attention, ours two. For scoring, its change is added to the foundation's weights, which works for every
 rank and part the node accepts. Checked against the ordinary way of loading it, on a tiny model (`ukur/uji_torch.py`).
+
+## D23. The scoring server runs next to the API
+
+The plan was the lab server when the shared host has less than 18 GB free. It had 19 GB, and 17 GB with the foundation in place, above the floor of 15 GB. One machine less that
+has to stay up while the node checks. Way back: the same container on the lab server behind a small tunnel container of the same name; packages come from `state/skor/adapters`.
+
+## D24. One address gets half the queue
+
+Four batches fit into the queue and a batch may take minutes, so one caller could keep the node out. The proxy lets one address have two batches at a time. The cost: a third batch
+of the node at the same moment gets a 429, which the kit treats as a fault of the moment and not as a verdict on the adapter.
