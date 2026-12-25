@@ -86,10 +86,10 @@ A family where the foundation already reaches `gate.skip_if_base_at_least` is sk
 
     bash ukur/eksport.sh <session output> <slug>:<version>...
 
-It runs on a machine with the kit, writes `<slug>-v<n>.safetensors` and `<slug>-v<n>.json` (the record for `rekod/adapter/`) and registers nothing. The training record in the
+With `<slug>:<version>:<opponent.json>` the adapter that is active on the family is fetched and scored first. It runs on a machine with the kit, writes `<slug>-v<n>.safetensors` and `<slug>-v<n>.json` (the record for `rekod/adapter/`) and registers nothing. The training record in the
 package says where the data came from. The engine the node runs scores `gate.engine_texts` of the held-out texts again; a difference above `gate.engine_tolerance` fails the adapter.
-The record is written for a failing adapter too: read `verdict`. Any class but `judgment` is refused. When an adapter is active on the family, score it with
-`python -m penilai.nilai score <package> <slug> …` and pass that sheet with `--active`: it is then the opponent.
+The record is written for a failing adapter too: read `verdict`. Any class but `judgment` is refused. An adapter that is active
+on the family is the opponent (`--active` takes its scores); it may have another rank and train other parts than ours.
 
 ## Local gate before registering
 
@@ -104,6 +104,36 @@ A family where the foundation already reaches 0.95 is skipped. These pairs are e
 - Two per window, windows at least 3 hours apart. Send the second one only after the node has finished checking the first endpoint, or after 30 minutes: one batch of 30 long texts takes about 14 minutes on 2 CPUs, and both share one queue.
 - The node first asks the runnable URL for 30 texts (15 public pairs) and needs 70 % in the right order. Then it downloads the package,
   repeats the scores bit for bit, and runs 30 hidden pairs against the opponent. The adapter must win at least 2 more.
+
+`python -m penilai.daftar <slug>-v<n>` checks everything and sends nothing; `--hidup` sends. It refuses a record that did not pass the gate, a shortened trial run
+(fewer planned steps than `training` asks for, in the family or in the shared start), an opponent that has changed since the measurement, a public address with other
+bytes, a second adapter for a family that has one pending or active, and any chain but Ethereum Sepolia.
+
+- The bond is 0.10 test USDC for each registration. It is minted and approved when missing.
+- The journal `state/adapter.jsonl` gets an `intent` line before the transaction and a `result` after it. After a crash the chain decides: the event is there, or the nonce
+  went to another transaction, or the same registration is sent again with the same nonce, so that only one can ever count.
+- `python -m penilai.pantau` asks the node and keeps every change. **Lost** means the hidden round, or fewer than 70 % of the public pairs in order. Every other refusal
+  is **technical**: it is repaired and registered as a new version, whose bytes differ because the version stands in the header.
+- When the first three decisions about quality are all losses, no new training starts. Everything else stays.
+
+## The queue
+
+    bash scripts/kitar.sh [--kering]
+
+One round, started by a timer every ten minutes. It polls the node, collects finished kernels and exports, puts passing packages on the server, registers at most one,
+and starts what is next in `config/barisan.json`. `--kering` only says what would start. A failing step never holds up the others.
+
+- A kernel that ran out of time is continued by one with the next letter in its name, `continue_max` times. An entry with `"fresh": true` trains its families from the shared
+  start again, which is needed after their data was repaired; a checkpoint of other data is refused otherwise.
+- An export runs on another machine as a process of its own, in a new folder for every try. A package without a record, a lost process or a crash counts as a technical failure
+  and is tried again up to `export.tries_max` times. It is never a loss. A machine without room is not counted at all.
+- When another adapter became active on the family, it is fetched, scored on the same pairs, and the export is made again against it.
+- `python -m penilai.kitar ulang <slug>` allows a new version after a technical refusal was repaired. `python -m penilai.pantau catat` copies the records with their
+  registration ids and decisions to `rekod/adapter/`.
+- `state/gelombang-<n>-siap` appears when every family of a wave is registered or settled, `state/gelombang-<n>-diputuskan` when the node has decided about each of them.
+
+What differs between machines comes from the environment, or from `state/kitar.env`: `GANTANG_WALLET`, `GANTANG_WALLET_LOCK`, `GANTANG_SEPARATION`, `GANTANG_RUNNER`,
+`GANTANG_PUBLISH`, `GANTANG_NOTIFY`. The first lines of `penilai/daftar.py` and `penilai/kitar.py` describe them.
 
 ## Scoring server
 

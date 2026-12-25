@@ -31,6 +31,7 @@ LIMITS = [
     ("registration", "chain_id", operator.eq, 11155111),
     ("registration", "batch", operator.le, 2),
     ("registration", "gap_hours_min", operator.ge, 3),
+    ("registration", "pair_wait_minutes", operator.ge, 30),
     ("registration", "stop_after_first_losses", operator.eq, 3),
     ("registration", "attempts_max", operator.le, 14),
     ("training", "gpu_hours_total_max", operator.le, 8),

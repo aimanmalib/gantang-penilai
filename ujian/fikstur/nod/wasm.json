@@ -1,0 +1,12 @@
+{
+ "address": "0x",
+ "count": 1,
+ "wasm": [
+  {
+   "RegistrationID": 80,
+   "IntentID": "CRYPTO_PRICE",
+   "ActivationStatus": "superseded",
+   "WasmHash": "9bc6d7064c750dbc862c20ee2a4b2ef7c5fa0db32972d82ea7680559ebc27e2e"
+  }
+ ]
+}

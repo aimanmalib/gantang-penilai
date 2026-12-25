@@ -53,6 +53,7 @@
     "diamond": "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b",
     "batch": 2,
     "gap_hours_min": 3,
+    "pair_wait_minutes": 30,
     "closes_at": "2026-12-29T12:00:00+08:00",
     "stop_after_first_losses": 3,
     "attempts_max": 14,

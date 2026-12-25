@@ -89,13 +89,44 @@ def test_the_package_scores_like_the_checkpoint(tmp_path):
     lorav2.write_lora_v2(target, tensors=tensors, rank=rank, alpha=alpha, targets=targets, cls="judgment", intent="HOTEL_AVAILABILITY", foundation_hash="0",
                          foundation_version="v", tokenizer_hash="0", max_tokens=512)
     raw = target.read_bytes()
-    same = eksport.with_record(raw, {"family": "HOTEL_AVAILABILITY"})
+    same = eksport.with_record(raw, {"family": "HOTEL_AVAILABILITY"}, 1)
     target.write_bytes(same)
     size = struct.unpack("<Q", same[:8])[0]
     assert json.loads(same[8:8 + size])["__metadata__"]["training"] and (8 + size) % 8 == 0
     fresh = tiny()
     model.put_adapter(fresh, target)
     assert model.score(kit, fresh, TOK, PAIRS, TRAINING) == expected
+
+
+def test_a_package_with_more_parts_and_another_rank_is_scored(tmp_path):
+    """An opponent may train every part the node accepts; ours trains two."""
+    import sys
+
+    sys.path.insert(0, str(KIT / "tools" / "minicheck"))
+    import export_adapter
+    import lorav2
+
+    plain = tiny().unload()
+    before = model.score(kit, plain, TOK, PAIRS, TRAINING)
+    other = get_peft_model(plain, LoraConfig(task_type=TaskType.SEQ_CLS, r=4, lora_alpha=12, modules_to_save=["classifier"],
+                                             target_modules=["query_proj", "key_proj", "value_proj", "attention.output.dense"]))
+    torch.manual_seed(3)
+    with torch.no_grad():
+        for name, weight in other.named_parameters():
+            if "lora_" in name or "modules_to_save" in name:
+                weight += 0.2 * torch.randn_like(weight)
+    expected = model.score(kit, other, TOK, PAIRS, TRAINING)
+    assert max(abs(a - b) for old, new in zip(before, expected, strict=True) for a, b in zip(old, new, strict=True)) > 0.01
+    other.save_pretrained(tmp_path / "adapter")
+    tensors, rank, alpha, targets = export_adapter.convert(tmp_path / "adapter", 2, 32)
+    target = tmp_path / "x.safetensors"
+    lorav2.write_lora_v2(target, tensors=tensors, rank=rank, alpha=alpha, targets=targets, cls="judgment", intent="HOTEL_AVAILABILITY", foundation_hash="0",
+                         foundation_version="v", tokenizer_hash="0", max_tokens=512)
+    assert (rank, len(targets)) == (4, 4)
+    fresh = tiny()
+    model.put_adapter(fresh, target)
+    for one, wanted in zip(model.score(kit, fresh, TOK, PAIRS, TRAINING), expected, strict=True):
+        assert one == pytest.approx(wanted, abs=1e-4)
 
 
 def test_an_adapter_of_another_shape_is_refused(tmp_path):

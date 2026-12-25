@@ -1,7 +1,7 @@
 """Trains the shared start and the families on it. Runs as it is inside a GPU kernel (kaggle/kernel.py), or on any machine with the kit.
 
   python -m penilai.latih pack <out.pyz>                                 one file with the code, the generators and the configuration
-  python <out.pyz> run <slug>... [--shared-steps N] [--family-steps N]   in the kernel: env KIT, BASE, KELUAR, HAD_SAAT and, to go on with an earlier run, MASUK
+  python <out.pyz> run <slug>... [--shared-steps N] [--family-steps N] [--fresh]   in the kernel: env KIT, BASE, KELUAR, HAD_SAAT and, to go on with an earlier run, MASUK
   python -m penilai.latih part <slug> ...                                one training, started by `run`
 
 `run` trains the shared start on one GPU while another one scores the foundation on every family; then it trains the families, one on each GPU.
@@ -169,12 +169,14 @@ def part(slug: str, out: pathlib.Path, kit_folder: pathlib.Path, base: pathlib.P
 
 # --- all trainings of one session ---
 
-def take_over(earlier: pathlib.Path | None, out: pathlib.Path) -> list[str]:
-    """Copies the parts of an earlier run, so that this one goes on with them and its output is complete again."""
+def take_over(earlier: pathlib.Path | None, out: pathlib.Path, fresh: bool = False) -> list[str]:
+    """Copies the parts of an earlier run, so that this one goes on with them and its output is complete again. `fresh`: only the shared start."""
     if earlier is None:
         return []
     found = sorted(p.parent for p in earlier.glob("*/run.json"))
     found += sorted(p for p in earlier.iterdir() if p.is_dir() and p not in found and checkpoint(p))
+    if fresh:
+        found = [p for p in found if p.name == tetapan.SHARED]
     if not found:
         raise RunError(f"{earlier}: no earlier run to go on with")
     for folder in found:
@@ -242,7 +244,7 @@ def run(args: argparse.Namespace) -> int:
     for slug in args.slugs:
         tetapan.family_name(config, slug)
         pasangan.load(slug, config)
-    print("taken over:", take_over(pathlib.Path(os.environ["MASUK"]) if os.environ.get("MASUK") else None, out), flush=True)
+    print("taken over:", take_over(pathlib.Path(os.environ["MASUK"]) if os.environ.get("MASUK") else None, out, args.fresh), flush=True)
     steps = {True: args.shared_steps or config["training"]["shared_start_steps"], False: args.family_steps or config["training"]["family_steps"]}
     places = ["--kit", os.environ["KIT"], "--base", os.environ["BASE"], "--out", str(out)]
 
@@ -282,6 +284,7 @@ def main(argv: list[str] | None = None) -> int:
     every.add_argument("slugs", nargs="+")
     every.add_argument("--shared-steps", type=int, help="shorter, to try the whole chain")
     every.add_argument("--family-steps", type=int)
+    every.add_argument("--fresh", action="store_true", help="train the families from the shared start again, for example on repaired data")
     one = sub.add_parser("part")
     one.add_argument("slug")
     for name in ("kit", "base", "out"):

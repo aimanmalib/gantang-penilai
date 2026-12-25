@@ -1,0 +1,80 @@
+{
+ "count": 4,
+ "intents": {
+  "SOCIAL_BOT_DETECTION": {
+   "champion": null,
+   "entries": [
+    {
+     "rank": 1,
+     "registration_id": 1021,
+     "author_address": "0x1111111111111111111111111111111111111111",
+     "intent_id": "SOCIAL_BOT_DETECTION",
+     "wasm_url": "https://example.org/wasm_url",
+     "wasm_runnable_url": "https://example.org/wasm_runnable_url",
+     "wasm_hash": "b137b9965a703337d96ea68e7ffbe31a5560ebbe64adac585532d18c1e486041",
+     "activation_status": "active",
+     "stage": "canonical",
+     "registered_at": "2026-12-07T04:36:52Z",
+     "updated_at": "2026-12-07T07:01:20Z",
+     "eval": {
+      "decision": "won",
+      "reason": "promoted: won the competition for SOCIAL_BOT_DETECTION at 19 of 24 pairs vs the incumbent (registration 873) at 14 of 24 (margin 2 pairs, corpus ceb5a2998d5b)"
+     }
+    },
+    {
+     "rank": 2,
+     "registration_id": 801,
+     "author_address": "0x1111111111111111111111111111111111111111",
+     "intent_id": "SOCIAL_BOT_DETECTION",
+     "wasm_url": "https://example.org/wasm_url",
+     "wasm_runnable_url": "https://example.org/wasm_runnable_url",
+     "wasm_hash": "b7eba90b4365d10cb8c47b3ba2d128e27a1e15d6fee48e6845cbd7da9f511bb6",
+     "activation_status": "superseded",
+     "stage": "replaced",
+     "rejection_reason": "foundation_updated: built for foundation 675c4647469e021e184631ad5bf2b68ca518fcdc192100eee439a420a757300c, this node runs ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+     "registered_at": "2026-12-03T22:57:37Z",
+     "updated_at": "2026-12-04T20:17:06Z",
+     "eval": {
+      "decision": "first_canonical",
+      "reason": "promoted: first Canonical for SOCIAL_BOT_DETECTION at 87.50% on 24 pairs (floor 70%, corpus ceb5a2998d5b)"
+     }
+    },
+    {
+     "rank": 3,
+     "registration_id": 873,
+     "author_address": "0x1111111111111111111111111111111111111111",
+     "intent_id": "SOCIAL_BOT_DETECTION",
+     "wasm_url": "https://example.org/wasm_url",
+     "wasm_runnable_url": "https://example.org/wasm_runnable_url",
+     "wasm_hash": "da8fab79055f4e71e5f8ba5561cd0555b92aa5c8db38a92899c36256de202dfb",
+     "activation_status": "superseded",
+     "stage": "replaced",
+     "registered_at": "2026-12-06T05:21:40Z",
+     "updated_at": "2026-12-07T07:01:20Z",
+     "eval": {
+      "decision": "first_canonical",
+      "reason": "promoted: first Canonical for SOCIAL_BOT_DETECTION at 16 of 24 pairs, beating the foundation (its own score, no adapter) at 10 of 24 (margin 2 pairs, corpus ceb5a2998d5b)"
+     }
+    },
+    {
+     "rank": null,
+     "registration_id": 508,
+     "author_address": "0x1111111111111111111111111111111111111111",
+     "intent_id": "SOCIAL_BOT_DETECTION",
+     "wasm_url": "https://example.org/wasm_url",
+     "wasm_runnable_url": "https://example.org/wasm_runnable_url",
+     "wasm_hash": "7a15df4375e8f77fd5659d2f4ec82eb386ea15d91e10f3ba2e66ed5096397b85",
+     "activation_status": "rejected",
+     "stage": "rejected",
+     "rejection_reason": "lost the competition for SOCIAL_BOT_DETECTION: win rate 66.67% on 24 pairs is below the absolute floor 70.00%",
+     "registered_at": "2026-12-01T16:59:16Z",
+     "updated_at": "2026-12-01T20:46:49Z",
+     "eval": {
+      "decision": "lost",
+      "reason": "lost the competition for SOCIAL_BOT_DETECTION: win rate 66.67% on 24 pairs is below the absolute floor 70.00%"
+     }
+    }
+   ]
+  }
+ }
+}

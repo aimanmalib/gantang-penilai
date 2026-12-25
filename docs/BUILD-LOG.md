@@ -44,3 +44,11 @@
 - Two trial packages went through the whole export with the node's engine: 30 texts each, largest difference 0.000034, no win changed. They are trials and will not be registered.
 - That export found what the stand-ins in the tests could not: the kit's checker does not know most of our families. See decision D16.
 - `kaggle/tolak.py` put words after `--` in the wrong place when options stood before them. It now takes them off first. It also reads every page of a kernel's output.
+
+## 25 December 2026: registration and the queue
+
+- `penilai/daftar.py` registers, `penilai/pantau.py` reads the node, `penilai/kitar.py` runs one round of everything from training to registration. Nothing was registered yet:
+  the adapters made so far are trials, and the code refuses them. One of them, after 20 steps, had passed the local gate.
+- The tests use a chain, a node and a GPU account in memory, and real processes for the exports. The rows that sort refusals into lost and technical are real answers of the node.
+- Trying the export against a real opponent found two faults that no test had shown: the lab server refused the opponent's package, and our scoring could not load its shape.
+  See decisions D21 and D22.

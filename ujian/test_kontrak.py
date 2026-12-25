@@ -23,7 +23,8 @@ LOOSER = [("data", "pairs_min", 2999), ("data", "test_pairs", 299), ("data", "te
           ("data", "question_chars", 401), ("data", "shared_start_pairs", 2999),
           ("gate", "draws", 1999), ("gate", "sample", 29), ("gate", "margin_pairs", 1), ("gate", "probability_min", 0.69), ("gate", "skip_if_base_at_least", 0.96),
           ("gate", "engine_texts", 29), ("gate", "engine_tolerance", 0.0011),
-          ("registration", "chain_id", 1), ("registration", "batch", 3), ("registration", "gap_hours_min", 2.9), ("registration", "stop_after_first_losses", 4),
+          ("registration", "chain_id", 1), ("registration", "batch", 3), ("registration", "gap_hours_min", 2.9),
+          ("registration", "pair_wait_minutes", 29), ("registration", "stop_after_first_losses", 4),
           ("registration", "attempts_max", 15), ("registration", "closes_at", "2026-12-29T12:00:01+08:00"),
           ("training", "gpu_hours_total_max", 8.1), ("training", "max_hours_per_adapter", 3.1)]
 

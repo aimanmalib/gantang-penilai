@@ -86,3 +86,29 @@ A package of another class than the node's is still refused. Way back: use `adap
 ## D17. A later kernel reads the output of an earlier one
 
 The shared start is 3 MB and does not fit into a kernel source of 1 MB. `tolak.py hantar --dari <name>` mounts the output of one of our own kernels, so no data set is uploaded.
+
+## D18. An interrupted registration is settled by the chain
+
+A transaction whose receipt was never seen is neither forgotten nor sent again blindly. The event on the chain settles it. If the nonce went to something else, ours can
+never land. If the nonce is still free after 30 minutes, the same registration goes out again with that same nonce, and the chain accepts only one of the two.
+Nothing else is registered in the meantime.
+
+## D19. Lost and technical are different things
+
+Of 75 registrations on our families read on 24 December, 27 fell below the 70 % floor and one lost the hidden round; 16 were refused because the endpoint did not answer, the
+batch was not understood or the node ran out of memory. Only the first two say something about an adapter, so only they count for the stop rule.
+
+## D20. The queue keeps its state in files that are not committed
+
+The timer runs every ten minutes, and a tree it changed would block the next commit. Records therefore live in `state/adapter/`, and `penilai.pantau catat` copies them to
+`rekod/adapter/` when somebody commits them.
+
+## D21. An opponent travels as an address and a hash
+
+The lab server refuses unknown binary files that look like they hold a secret, and another author's package did. It now gets the public address and the sha256, which the host computes
+after checking the registered hash, and fetches the package itself.
+
+## D22. An opponent of another shape is added to the weights
+
+The active adapter on one of our families trains four parts of the attention, ours two. For scoring, its change is added to the foundation's weights, which works for every
+rank and part the node accepts. Checked against the ordinary way of loading it, on a tiny model (`ukur/uji_torch.py`).

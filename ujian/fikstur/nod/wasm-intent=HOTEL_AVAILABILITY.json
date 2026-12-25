@@ -1,0 +1,27 @@
+{
+ "count": 1,
+ "intents": {
+  "HOTEL_AVAILABILITY": {
+   "champion": null,
+   "entries": [
+    {
+     "rank": null,
+     "registration_id": 2012,
+     "author_address": "0x1111111111111111111111111111111111111111",
+     "intent_id": "HOTEL_AVAILABILITY",
+     "wasm_url": "https://example.org/wasm_url",
+     "wasm_runnable_url": "https://example.org/wasm_runnable_url",
+     "wasm_hash": "32bc686a5c1025fd483f6b1234129dc46aa83eae17eea2f10324d69a172affb5",
+     "activation_status": "pending",
+     "stage": "awaiting_compatible_material",
+     "registered_at": "2026-12-23T04:49:36Z",
+     "updated_at": "2026-12-23T05:26:46Z",
+     "eval": {
+      "decision": "awaiting_material",
+      "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-23T04:49:36Z)"
+     }
+    }
+   ]
+  }
+ }
+}

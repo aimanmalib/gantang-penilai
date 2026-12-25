@@ -1,0 +1,23 @@
+{
+  "note": "How registration reaches the chain and the node. The rules (pairs, gap, last day, attempts) are in latihan.json. Addresses: https://anjoman.ai/docs/protocol/addresses-and-params",
+  "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+  "cast": "~/.foundry/bin/cast",
+  "cast_timeout_seconds": 180,
+  "priority_fee": "0.01gwei",
+  "gas_min_wei": 2000000000000000,
+  "usdc": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+  "bond_usdc": 100000,
+  "mint_usdc": 5000000,
+  "approve_usdc": 1400000,
+  "key_fields": ["private_key", "privateKey", "kunci"],
+  "address_fields": ["address", "alamat"],
+  "settle_minutes": 30,
+  "log_blocks_max": 9000,
+  "node": "https://devnode.telegraphprotocol.com",
+  "user_agent": "gantang/0.1",
+  "http_timeout_seconds": 30,
+  "package_bytes_max": 67108864,
+  "probe_tokens": [[1, 2], [1, 1000, 2000, 2]],
+  "probe_timeout_seconds": 1200,
+  "stop_file": "~/.local/state/peranan/henti"
+}

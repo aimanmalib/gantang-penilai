@@ -48,10 +48,11 @@ def check_header(raw: bytes, family: str) -> None:
         raise ExportError(f"the package names {meta.get('intent')}, not {family}")
 
 
-def with_record(raw: bytes, record: dict) -> bytes:
-    """The package with the training record and the origin of the data in its header, laid out as the kit does: sorted, padded to 8 bytes."""
+def with_record(raw: bytes, record: dict, version: int) -> bytes:
+    """The package with the training record, the origin of the data and our version in its header, laid out as the kit does: sorted, padded to 8 bytes.
+    With the version in it, the same weights under a new version have a new hash."""
     header, data = read_package(raw)
-    meta = header.pop("__metadata__") | {"training": json.dumps(record, separators=(",", ":")), "x-data": ORIGIN}
+    meta = header.pop("__metadata__") | {"training": json.dumps(record, separators=(",", ":")), "x-data": ORIGIN, "x-version": str(version)}
     text = json.dumps({"__metadata__": dict(sorted(meta.items()))} | header, separators=(",", ":")).encode()
     text += b" " * (-(8 + len(text)) % 8)
     return struct.pack("<Q", len(text)) + text + data
@@ -64,7 +65,7 @@ def training_record(family: str, run: dict, sheet: dict) -> dict:
     return {"family": family, "children": [child], "trainer": "gantang-penilai", "backbone": "minicheck-deberta-v3-large"}
 
 
-def package(slug: str, family: str, run_folder: pathlib.Path, kit: pathlib.Path, target: pathlib.Path, record: dict) -> None:
+def package(slug: str, family: str, run_folder: pathlib.Path, kit: pathlib.Path, target: pathlib.Path, record: dict, version: int = 1) -> None:
     last = latih.checkpoint(run_folder / slug)
     if last is None:
         raise ExportError(f"{slug}: no checkpoint in {run_folder}")
@@ -75,7 +76,7 @@ def package(slug: str, family: str, run_folder: pathlib.Path, kit: pathlib.Path,
     raw = draft.read_bytes()
     draft.unlink()
     check_header(raw, family)
-    target.write_bytes(with_record(raw, record))
+    target.write_bytes(with_record(raw, record, version))
 
 
 def check_built(built: dict, raw: bytes, family: str) -> dict:
@@ -150,8 +151,9 @@ def export(slug: str, run_folder: pathlib.Path, version: int, kit: pathlib.Path,
            active: pathlib.Path | None) -> dict:
     config, name = tetapan.load(), f"{slug}-v{version}"
     family, target = tetapan.family_name(config, slug), out / f"{name}.safetensors"
-    if target.exists() or (tetapan.ROOT / "rekod/adapter" / f"{name}.json").exists():
+    if (out / f"{name}.json").exists() or (tetapan.ROOT / "rekod/adapter" / f"{name}.json").exists():
         raise ExportError(f"{name} exists already; a new package is a new version")
+    target.unlink(missing_ok=True)  # a package without a record is what an interrupted export leaves behind
     out.mkdir(parents=True, exist_ok=True)
 
     def read(path: pathlib.Path) -> dict:
@@ -166,7 +168,7 @@ def export(slug: str, run_folder: pathlib.Path, version: int, kit: pathlib.Path,
         raise ExportError("the scores are about other pairs than this code builds")
     nilai.gate(sheets["scores"], sheets["base"], config, sheets.get("active"))  # sheets that cannot be compared stop here, before the slow part
     record = training_record(family, run, sheets["scores"])
-    package(slug, family, run_folder, kit, target, record)
+    package(slug, family, run_folder, kit, target, record, version)
     built = check_built(build(target, family, record, checker, kit, out, config), target.read_bytes(), family)
 
     trainer = model.load_kit(kit)

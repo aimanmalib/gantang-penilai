@@ -10,6 +10,7 @@ import pathlib
 import sys
 
 PACKAGE_PARTS = {"attn.query": "query_proj", "attn.value": "value_proj"}  # lora-v2 name -> name in the PyTorch model
+EVERY_PART = {"attn.query": "self.query_proj", "attn.key": "self.key_proj", "attn.value": "self.value_proj", "attn.out": "output.dense"}  # all the node accepts
 
 
 def load_kit(folder):
@@ -49,6 +50,26 @@ def tokens(tok, some: list[str], longest: int) -> list[list[int]]:
     return [list(ids) for ids in tok(some, truncation=True, max_length=longest)["input_ids"]] if some else []
 
 
+def add_to_weights(model, raw: dict, scale: float) -> None:
+    """A package of another shape than ours, such as the adapter that is active on a family now: its change is added to the foundation's weights.
+    Only for scoring with a model that has no trained adapter yet."""
+    import torch
+
+    state = dict(model.named_parameters())
+    changes = {name.removesuffix(".A"): (raw[name], raw[name.removesuffix("A") + "B"]) for name in raw if name.endswith(".A")}
+    if len(raw) != 2 * len(changes) + 2:
+        raise ValueError("the package holds weights this model has no place for")
+    with torch.no_grad():
+        for name, (a, b) in changes.items():
+            _, layer, *target = name.split(".")
+            place = f"base_model.model.deberta.encoder.layer.{layer}.attention.{EVERY_PART['.'.join(target)]}"
+            weight = state.get(f"{place}.base_layer.weight", state.get(f"{place}.weight"))
+            weight += scale * (a @ b).T.to(weight)
+        for part in ("weight", "bias"):
+            given = raw[f"head.{part}"]
+            state[f"base_model.model.classifier.modules_to_save.default.{part}"].copy_(given.T if part == "weight" else given)
+
+
 def put_adapter(model, source) -> None:
     """Loads trained weights: a folder saved by `Learner.save`, or a lora-v2 package."""
     from peft import set_peft_model_state_dict
@@ -63,7 +84,7 @@ def put_adapter(model, source) -> None:
             meta, raw = f.metadata(), {name: f.get_tensor(name) for name in f.keys()}  # noqa: SIM118
         settings = model.peft_config["default"]
         if set(json.loads(meta["target_modules"])) != set(PACKAGE_PARTS) or (int(meta["rank"]), float(meta["alpha"])) != (settings.r, float(settings.lora_alpha)):
-            raise ValueError(f"{source.name}: rank, alpha or targets differ from this model: {meta['rank']}, {meta['alpha']}, {meta['target_modules']}")
+            return add_to_weights(model, raw, float(meta["alpha"]) / int(meta["rank"]))
         weights = {"base_model.model.classifier.weight": raw.pop("head.weight").T.contiguous(), "base_model.model.classifier.bias": raw.pop("head.bias")}
         for name, tensor in raw.items():
             _, layer, *target, part = name.split(".")

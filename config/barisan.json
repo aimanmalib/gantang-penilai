@@ -1,0 +1,8 @@
+{
+  "note": "What the queue trains, in this order. A kernel starts when the one before it is collected and every family in it has a generator. The first kernel also trains the shared start; later ones read it.",
+  "kernels": [
+    {"name": "gantang-latih-satu", "families": ["hotel-availability", "credit-score-verify", "cloud-resource-usage", "flight-availability"], "hours": 1.3, "hours_min": 0.9}
+  ],
+  "continue_max": 2,
+  "export": {"tries_max": 4, "families_max": 4, "hours_max": 3}
+}

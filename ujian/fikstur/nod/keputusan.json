@@ -1,0 +1,161 @@
+[
+ {
+  "rank": null,
+  "registration_id": 1822,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "CARRIER_SERVICEABILITY",
+  "activation_status": "rejected",
+  "stage": "rejected",
+  "rejection_reason": "remote executor check failed before download: rejected: at its runnable URL the adapter ordered 9 of 15 public pairs correctly (60.0%), below the 70% floor [the node ran the Evaluator adapter check (scores of public pairs) because CARRIER_SERVICEABILITY's on-chain class is judgment; a module of another type cannot pass it, and a wrong class is corrected on chain by an owner kind change]",
+  "registered_at": "2026-12-21T02:22:25Z",
+  "updated_at": "2026-12-22T11:40:46Z",
+  "expected": "lost"
+ },
+ {
+  "rank": null,
+  "registration_id": 1835,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "PORT_SCAN_AUDIT",
+  "activation_status": "rejected",
+  "stage": "rejected",
+  "rejection_reason": "gave up after 3 failed evaluation attempts: remote executor unreachable: remote executor: request failed: Post \"https://example.org/x\": dial tcp: lookup example.org on 192.0.2.1:53 no such host",
+  "registered_at": "2026-12-21T11:20:01Z",
+  "updated_at": "2026-12-24T06:37:39Z",
+  "expected": "technical"
+ },
+ {
+  "rank": null,
+  "registration_id": 1377,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "PORT_SCAN_AUDIT",
+  "activation_status": "rejected",
+  "stage": "rejected",
+  "rejection_reason": "gave up after 3 failed evaluation attempts: remote executor unreachable: remote executor: temporary failure (status 530): ",
+  "registered_at": "2026-12-09T11:07:16Z",
+  "updated_at": "2026-12-10T04:42:29Z",
+  "expected": "technical"
+ },
+ {
+  "rank": null,
+  "registration_id": 2012,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "HOTEL_AVAILABILITY",
+  "activation_status": "pending",
+  "stage": "awaiting_compatible_material",
+  "registered_at": "2026-12-23T04:49:36Z",
+  "updated_at": "2026-12-23T05:26:46Z",
+  "eval": {
+   "decision": "awaiting_material",
+   "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-23T04:49:36Z)"
+  },
+  "expected": null
+ },
+ {
+  "rank": null,
+  "registration_id": 1859,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "COMMERCE_PURCHASE_VERIFY",
+  "activation_status": "rejected",
+  "stage": "rejected",
+  "rejection_reason": "gave up after 3 failed evaluation attempts: competition round errored: competition: foundation baseline for COMMERCE_PURCHASE_VERIFY cannot be scored: scoring error: wasm/runtime: lora adapter: adapter RAM budget unavailable: no room for adapter f9cc146cdae9\u2026, 16 resident adapters still scoring: context deadline exceeded",
+  "registered_at": "2026-12-21T14:06:25Z",
+  "updated_at": "2026-12-24T07:50:55Z",
+  "expected": "technical"
+ },
+ {
+  "rank": null,
+  "registration_id": 1963,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "TRAVEL_TRANSIT_LOCK",
+  "activation_status": "pending",
+  "stage": "registered_eligible",
+  "registered_at": "2026-12-22T14:00:04Z",
+  "updated_at": "2026-12-24T21:43:15Z",
+  "expected": null
+ },
+ {
+  "rank": null,
+  "registration_id": 1937,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "TRAVEL_TRANSIT_LOCK",
+  "activation_status": "rejected",
+  "stage": "rejected",
+  "rejection_reason": "scoring error: wasm/runtime: lora adapter: adapter RAM budget unavailable: no room for adapter 316c2d444675\u2026, 16 resident adapters still scoring: context deadline exceeded",
+  "registered_at": "2026-12-22T08:20:51Z",
+  "updated_at": "2026-12-24T02:58:13Z",
+  "expected": "technical"
+ },
+ {
+  "rank": 1,
+  "registration_id": 1021,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "SOCIAL_BOT_DETECTION",
+  "activation_status": "active",
+  "stage": "canonical",
+  "registered_at": "2026-12-07T04:36:52Z",
+  "updated_at": "2026-12-07T07:01:20Z",
+  "eval": {
+   "decision": "won",
+   "reason": "promoted: won the competition for SOCIAL_BOT_DETECTION at 19 of 24 pairs vs the incumbent (registration 873) at 14 of 24 (margin 2 pairs, corpus ceb5a2998d5b)"
+  },
+  "expected": "won"
+ },
+ {
+  "rank": 3,
+  "registration_id": 873,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "SOCIAL_BOT_DETECTION",
+  "activation_status": "superseded",
+  "stage": "replaced",
+  "registered_at": "2026-12-06T05:21:40Z",
+  "updated_at": "2026-12-07T07:01:20Z",
+  "eval": {
+   "decision": "first_canonical",
+   "reason": "promoted: first Canonical for SOCIAL_BOT_DETECTION at 16 of 24 pairs, beating the foundation (its own score, no adapter) at 10 of 24 (margin 2 pairs, corpus ceb5a2998d5b)"
+  },
+  "expected": "won"
+ },
+ {
+  "rank": null,
+  "registration_id": 508,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "SOCIAL_BOT_DETECTION",
+  "activation_status": "rejected",
+  "stage": "rejected",
+  "rejection_reason": "lost the competition for SOCIAL_BOT_DETECTION: win rate 66.67% on 24 pairs is below the absolute floor 70.00%",
+  "registered_at": "2026-12-01T16:59:16Z",
+  "updated_at": "2026-12-01T20:46:49Z",
+  "eval": {
+   "decision": "lost",
+   "reason": "lost the competition for SOCIAL_BOT_DETECTION: win rate 66.67% on 24 pairs is below the absolute floor 70.00%"
+  },
+  "expected": "lost"
+ },
+ {
+  "rank": null,
+  "registration_id": 1848,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "SOCIAL_BOT_DETECTION",
+  "activation_status": "deregistered",
+  "stage": "deactivated",
+  "registered_at": "2026-12-21T11:58:26Z",
+  "updated_at": "2026-12-23T00:47:51Z",
+  "eval": {
+   "decision": "awaiting_material",
+   "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-21T11:58:26Z)"
+  },
+  "expected": "ended"
+ },
+ {
+  "rank": null,
+  "registration_id": 1389,
+  "author_address": "0x1111111111111111111111111111111111111111",
+  "intent_id": "SOCIAL_BOT_DETECTION",
+  "activation_status": "rejected",
+  "stage": "rejected",
+  "rejection_reason": "remote executor check failed before download: rejected: its runnable URL did not accept the batch request: remote executor rejected (status 200): the reply has no \"results\" array: the endpoint does not implement the batch request [the node ran the Evaluator adapter check (scores of public pairs) because SOCIAL_BOT_DETECTION's on-chain class is judgment; a module of another type cannot pass it, and a wrong class is corrected on chain by an owner kind change]",
+  "registered_at": "2026-12-09T11:13:40Z",
+  "updated_at": "2026-12-09T22:42:09Z",
+  "expected": "technical"
+ }
+]

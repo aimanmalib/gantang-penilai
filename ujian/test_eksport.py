@@ -121,6 +121,19 @@ def test_a_passing_adapter_gets_a_package_and_a_complete_record(setup):
         eksport.export(SLUG, run, 1, kit, kit / "semak", out, None)
 
 
+def test_a_package_left_by_an_interrupted_export_is_made_again(setup):
+    run, kit, out = setup
+    out.mkdir()
+    (out / f"{SLUG}-v1.safetensors").write_bytes(b"half")
+    assert eksport.export(SLUG, run, 1, kit, kit / "semak", out, None)["verdict"] == "pass"
+
+
+def test_a_new_version_of_the_same_weights_has_another_hash(setup):
+    run, kit, out = setup
+    first, second = (eksport.export(SLUG, run, n, kit, kit / "semak", out, None) for n in (1, 2))
+    assert first["sha256"] != second["sha256"] and first["gate"] == second["gate"]
+
+
 def test_another_class_is_refused(setup):
     run, kit, out = setup
     (kit / "class").write_text("hybrid")
@@ -174,10 +187,10 @@ def test_scores_of_other_pairs_stop_the_export(setup, held_out):
 
 def test_the_header_is_laid_out_like_the_kits():
     text = b'{"__metadata__":{"intent":"X","abi":"lora-v2"},"a":{"dtype":"F32","shape":[1],"data_offsets":[0,4]}}'
-    raw = eksport.with_record(struct.pack("<Q", len(text)) + text + b"\1\2\3\4", {"family": "X"})
+    raw = eksport.with_record(struct.pack("<Q", len(text)) + text + b"\1\2\3\4", {"family": "X"}, 2)
     size = struct.unpack("<Q", raw[:8])[0]
     header = json.loads(raw[8:8 + size])
-    assert (8 + size) % 8 == 0 and raw[8 + size:] == b"\1\2\3\4" and list(header["__metadata__"]) == ["abi", "intent", "training", "x-data"]
+    assert (8 + size) % 8 == 0 and raw[8 + size:] == b"\1\2\3\4" and list(header["__metadata__"]) == ["abi", "intent", "training", "x-data", "x-version"]
 
 
 def test_one_refused_text_is_an_error(monkeypatch):
