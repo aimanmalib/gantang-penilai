@@ -1,0 +1,96 @@
+# Wording for the fraud detection generator. See penilai/bentuk.py. Every account, card and shop is made up.
+names:
+  signal: [new device, foreign address, night payment, failed login, changed email, gift cards, round amount, new payee, proxy network, rushed checkout]
+  city: [Oslo, Lisbon, Madrid, Vienna, Warsaw, Athens, Dublin, Penang, Osaka, Seoul, Lima, Quito, Boston, Denver, Toronto, Cairo, Nairobi, Perth, Jakarta, Mumbai]
+phrases:
+  verdict:
+    "yes": ["FRAUD", "SUSPICIOUS", "HIGH"]
+    "no": ["LEGITIMATE", "LOW", "not fraud"]
+shapes:
+  score:
+    label: ref
+    phrases:
+      verdict:
+        "yes": ["this is likely fraud", "it is suspicious", "it reaches the fraud threshold"]
+        "no": ["this looks legitimate", "it is not suspicious", "it stays under the fraud threshold"]
+    sentences:
+      - "{ref}: {verdict}. Risk score {risk_score}, signals seen: {signals}."
+      - "For {ref}, {verdict}."
+      - "The risk score of {ref} is {risk_score}."
+      - "Adding the weights of {seen} gives {risk_score}. The threshold is {threshold}, so {verdict}."
+      - "{signals} of the listed signals were seen on {ref}, for a score of {risk_score}."
+      - "Signals counted on {ref}: {signals}. Result: {verdict}."
+  burst:
+    label: ref
+    phrases:
+      verdict:
+        "yes": ["the pattern is suspicious", "this looks like card fraud", "the pace breaks the rule"]
+        "no": ["the pattern is not suspicious", "this looks like normal use", "the pace respects the rule"]
+    sentences:
+      - "{ref}: {verdict}. Most payments in one span: {payments}."
+      - "For {ref}, {verdict}."
+      - "The busiest {span} minutes on {ref} hold {payments} payments."
+      - "At most {payments} payments fall within {span} minutes. The rule allows {limit}, so for {ref} {verdict}."
+      - "Highest count within {span} minutes: {payments}."
+      - "Set against a limit of {limit} payments, {verdict} ({ref})."
+  amount:
+    label: ref
+    phrases:
+      verdict:
+        "yes": ["the new payment is suspicious", "the amount is out of pattern", "this points to fraud"]
+        "no": ["the new payment is not suspicious", "the amount fits the pattern", "this does not point to fraud"]
+    sentences:
+      - "{ref}: {verdict}. The usual payment is {average}."
+      - "For {ref}, {verdict}."
+      - "The average of the earlier payments on {ref} is {average}."
+      - "Earlier payments average {average}. The new one is {new} and the rule says {factor} times the average, so {verdict}."
+      - "On average {ref} paid {average} before."
+      - "A payment of {new} on {ref}, measured by the rule of {factor} times the average: {verdict}."
+  travel:
+    label: ref
+    phrases:
+      verdict:
+        "yes": ["the trip is impossible, which means fraud", "one of the payments is suspicious", "nobody travels that fast"]
+        "no": ["the trip is possible, so there is nothing suspicious", "both payments look legitimate", "a traveller can do that"]
+    sentences:
+      - "{ref}: {verdict}. Speed needed: {speed} km/h."
+      - "For {ref}, {verdict}."
+      - "Going from {first} to {second} in that time takes {speed} km/h."
+      - "{distance} in {minutes} is {speed} km/h. The rule allows {limit}, so for {ref} {verdict}."
+      - "The holder of {ref} would have to move at {speed} km/h."
+      - "Compared with {limit}, the speed between {first} and {second} says: {verdict}."
+  chargebacks:
+    label: ref
+    phrases:
+      verdict:
+        "yes": ["the shop is suspicious", "the rate is above the limit", "the shop has to be reviewed for fraud"]
+        "no": ["the shop is not suspicious", "the rate is within the limit", "the shop needs no fraud review"]
+    sentences:
+      - "{ref}: {verdict}. Chargeback rate: {rate}."
+      - "For {ref}, {verdict}."
+      - "{disputed} disputes on {orders} orders is a rate of {rate}."
+      - "The chargeback rate of {ref} is {rate}. The limit is {limit}, so {verdict}."
+      - "{ref} sees {rate} of its orders disputed."
+      - "Next to a limit of {limit}, {verdict} ({ref})."
+train:
+  - {id: s1, shape: score, prompt: "Assess {ref} for fraud. Signal weights: {weights}. Seen on this payment: {seen}. The risk score is the sum of the weights seen, and {threshold} or more is fraud. Give the score and the verdict."}
+  - {id: s2, shape: score, prompt: "FRAUD_DETECTION request. subject: {ref}. Weights: {weights}. Signals present: {seen}. Verdict FRAUD from a total of {threshold}. Return verdict, risk_score and the number of signals."}
+  - {id: s3, shape: score, prompt: "Our model adds up these weights: {weights}. On {ref} we saw {seen}. Is that enough to call it fraud if the line is drawn at {threshold} or above? What is the score?"}
+  - {id: b1, shape: burst, prompt: "Payments with {ref} were made at these minutes after the first one: {minutes}. More than {limit} payments within any {span} minutes count as fraud. What is the highest number within {span} minutes, and what is the verdict?"}
+  - {id: b2, shape: burst, prompt: "Velocity rule: at most {limit} payments in any span of {span} minutes. {ref} was used at minute {minutes}. Does the card break the rule? Give the largest count in one span."}
+  - {id: b3, shape: burst, prompt: "Is {ref} being tested by a thief? Times of use in minutes: {minutes}. We call it suspicious when more than {limit} uses fall within {span} minutes."}
+  - {id: a1, shape: amount, prompt: "{ref} made these payments before, in {currency}: {past}. Now it wants to send {new}. A payment above {factor} times the average is treated as fraud. What is the average, and is this one suspicious?"}
+  - {id: a2, shape: amount, prompt: "Check a payment of {new} from {ref}. History ({currency}): {past}. Rule: suspicious when larger than {factor} times the mean of the history. Return the mean and the verdict."}
+  - {id: a3, shape: amount, prompt: "The owner of {ref} usually pays amounts like {past} ({currency}). Today {new} is requested. Our limit is {factor} times the average of the earlier payments. Fraud or not?"}
+  - {id: t1, shape: travel, prompt: "{ref} paid in a shop in {first} and {minutes} later in a shop in {second}, {distance} away. Anything faster than {limit} is impossible and means fraud. What speed would be needed, and what is the verdict?"}
+  - {id: t2, shape: travel, prompt: "Impossible travel check for {ref}. From {first} to {second}: {distance}. Time between the payments: {minutes}. Highest believable speed: {limit}. Return the speed in km/h and the verdict."}
+  - {id: t3, shape: travel, prompt: "Could the same person have used {ref} in {first} and in {second}? The cities are {distance} apart, the payments {minutes}. We accept speeds up to {limit}."}
+  - {id: c1, shape: chargebacks, prompt: "{ref} had {orders} orders last month and {disputed} of them were disputed. A chargeback rate above {limit} is treated as suspicious. What is the rate to one decimal, and how do you judge the shop?"}
+  - {id: c2, shape: chargebacks, prompt: "Merchant review of {ref}. Orders: {orders}. Chargebacks: {disputed}. Limit: {limit} of orders. Give the rate (one decimal) and the fraud verdict."}
+  - {id: c3, shape: chargebacks, prompt: "Should we worry about {ref}? {disputed} chargebacks came in on {orders} orders, and our limit is {limit}. Please state the percentage with one decimal."}
+test:
+  - {id: s9, shape: score, prompt: "Every warning sign has a weight: {weights}. {ref} set off {seen}. Sum them up. We stop a payment as fraud when the sum is at least {threshold}. Stop or let go?"}
+  - {id: b9, shape: burst, prompt: "The log of {ref} lists uses at minutes {minutes}. Look at every stretch of {span} minutes. If one of them has more than {limit} uses, call it fraud. What do you find?"}
+  - {id: a9, shape: amount, prompt: "Someone asks {ref} to pay {new}. Until now the account paid {past}, all in {currency}. Anything over {factor} times that average is out of pattern. Tell me the average and your judgement."}
+  - {id: t9, shape: travel, prompt: "Two receipts for {ref}: the first from {first}, the second from {second}. Between them lie {distance} and {minutes}. A person can manage {limit} at best. Work out the speed and decide if this is fraud."}
+  - {id: c9, shape: chargebacks, prompt: "Out of {orders} sales, {ref} got {disputed} back as disputes. The card network tolerates {limit}. Is the shop over it? Round the share to one decimal."}

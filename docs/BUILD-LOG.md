@@ -71,3 +71,12 @@
 - The message about a start now says when the training should end: 03:24 UTC for this one. The numbers behind it, in `config/barisan.json` under `forecast`, are from the logs of the
   two trials. The forecast limits nothing; the hours reserved before the push do.
 - From here the rounds collect the output, export, publish and register without anyone watching. Nothing was registered yet when this was written.
+
+## 25 December 2026: five more families
+
+- Generators for travel locks, fraud detection, semantic similarity, task completion and agent tasks: 27 kinds of question, each with a second path and hand-worked answers in the tests.
+- Full sets on the lab server: 3,000 training pairs and 300 test pairs each, no row dropped, and the kit's check passes without a warning. Its word count finds the wrong answer in
+  50.9 to 54.4 % of cases, the answer closest to the reference is right in 56.0 to 58.7 %, and the longest text has 191 tokens. Figures: `rekod/data.json`.
+- The first measurement gave 58.1 % to the word count for agent tasks: the offers always numbered four, so "4" as a count was always wrong. With three to five offers, and the good
+  calls instead of all calls as the wrong count in tool logs, it is 54.4 %.
+- A test on the balance of yes and no found that only 28 % of the questions about who sold to whom had the answer "same". It is half now, for every kind of question about meaning.

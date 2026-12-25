@@ -1,0 +1,96 @@
+# Wording for the travel lock generator. See penilai/bentuk.py. All references are made up.
+names:
+  prefix: [TRN, BUS, FLY, SEA, RAIL, COACH, AIR, METRO]
+  city: [Oslo, Bergen, Lisbon, Porto, Madrid, Vienna, Prague, Warsaw, Athens, Dublin, Penang, Ipoh, Osaka, Kyoto, Seoul, Busan, Lima, Quito, Boston, Denver, Toronto, Cairo, Nairobi, Perth]
+phrases:
+  locked:
+    "yes": ["yes", "true", "confirmed", "held"]
+    "no": ["no", "false", "not locked", "released", "expired"]
+shapes:
+  hold:
+    label: ref
+    phrases:
+      locked:
+        "yes": ["it is still locked", "the lock is in force", "yes, the fare is locked"]
+        "no": ["it is no longer locked", "the lock has run out", "no, the fare is not locked"]
+    sentences:
+      - "{ref}, {route}: {locked}. The hold ends {expires_at}."
+      - "For {ref} at the time asked, {locked}."
+      - "The hold on {ref} ends {expires_at}."
+      - "A hold of {hours} hours from {placed} ends {expires_at}. The time asked about is {asked}, so for {ref} {locked}."
+      - "Counting {hours} hours from the start gives {expires_at} as the end of the hold on {route}."
+      - "Comparing {asked} with the end of the hold on {ref}: {locked}."
+  legs:
+    label: ref
+    phrases:
+      locked:
+        "yes": ["the whole route is locked", "every leg is secured", "yes, the route is locked"]
+        "no": ["the whole route is not locked", "one leg is not secured", "no, the route is not locked"]
+    sentences:
+      - "{ref}, {route}: {locked}. The first hold to end does so {expires_at}."
+      - "For {ref} at the time asked, {locked}."
+      - "The route {route} is only safe until {expires_at}."
+      - "A route is as strong as the leg that ends first, here {expires_at}. Asked about {asked}: {locked}."
+      - "The earliest end among the legs of {ref} is {expires_at}."
+      - "All legs of {ref} have to be valid together at {asked}. Result: {locked}."
+  payment:
+    label: ref
+    phrases:
+      locked:
+        "yes": ["the booking is locked", "the payment secures the seats", "yes, it is locked"]
+        "no": ["the booking is not locked", "the payment does not secure the seats", "no, it is not locked"]
+    sentences:
+      - "{ref}: {locked}. The full price is {price}."
+      - "For {ref}, {locked}."
+      - "The price to lock {ref} is {price}."
+      - "{seats} at {fare} plus the fee of {fee} make {price}. Received: {paid}. So {locked}."
+      - "To lock {route} the traveller has to pay {price} in all."
+      - "With {paid} received for {ref}, {locked}."
+  change:
+    label: ref
+    phrases:
+      locked:
+        "yes": ["the agreed fare still counts", "the fare is locked", "yes, the lock is valid"]
+        "no": ["the agreed fare no longer counts", "the fare is not locked", "no, the lock is not valid"]
+    sentences:
+      - "{ref}: {locked}. To pay: {price}."
+      - "For {ref} on the day of purchase, {locked}."
+      - "Buying {seats} on {bought} costs {price}."
+      - "The lock runs until {until} and the purchase is on {bought}, so {locked} and {ref} costs {price}."
+      - "The total for {route} is {price}."
+      - "Purchase date {bought}, last day of the lock {until}: {locked}."
+  window:
+    label: ref
+    phrases:
+      locked:
+        "yes": ["the payment arrives in time", "it can still be locked", "yes, there is enough time"]
+        "no": ["the payment arrives too late", "it cannot be locked any more", "no, there is not enough time"]
+    sentences:
+      - "{ref}: {locked}. Time left on the hold: {time_left}."
+      - "For {ref}, {locked}."
+      - "The hold on {ref} runs for another {time_left}."
+      - "From {now} to {end} there are {time_left}. The payment needs {needed}, so {locked}."
+      - "The traveller has {time_left} before the seats on {route} go back on sale."
+      - "The payment needs {needed}. For {ref} that means: {locked}."
+train:
+  - {id: h1, shape: hold, prompt: "The fare for {ref}, {route}, was put on hold at {placed} for {hours} hours. Is it still locked at {asked}, and when does the lock expire? All times are in the same time zone."}
+  - {id: h2, shape: hold, prompt: "TRAVEL_TRANSIT_LOCK request. booking: {ref}; route: {route}; hold placed: {placed}; hold length: {hours} hours; check at: {asked}; one time zone. Return locked and expires_at."}
+  - {id: h3, shape: hold, prompt: "I reserved {route} ({ref}) at {placed}. The operator keeps a price for {hours} hours. If I come back at {asked} local time, do I still get it? When exactly does the hold end?"}
+  - {id: l1, shape: legs, prompt: "{ref} goes from {route}. Its legs are held separately: {legs}. The booking counts as locked only while every leg is held. Is it locked at {asked}, and when does the first hold end?"}
+  - {id: l2, shape: legs, prompt: "Check booking {ref}. Holds by leg: {legs}. Moment to check: {asked}, same time zone. Is the complete route locked, and until when?"}
+  - {id: l3, shape: legs, prompt: "Seats for {route} under {ref} are held leg by leg: {legs}. One lapsed leg breaks the lock. What is the status at {asked}?"}
+  - {id: p1, shape: payment, prompt: "{ref}, {route}: {seats} at {fare} each and one lock fee of {fee} for the booking. The booking is locked once the full price is paid. So far {paid} came in. Is it locked, and what is the full price?"}
+  - {id: p2, shape: payment, prompt: "Lock check for {ref} on {route}. Seats: {seats}. Fare per seat: {fare}. Lock fee per booking: {fee}. Received: {paid}. Rule: locked when the money received covers everything. Give the status and the price."}
+  - {id: p3, shape: payment, prompt: "A customer paid {paid} to lock {ref}. We charge {fare} for each seat plus {fee} once, and the customer wants {seats}. Does the payment cover the lock on {route}?"}
+  - {id: c1, shape: change, prompt: "{ref}, {route}: a fare of {agreed} per seat is locked up to and including {until}. Without the lock the fare is {today}. The traveller buys {seats} on {bought}. Does the lock still count, and what is the total?"}
+  - {id: c2, shape: change, prompt: "Price lock on {ref}. Locked fare {agreed}, last valid day {until}, current fare {today}. Purchase of {seats} on {bought}. Return locked and the price for all seats."}
+  - {id: c3, shape: change, prompt: "My lock on {route} ({ref}) says {agreed} a seat, valid through {until}. The site now shows {today}. If I book {seats} on {bought}, what do I pay altogether?"}
+  - {id: w1, shape: window, prompt: "The hold on {ref}, {route}, ends {end}. It is now {now} there. A bank transfer needs {needed} to arrive. Can the booking still be locked, and how much time is left?"}
+  - {id: w2, shape: window, prompt: "Booking {ref} for {route}. Current time: {now}. Hold ends: {end}. Time the payment takes: {needed}. Same time zone. Return the time left and whether the lock succeeds."}
+  - {id: w3, shape: window, prompt: "Can we lock {ref} before it lapses? Now: {now}. Deadline for the money: {end}. Our payment provider takes {needed}. The route is {route}."}
+test:
+  - {id: h9, shape: hold, prompt: "Someone froze the price of {ref} from {route} on {placed}. A freeze lasts {hours} hours, counted in local time. Tell me whether the price is safe at {asked} and give the last moment of the freeze."}
+  - {id: l9, shape: legs, prompt: "A journey is only as safe as its weakest part. For {ref} the operators keep the seats as follows: {legs}. At {asked}, is the full journey {route} secured? Name the moment the first part lapses."}
+  - {id: p9, shape: payment, prompt: "The operator releases {ref} unless everything is paid. Bill: {seats}, {fare} apiece, plus a single fee of {fee}. The account shows {paid}. Are the seats on {route} secured?"}
+  - {id: c9, shape: change, prompt: "Which fare applies to {ref} from {route}? {agreed} was guaranteed for purchases no later than {until}; the regular fare is {today}. {seats} are bought on {bought}. Work out the bill."}
+  - {id: w9, shape: window, prompt: "It is {now}. The seats of {ref} on {route} are kept until {end}, and the card check lasts {needed}. How long does the traveller still have, and will the check finish in time?"}

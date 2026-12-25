@@ -1,0 +1,115 @@
+# Wording for the agent task generator. See penilai/bentuk.py. All references, shops and tools are made up.
+names:
+  city: [Oslo, Lisbon, Madrid, Vienna, Warsaw, Athens, Dublin, Penang, Osaka, Seoul, Lima, Boston, Toronto, Cairo, Perth]
+  tool: [search, fetch, parse, translate, store, calculate, send, verify]
+  item: [filters, cables, gloves, labels, batteries, cartridges, lamps, bandages, seeds, notebooks]
+  shop: [Alder, Birch, Clover, Dahlia, Elm, Fern, Hazel, Iris, Jasmine, Laurel, Myrtle, Olive]
+phrases:
+  status:
+    "yes": ["completed", "done", "success"]
+    "no": ["failed", "not completed", "incomplete"]
+  goal_met:
+    "yes": ["yes", "true"]
+    "no": ["no", "false"]
+shapes:
+  trip:
+    label: ref
+    phrases:
+      goal_met:
+        "yes": ["the budget is enough", "the trip can be paid", "yes, it fits the budget"]
+        "no": ["the budget is not enough", "the trip cannot be paid", "no, it is over the budget"]
+    sentences:
+      - "{ref}: {goal_met}. The trip costs {amount}."
+      - "For {ref}, {goal_met}."
+      - "The trip to {city} costs {amount} in total."
+      - "{people} tickets at {fare} and {nights} nights at {rate} make {amount}. The budget is {budget}, so {goal_met}."
+      - "Step one: tickets. Step two: hotel. Both together come to {amount} for {ref}."
+      - "Next to a budget of {budget}, {goal_met} ({ref})."
+  calls:
+    label: ref
+    phrases:
+      status:
+        "yes": ["the task is completed", "every tool gave a result", "the agent finished its work"]
+        "no": ["the task is not completed", "one tool never gave a result", "the agent did not finish its work"]
+    sentences:
+      - "{ref}: {status}. Calls that did not work: {count}."
+      - "For {ref}, {status}."
+      - "Number of calls in {ref} that went wrong: {count}."
+      - "Repeated calls are fine. What matters is one good call for each of {tools}. For {ref}, {status}."
+      - "The log of {ref} holds {count} calls that did not work, and {status}."
+      - "Calls without a result in {ref}: {count}."
+  stock:
+    label: ref
+    phrases:
+      goal_met:
+        "yes": ["the delivery comes in time", "there will be no gap", "yes, the stock lasts"]
+        "no": ["the delivery comes too late", "there will be a gap", "no, the stock does not last"]
+    sentences:
+      - "{ref}: {goal_met}. The {item} run out on {due}."
+      - "For {ref}, {goal_met}."
+      - "The {item} run out on {due}."
+      - "{stock} {item} at {daily} a day, counted from {start}, last until {due}. The delivery is planned for {arrives}, so {goal_met}."
+      - "The date to watch in {ref} is {due}, when the last of the {item} is used."
+      - "With new {item} on {arrives}, {goal_met}."
+  convert:
+    label: ref
+    phrases:
+      goal_met:
+        "yes": ["the money is enough", "the bill can be paid", "yes, it covers the bill"]
+        "no": ["the money is not enough", "the bill cannot be paid", "no, it does not cover the bill"]
+    sentences:
+      - "{ref}: {goal_met}. After the fee {amount} remain."
+      - "For {ref}, {goal_met}."
+      - "After conversion and fee, {ref} has {amount}."
+      - "{sum} times {exchange}, less {fee}, is {amount}. The bill is {needed}, so {goal_met}."
+      - "First convert, then take off the fee of {fee}: {amount}."
+      - "Against a bill of {needed}, {goal_met} ({ref})."
+  meeting:
+    label: ref
+    phrases:
+      goal_met:
+        "yes": ["the meeting fits", "a slot can be found", "yes, there is enough time"]
+        "no": ["the meeting does not fit", "a slot cannot be found", "no, there is not enough time"]
+    sentences:
+      - "{ref}: {goal_met}. Time both are free: {overlap}."
+      - "For {ref}, {goal_met}."
+      - "For {ref}, both people are free at the same time for {overlap}."
+      - "The later start and the earlier end leave {overlap}. The meeting needs {length}, so for {ref} {goal_met}."
+      - "The calendars {one} and {two} share {overlap}."
+      - "A meeting of {length} was asked for in {ref}: {goal_met}."
+  offers:
+    label: ref
+    phrases:
+      goal_met:
+        "yes": ["the purchase can go ahead", "the budget is enough", "yes, one offer fits"]
+        "no": ["the purchase cannot go ahead", "the budget is not enough", "no, the good offers cost too much"]
+    sentences:
+      - "{ref}: {goal_met}. Best price {amount}, offers rated high enough: {count}."
+      - "For {ref}, {goal_met}."
+      - "The lowest price among the well rated offers of {ref} is {amount}."
+      - "Offers rated {minimum} or better: {count}. The cheapest of them costs {amount}. The budget is {budget}, so {goal_met}."
+      - "{count} of the shops reach a rating of {minimum}."
+      - "The agent should pay {amount} for the {item} in {ref}, if the budget allows it."
+      - "With {budget} to spend on {item}, {goal_met}."
+train:
+  - {id: t1, shape: trip, prompt: "{ref}: plan a trip to {city} for {people} people. Tickets cost {fare} per person. The group shares one house at {rate} per night for {nights} nights. Budget: {budget}. What does it cost, and does it fit?"}
+  - {id: t2, shape: trip, prompt: "AGENT_TASK request. task: work out the cost of {ref}. Travellers: {people}; fare each: {fare}; nights: {nights}; house per night, for all: {rate}; budget: {budget}. Return the amount and whether the goal is met."}
+  - {id: c1, shape: calls, prompt: "An agent had to use the tools {tools} for {ref}. Its log: {log}. A call may be repeated, and the task is complete when every tool has worked once. Is it complete, and how many calls failed?"}
+  - {id: c2, shape: calls, prompt: "Review {ref}. Required tools: {tools}. Calls in order: {log}. Rule: every required tool needs at least one ok. Return the status and the number of failed calls."}
+  - {id: c3, shape: calls, prompt: "Did the agent finish {ref}? It needed one good result from each of {tools}. This is what happened: {log}. Count the calls that failed."}
+  - {id: s1, shape: stock, prompt: "{ref}: on {start} there are {stock} {item} and {daily} are used every day, so they run out {stock} / {daily} days later. New ones arrive on {arrives}. When do they run out, and does the delivery come by then?"}
+  - {id: s2, shape: stock, prompt: "Forecast for {ref}. Goods: {item}. Stock on {start}: {stock}. Use per day: {daily}. Next delivery: {arrives}. Run-out date = start date + stock / daily use. Return that date and whether the delivery is on or before it."}
+  - {id: v1, shape: convert, prompt: "{ref}: change {sum} into {target}. One {source} buys {exchange} {target}, and the bank then takes {fee}. A bill of {needed} has to be paid from it. How much is left after the fee, and does it cover the bill?"}
+  - {id: v2, shape: convert, prompt: "Steps for {ref}: 1. convert {sum} at {exchange} {target} per {source}; 2. subtract the fee of {fee}; 3. compare with the bill of {needed}. Return the amount and the decision."}
+  - {id: m1, shape: meeting, prompt: "{ref}: find a slot of {length}. The first person is free from {one}, the second from {two}, same day and time zone. How long are both free together, and does the meeting fit?"}
+  - {id: m2, shape: meeting, prompt: "Calendar task {ref}. Free time A: {one}. Free time B: {two}. Needed: {length} in one piece. Return the shared time and whether the meeting can take place."}
+  - {id: o1, shape: offers, prompt: "{ref}: buy {item} from a shop rated {minimum} or better for at most {budget}. Offers: {offers}. How many shops are rated well enough, what is the lowest price among them, and can the agent buy?"}
+  - {id: o2, shape: offers, prompt: "Compare offers for {item} ({ref}): {offers}. Drop every shop rated below {minimum}. From the rest take the cheapest. Budget: {budget}. Return the price, the number of shops left, and the decision."}
+  - {id: o3, shape: offers, prompt: "My budget for {item} is {budget} and I only trust ratings of at least {minimum}. The agent found {offers}. Is there something for me in {ref}, and at what price?"}
+test:
+  - {id: t9, shape: trip, prompt: "Is {budget} enough for {ref}? {people} friends go to {city}. Each buys a ticket for {fare}. Together they rent a flat for {nights} nights, {rate} a night for everyone. Give the full cost."}
+  - {id: c9, shape: calls, prompt: "The run of {ref} was recorded as follows: {log}. The user wanted {tools}, each of them successfully at least once. Judge the run and say how many calls broke down."}
+  - {id: s9, shape: stock, prompt: "A clinic counts {stock} {item} on {start}. It uses {daily} per day and divides the count by that to see how many days after {start} the shelf is empty. The supplier for {ref} comes on {arrives}. Soon enough?"}
+  - {id: v9, shape: convert, prompt: "Someone holds {sum} and owes {needed}. The rate is {exchange} {target} for one {source}. After the exchange {fee} are charged. Can the debt in {ref} be settled? State what remains before paying it."}
+  - {id: m9, shape: meeting, prompt: "Two colleagues want to talk for {length}. One has time {one}; the other has time {two}. For {ref}, tell me how many minutes they share that day and if that is sufficient."}
+  - {id: o9, shape: offers, prompt: "Which price should the agent accept in {ref}? Shops selling {item}: {offers}. Ratings under {minimum} are not acceptable and the customer has {budget}. Count the acceptable shops too."}

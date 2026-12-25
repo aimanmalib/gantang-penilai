@@ -1,0 +1,70 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/FRAUD_DETECTION",
+ "read_at": "2026-12-25T02:57Z",
+ "family": "FRAUD_DETECTION",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "subject",
+    "type": "string",
+    "required": true,
+    "description": "Entity, transaction or action to assess"
+   }
+  ],
+  "schema_version": 3,
+  "served_by": "FRAUD_DETECTION"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "subject",
+    "description": "The entity, scheme, address or action assessed",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "verdict",
+    "description": "Fraud verdict",
+    "type": "enum",
+    "allowed": [
+     "FRAUD",
+     "LIKELY_FRAUD",
+     "SUSPICIOUS",
+     "LEGITIMATE",
+     "INCONCLUSIVE",
+     "LOW",
+     "ELEVATED",
+     "HIGH"
+    ],
+    "processed": true
+   },
+   {
+    "name": "risk_score",
+    "description": "Fraud risk score from 0 to 1",
+    "type": "number",
+    "unit": "fraction (0-1)",
+    "range": [
+     0,
+     1
+    ],
+    "scored": true,
+    "decimals": 6
+   },
+   {
+    "name": "signals",
+    "description": "Named signals or reasons behind the verdict",
+    "type": "list",
+    "off_chain": true
+   },
+   {
+    "name": "summary",
+    "description": "One- or two-sentence summary of the fraud assessment",
+    "type": "string",
+    "off_chain": true
+   }
+  ],
+  "format_version": 3,
+  "served_by": "FRAUD_DETECTION"
+ }
+}

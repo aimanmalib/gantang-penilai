@@ -1,0 +1,53 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/TASK_COMPLETION",
+ "read_at": "2026-12-25T02:57Z",
+ "family": "TASK_COMPLETION",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "task",
+    "type": "string",
+    "required": true,
+    "description": "The task to complete"
+   }
+  ],
+  "schema_version": 3,
+  "served_by": "TASK_COMPLETION"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "result",
+    "description": "The completed task's output",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "status",
+    "description": "Whether the task was completed",
+    "type": "enum",
+    "allowed": [
+     "completed",
+     "partially_completed",
+     "failed"
+    ],
+    "processed": true
+   },
+   {
+    "name": "steps",
+    "description": "The steps taken, in order",
+    "type": "list",
+    "off_chain": true
+   },
+   {
+    "name": "brief",
+    "description": "The outcome in one plain sentence of at most 80 characters",
+    "type": "string",
+    "processed": true
+   }
+  ],
+  "format_version": 3,
+  "served_by": "TASK_COMPLETION"
+ }
+}

@@ -1,0 +1,99 @@
+# Wording for the task completion generator. See penilai/bentuk.py. All references are made up.
+names:
+  step: [draft, review, translate, publish, test, archive, notify, label, export, deploy, backup, clean, invoice, survey, print, measure]
+  item: [records, photos, invoices, letters, forms, samples, pages, tickets, parcels, questions]
+phrases:
+  status:
+    "yes": ["completed", "done", "success"]
+    "no": ["failed", "not completed", "incomplete"]
+  on_target:
+    "yes": ["yes", "true"]
+    "no": ["no", "false"]
+shapes:
+  checklist:
+    label: ref
+    phrases:
+      status:
+        "yes": ["the task is completed", "everything required is done", "the work is complete"]
+        "no": ["the task is not completed", "something required is missing", "the work is not complete"]
+    sentences:
+      - "{ref}: {status}. Required steps still open: {open_steps}."
+      - "For {ref}, {status}."
+      - "Required steps of {ref} that are still open: {open_steps}."
+      - "Optional steps do not count, here {optional}. That leaves {open_steps} open, so for {ref} {status}."
+      - "Leaving out what is optional, {open_steps} of the required steps remain."
+      - "The report on {ref} lists {done}. Compared with the required steps, {status}."
+  counted:
+    label: ref
+    phrases:
+      on_target:
+        "yes": ["the target is reached", "enough has been processed", "yes, the milestone is met"]
+        "no": ["the target is not reached", "too little has been processed", "no, the milestone is not met"]
+    sentences:
+      - "{ref}: {on_target}. Progress: {progress}."
+      - "For {ref}, {on_target}."
+      - "{ref} stands at {progress}."
+      - "{done} out of {total} {item} is {progress}. The target was {target}, so {on_target}."
+      - "With {done} {item} processed, the progress of {ref} is {progress}."
+      - "Next to a target of {target}, {on_target} ({ref})."
+  chain:
+    label: ref
+    phrases:
+      on_target:
+        "yes": ["the deadline is kept", "it ends in time", "yes, the date holds"]
+        "no": ["the deadline is missed", "it ends too late", "no, the date does not hold"]
+    sentences:
+      - "{ref}: {on_target}. Last step ends on {finished_on}."
+      - "For {ref}, {on_target}."
+      - "{ref} ends on {finished_on}."
+      - "Starting on {start} and adding every step leads to {finished_on}. The deadline is {deadline}, so {on_target}."
+      - "The steps follow one another, which puts the end of {ref} on {finished_on}."
+      - "Measured against {deadline}, {on_target} ({ref})."
+  returned:
+    label: ref
+    phrases:
+      status:
+        "yes": ["the task was completed correctly", "the returned number is right", "the work can be accepted"]
+        "no": ["the task was not completed correctly", "the returned number is wrong", "the work cannot be accepted"]
+    sentences:
+      - "{ref}: {status}. The correct result is {result}."
+      - "For {ref}, {status}."
+      - "The correct result of {ref} is {result}."
+      - "The task was to {operation} {numbers}. That gives {result}, and the worker returned {given}, so {status}."
+      - "Working it out again for {ref} gives {result}."
+      - "The worker on {ref} returned {given}. After a check, {status}."
+  hours:
+    label: ref
+    phrases:
+      on_target:
+        "yes": ["the time budget is kept", "it stayed within the plan", "yes, the time was enough"]
+        "no": ["the time budget is exceeded", "it went over the plan", "no, the time was not enough"]
+    sentences:
+      - "{ref}: {on_target}. Time spent: {time_spent}."
+      - "For {ref}, {on_target}."
+      - "All steps of {ref} together took {time_spent}."
+      - "The steps add up to {time_spent}. Planned were {budget}, so for {ref} {on_target}."
+      - "The work on {ref} lasted {time_spent} in total."
+      - "Compared with the plan of {budget}, {on_target} ({ref})."
+train:
+  - {id: k1, shape: checklist, prompt: "{ref} has the steps {steps}. Optional: {optional}. The worker reports as finished: {done}. Is the task completed, and how many required steps are still open?"}
+  - {id: k2, shape: checklist, prompt: "TASK_COMPLETION request. task: {ref}. All steps: {steps}. Steps that may be left out: {optional}. Steps done: {done}. Return status and the number of required steps that are missing."}
+  - {id: k3, shape: checklist, prompt: "Can we close {ref}? It asks for {steps}, although {optional} would only be nice to have. So far we have {done}."}
+  - {id: p1, shape: counted, prompt: "{ref}: {done} of {total} {item} have been processed. The milestone is {target}. What is the progress in percent (one decimal), and is the milestone met?"}
+  - {id: p2, shape: counted, prompt: "Progress check of {ref}. Unit: {item}. Total: {total}. Processed: {done}. Target: {target}. Return progress to one decimal and whether the target is reached."}
+  - {id: p3, shape: counted, prompt: "We promised to get at least {target} of the {total} {item} in {ref} through by tonight. {done} are through. Did we make it? Please give the percentage with one decimal."}
+  - {id: c1, shape: chain, prompt: "{ref} starts on {start}. Its steps run one after another: {chain}, weekends included. It ends that many days after the start. When does it end, and is the deadline of {deadline} kept?"}
+  - {id: c2, shape: chain, prompt: "Schedule of {ref}. Start: {start}. Steps in sequence: {chain}. Every calendar day counts. Deadline: {deadline}. Return the end date (start plus all days) and whether it is in time."}
+  - {id: c3, shape: chain, prompt: "If we begin {ref} on {start} and need {chain}, one step after the other and without days off, on what date are we through? It has to be ready by {deadline}."}
+  - {id: r1, shape: returned, prompt: "{ref}: the worker had to {operation} {numbers}. It returned {given}. Was the task completed correctly, and what is the correct result?"}
+  - {id: r2, shape: returned, prompt: "Verify the output of {ref}. Instruction: {operation} {numbers}. Output: {given}. Return the status and the right value."}
+  - {id: r3, shape: returned, prompt: "Somebody was asked to {operation} these numbers: {numbers}. The answer that came back for {ref} is {given}. Can we accept it?"}
+  - {id: h1, shape: hours, prompt: "The log of {ref} shows {parts}. The plan allowed {budget}. How much time was spent, and was the plan kept?"}
+  - {id: h2, shape: hours, prompt: "Time report for {ref}. Steps: {parts}. Budget: {budget}. Return the total time and whether the budget is respected."}
+  - {id: h3, shape: hours, prompt: "Did {ref} stay inside its {budget}? These steps were logged: {parts}. Please add them up."}
+test:
+  - {id: k9, shape: checklist, prompt: "A helper says {ref} is ready. The order lists {steps}; the customer does not insist on {optional}. The helper's own notes mention {done}. Is the helper right? Count what is missing."}
+  - {id: p9, shape: counted, prompt: "Of {total} {item} in {ref}, the team has handled {done}. Payment is due once {target} are handled. Is payment due? State the share handled to one decimal."}
+  - {id: c9, shape: chain, prompt: "Work on {ref} begins {start}. The plan is {chain}, back to back, seven days a week, and the end date is the start plus the sum of the days. Will the customer get it by {deadline}?"}
+  - {id: r9, shape: returned, prompt: "Here is a small job, {ref}: {operation} {numbers}. An assistant answered {given}. Check the answer and give your own."}
+  - {id: h9, shape: hours, prompt: "The customer pays for at most {budget} on {ref}. The team wrote down {parts}. What is the sum, and does the customer cover all of it?"}

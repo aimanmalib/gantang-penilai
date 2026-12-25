@@ -125,3 +125,12 @@ of the node at the same moment gets a 429, which the kit treats as a fault of th
 
 It is not a guarantee. The proxy starts counting again whenever any route on the host changes: with two batches running, a third was refused, and after a harmless change
 of a route the next one was let in. Someone with several addresses gets past it too. A count inside the server would close the first gap only, so it was not built.
+
+## D25. Meaning is compared through facts, not opinions
+
+Semantic similarity has no published answer format, and a judgement such as "these two feel alike" cannot be computed. The generator therefore builds statements from known facts (who, how
+many, what, where, when) and says them in other words; two statements mean the same when every fact agrees. Vectors, word lists and scores cover the numeric side. In a quarter of
+the questions about a sale only seller and buyer change places, so that the same words carry another meaning. The limit: irony, vagueness and general paraphrase are not trained.
+
+The other families take their field names from the intent: `locked`, `price`, `expires_at`; `verdict`, `risk_score`, `signals`; `status`. A status or a verdict is read as yes or no, so
+the values between the two ends (`partially_completed`, `INCONCLUSIVE`) never appear.

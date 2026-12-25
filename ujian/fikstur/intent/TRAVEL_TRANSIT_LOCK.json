@@ -1,0 +1,76 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/TRAVEL_TRANSIT_LOCK",
+ "read_at": "2026-12-25T02:57Z",
+ "family": "TRAVEL_TRANSIT_LOCK",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "booking",
+    "type": "string",
+    "required": true,
+    "description": "Route or booking reference"
+   }
+  ],
+  "schema_version": 4,
+  "served_by": "TRAVEL_TRANSIT_LOCK"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "route",
+    "description": "The transit route or booking checked",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "locked",
+    "description": "Whether the fare, seat or booking is locked / confirmed",
+    "type": "bool",
+    "true_when": [
+     "true",
+     "yes",
+     "locked",
+     "confirmed",
+     "held"
+    ],
+    "false_when": [
+     "false",
+     "no",
+     "0",
+     "unlocked",
+     "not locked",
+     "released",
+     "expired"
+    ],
+    "scored": true
+   },
+   {
+    "name": "price",
+    "description": "Locked price",
+    "type": "number",
+    "unit": "currency units",
+    "range": [
+     0,
+     10000000
+    ],
+    "decimals": 6,
+    "off_chain": true
+   },
+   {
+    "name": "currency",
+    "description": "Currency of the price",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "expires_at",
+    "description": "When the lock expires",
+    "type": "datetime",
+    "off_chain": true
+   }
+  ],
+  "format_version": 4,
+  "served_by": "TRAVEL_TRANSIT_LOCK"
+ }
+}

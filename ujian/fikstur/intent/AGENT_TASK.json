@@ -1,0 +1,59 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/AGENT_TASK",
+ "read_at": "2026-12-25T02:57Z",
+ "family": "AGENT_TASK",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "task",
+    "type": "string",
+    "required": true,
+    "description": "The task or question for the agent"
+   }
+  ],
+  "schema_version": 3,
+  "served_by": "AGENT_TASK"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "result",
+    "description": "The final result of the multi-step task",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "status",
+    "description": "Whether the task was completed",
+    "type": "enum",
+    "allowed": [
+     "completed",
+     "partially_completed",
+     "failed"
+    ],
+    "processed": true
+   },
+   {
+    "name": "steps",
+    "description": "The steps or tool calls performed, in order",
+    "type": "list",
+    "off_chain": true
+   },
+   {
+    "name": "sources",
+    "description": "URLs or names of the sources the answer cites",
+    "type": "list",
+    "off_chain": true
+   },
+   {
+    "name": "brief",
+    "description": "The outcome in one plain sentence of at most 80 characters",
+    "type": "string",
+    "processed": true
+   }
+  ],
+  "format_version": 3,
+  "served_by": "AGENT_TASK"
+ }
+}

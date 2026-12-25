@@ -1,0 +1,133 @@
+# Wording for the semantic similarity generator. See penilai/bentuk.py. `statements` are the two sentences to compare, `details` the order of their parts.
+names:
+  person: [Amir, Bella, Carlos, Dewi, Elena, Farid, Greta, Hana, Ivan, Julia, Kofi, Lena, Marco, Nadia, Omar, Priya]
+  company: [Northwind, Bluefield, Cedarline, Oakmont, Silverpine, Redstone, Lakeside, Brightwater, Fairhaven, Ironbridge]
+  item: [chairs, laptops, bottles, blankets, lamps, helmets, folders, tablets, bicycles, radios, tents, monitors]
+  place: [Bergen, Porto, Vienna, Dublin, Penang, Osaka, Lima, Boston, Cairo, Perth, the warehouse, the school, the harbour, the clinic]
+  word: [river, bridge, market, engine, winter, garden, signal, copper, harbour, ticket, window, forest, camera, bread, island, letter, mirror, pilot, rocket, salad]
+phrases:
+  match:
+    "yes": ["yes", "true"]
+    "no": ["no", "false"]
+shapes:
+  vectors:
+    label: ref
+    phrases:
+      match:
+        "yes": ["the two texts are similar enough", "the vectors point the same way", "yes, they are close"]
+        "no": ["the two texts are not similar enough", "the vectors point different ways", "no, they are not close"]
+    sentences:
+      - "{ref}: {match}. Cosine similarity {similarity}."
+      - "For {ref}, {match}."
+      - "The cosine similarity of {ref} is {similarity}."
+      - "The dot product of {a} and {b} over the product of their lengths is {similarity}. The threshold is {line}, so {match}."
+      - "Rounded to two decimals, {ref} scores {similarity}."
+      - "Against a threshold of {line}, {match} ({ref})."
+  words:
+    label: ref
+    phrases:
+      match:
+        "yes": ["the lists are similar enough", "the overlap is large enough", "yes, they are close"]
+        "no": ["the lists are not similar enough", "the overlap is too small", "no, they are not close"]
+    sentences:
+      - "{ref}: {match}. Words in common: {count}, similarity {similarity}."
+      - "For {ref}, {match}."
+      - "The Jaccard similarity of {ref} is {similarity}."
+      - "The lists of {ref} have {count} words in common."
+      - "Common words over all different words gives {similarity}. The threshold is {line}, so for {ref} {match}."
+      - "{count} words stand in both lists, which makes the similarity {similarity}."
+  details:
+    label: ref
+    details: [who, number, item, place, day]
+    statements:
+      - "{who} delivered {number} {item} to {place} on {day}."
+      - "On {day}, {number} {item} were brought to {place} by {who}."
+      - "{place} received {number} {item} on {day}; {who} dropped them off."
+      - "It was {who} who took {number} {item} to {place}, and that was on {day}."
+      - "The {number} {item} that {who} carried to {place} arrived there on {day}."
+    phrases:
+      match:
+        "yes": ["both statements say the same", "the meaning is the same", "yes, they are paraphrases"]
+        "no": ["the statements do not say the same", "the meaning is different", "no, they are not paraphrases"]
+    sentences:
+      - "{ref}: {match}. Details that differ: {differences}."
+      - "For {ref}, {match}."
+      - "Number of details that differ in {ref}: {differences}."
+      - "Person, number, item, place and day were compared. Different: {differences}. So {match}."
+      - "The wording is not the same, but only the facts matter. For {ref}, {match}."
+      - "Going through the facts of {ref} one by one leaves {differences} that do not agree."
+  trade:
+    label: ref
+    details: [seller, buyer, number, item]
+    statements:
+      - "{seller} sold {number} {item} to {buyer}."
+      - "{buyer} bought {number} {item} from {seller}."
+      - "{number} {item} were sold to {buyer} by {seller}."
+      - "{buyer} is the buyer of {number} {item}, and {seller} is the seller."
+      - "From {seller}, {buyer} purchased {number} {item}."
+    phrases:
+      match:
+        "yes": ["both sentences describe the same deal", "the meaning is the same", "yes, they mean the same"]
+        "no": ["the sentences describe different deals", "the meaning is different", "no, they do not mean the same"]
+    sentences:
+      - "{ref}: {match}. Details that differ: {differences}."
+      - "For {ref}, {match}."
+      - "Seller, buyer, number and goods were compared in {ref}. Different: {differences}."
+      - "Who sells and who buys matters more than the order of the words. In {ref}, {match}."
+      - "Of the four details in {ref}, {differences} do not agree, so {match}."
+      - "Count of details that are not the same in {ref}: {differences}."
+  spans:
+    label: ref
+    statements:
+      - "The journey takes {time}."
+      - "You will be on the road for {time}."
+      - "It is a trip of {time}."
+      - "Travellers need {time} to get there."
+      - "Arrival is {time} after departure."
+    phrases:
+      match:
+        "yes": ["both sentences say the same", "the two times are equal", "yes, they mean the same"]
+        "no": ["the sentences do not say the same", "the two times are not equal", "no, they do not mean the same"]
+    sentences:
+      - "{ref}: {match}. Difference in time: {gap}."
+      - "For {ref}, {match}."
+      - "The times in {ref} are {gap} apart."
+      - "Written in the same unit, the two times differ by {gap}, so {match}."
+      - "Only the length of the journey counts. In {ref}, {match}."
+      - "Gap between the two statements of {ref}: {gap}."
+  scores:
+    label: ref
+    phrases:
+      match:
+        "yes": ["the average reaches the threshold", "the set is similar enough", "yes, it passes"]
+        "no": ["the average misses the threshold", "the set is not similar enough", "no, it does not pass"]
+    sentences:
+      - "{ref}: {match}. Mean similarity {similarity}, scores at or above the threshold: {count}."
+      - "For {ref}, {match}."
+      - "The mean similarity of {ref} is {similarity}."
+      - "The scores {scores} average {similarity}. The threshold is {line}, so {match}."
+      - "Scores of {ref} that reach {line}: {count}."
+      - "{count} of the scores reach the threshold, and the mean of {ref} is {similarity}."
+train:
+  - {id: v1, shape: vectors, prompt: "Two sentences of {ref} have the embedding vectors {a} and {b}. What is their cosine similarity to two decimals, and is it at least {line}?"}
+  - {id: v2, shape: vectors, prompt: "SEMANTIC_SIMILARITY check of {ref}. Vector A: {a}. Vector B: {b}. Measure: cosine. Threshold: {line}. Return the similarity (two decimals) and whether the texts match."}
+  - {id: v3, shape: vectors, prompt: "How close in meaning are the texts of {ref} if their embeddings are {a} and {b}? Use cosine similarity, two decimals. We call them similar from {line}."}
+  - {id: w1, shape: words, prompt: "Compare the keywords of two texts, {ref}. Text one: {left}. Text two: {right}. Similarity is shared words over all different words. Give it to two decimals and say if it reaches {line}."}
+  - {id: w2, shape: words, prompt: "{ref}: set A = {left}; set B = {right}. Compute the Jaccard similarity (two decimals), the number of common words, and decide with a threshold of {line}."}
+  - {id: w3, shape: words, prompt: "How many words do these lists share, and how similar are they? A: {left}. B: {right}. Reference {ref}, similar means a Jaccard index of {line} or more, rounded to two decimals."}
+  - {id: d1, shape: details, prompt: "Do these two sentences mean the same? One: {one} Two: {two} Reference: {ref}. Also say how many of the five details (person, number, item, place, day) differ."}
+  - {id: d2, shape: details, prompt: "Paraphrase check, {ref}. Sentence A: {one} Sentence B: {two} Compare person, number, item, place and day. Return match and the number of differences."}
+  - {id: t1, shape: trade, prompt: "{ref}. First sentence: {one} Second sentence: {two} Is the meaning the same? Count how many of seller, buyer, number and item are different."}
+  - {id: t2, shape: trade, prompt: "Are these paraphrases of each other? \"{one}\" and \"{two}\" ({ref}). Check the seller, the buyer, the number and the item, and count the ones that differ."}
+  - {id: s1, shape: spans, prompt: "{ref}: \"{one}\" / \"{two}\" Do both sentences give the same travel time? If they do not, how large is the difference?"}
+  - {id: s2, shape: spans, prompt: "Semantic comparison {ref}. A: {one} B: {two} Judge only the length of time. Return match and the gap."}
+  - {id: s3, shape: spans, prompt: "One guide writes: {one} Another writes: {two} Is that the same statement in other words? Name the difference in time. Reference {ref}."}
+  - {id: m1, shape: scores, prompt: "The sentence pairs of {ref} have the similarity scores {scores}. What is the mean, how many scores are {line} or higher, and is the mean at least {line}?"}
+  - {id: m2, shape: scores, prompt: "Evaluate {ref}. Scores: {scores}. Threshold: {line}. Report the average similarity, the number of scores at or above the threshold, and whether the average passes."}
+test:
+  - {id: v9, shape: vectors, prompt: "An encoder turned the two texts of {ref} into {a} and {b}. Work out the cosine of the angle between them, two decimals, and tell me whether a cut-off of {line} is reached."}
+  - {id: w9, shape: words, prompt: "Two people tagged the same article ({ref}). One used {left}. The other used {right}. Take common tags as a fraction of all distinct tags, to two decimals. Do they agree well enough for a limit of {line}?"}
+  - {id: d9, shape: details, prompt: "A reporter wrote: {one} An editor changed it to: {two} Did the editor keep the facts of {ref}? Look at who, how many, what, where and when, and count what changed."}
+  - {id: t9, shape: trade, prompt: "The contract says: {one} The summary says: {two} Does the summary of {ref} keep the meaning? Tell me how many of the four details (who sells, who buys, how many, what) are wrong."}
+  - {id: s9, shape: spans, prompt: "Is the information in these lines equivalent? Line one: {one} Line two: {two} It concerns {ref}. State by how much the times differ."}
+  - {id: m9, shape: scores, prompt: "Several reviewers rated how alike the texts of {ref} are: {scores}. Average the ratings and compare with {line}. Also count the ratings that reach {line}."}

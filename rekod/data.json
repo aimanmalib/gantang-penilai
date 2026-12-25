@@ -1,6 +1,48 @@
 {
  "note": "Every generator at full size: rows, the kit's own data check (percent) and tokens. Written by ukur/data.py; a test compares `digest` with the generator.",
  "generators": {
+  "agent-task": {
+   "digest": "8e34f018775e0ca057ef4047aae0d758f8b8677c3192fb4711980517e8a13788",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "one_person_only": 117,
+    "wrong_currency": 400,
+    "counted_good": 159,
+    "miscount": 421,
+    "flipped_status": 269,
+    "week_off": 162,
+    "day_off": 162,
+    "flipped_decision": 660,
+    "forgot_fee": 115,
+    "counted_all": 105,
+    "one_night_off": 127,
+    "hour_slip": 126,
+    "minute_slip": 124,
+    "ignored_rating": 145,
+    "added_fee": 125,
+    "one_calendar_only": 83
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 99.4,
+    "largest single neg": 0.1,
+    "length shortcut": 50.6,
+    "held-out leak": 1.1,
+    "surface probe": 54.4,
+    "with a reference": 100.0,
+    "reference overlap": 56.6,
+    "better == reference": 33.6
+   },
+   "tokens": {
+    "median": 115,
+    "longest": 176,
+    "within_planned": 1.0
+   }
+  },
   "cloud-resource-usage": {
    "digest": "78d94180baca429b68059f70527197ad8174598c5a254dfa734d5a5710d67919",
    "train": 3000,
@@ -116,6 +158,45 @@
     "within_planned": 1.0
    }
   },
+  "fraud-detection": {
+   "digest": "867482dbbb61444cca7d43ac47a337c36d96385a9220bba12c80a81643d4e9c6",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "skipped_signal": 179,
+    "flipped_decision": 1056,
+    "counted_all": 213,
+    "miscounted_payments": 225,
+    "skipped_payment": 161,
+    "included_new": 176,
+    "hour_off": 277,
+    "rounding_slip": 224,
+    "rate_slip": 211,
+    "miscounted_signals": 157,
+    "wrong_currency": 157,
+    "ignored_minutes": 86,
+    "extra_signal": 178
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 99.5,
+    "largest single neg": 0.1,
+    "length shortcut": 51.2,
+    "held-out leak": 0.2,
+    "surface probe": 51.5,
+    "with a reference": 100.0,
+    "reference overlap": 58.7,
+    "better == reference": 34.6
+   },
+   "tokens": {
+    "median": 104,
+    "longest": 187,
+    "within_planned": 1.0
+   }
+  },
   "hotel-availability": {
    "digest": "029b2f0be923b81214f5ef4542d4d6ab9d44a79231a4ace53d70fde05946f2c3",
    "train": 3000,
@@ -149,6 +230,114 @@
    "tokens": {
     "median": 115,
     "longest": 188,
+    "within_planned": 1.0
+   }
+  },
+  "semantic-similarity": {
+   "digest": "818969e5944f1b64c04921b71df08480424eeefdd70502afdec6bde92920d5b4",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "other_measure": 271,
+    "score_slip": 402,
+    "flipped_decision": 1174,
+    "missed_detail": 461,
+    "gap_slip": 326,
+    "miscount": 276,
+    "skipped_score": 103,
+    "distance_for_similarity": 287
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 94.3,
+    "largest single neg": 0.5,
+    "length shortcut": 50.6,
+    "held-out leak": 6.7,
+    "surface probe": 52.3,
+    "with a reference": 100.0,
+    "reference overlap": 58.1,
+    "better == reference": 36.4
+   },
+   "tokens": {
+    "median": 109,
+    "longest": 171,
+    "within_planned": 1.0
+   }
+  },
+  "task-completion": {
+   "digest": "a461f235ba70bebd1a03a569bce8007fd434060e48debfac47893465a3807108",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "flipped_status": 471,
+    "rounding_slip": 189,
+    "share_left": 236,
+    "flipped_decision": 686,
+    "skipped_step": 228,
+    "day_off": 200,
+    "other_operation": 220,
+    "result_slip": 213,
+    "skipped_time": 231,
+    "miscounted_steps": 266,
+    "counted_optional": 150,
+    "hour_slip": 210
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 97.9,
+    "largest single neg": 0.7,
+    "length shortcut": 50.5,
+    "held-out leak": 2.7,
+    "surface probe": 50.9,
+    "with a reference": 100.0,
+    "reference overlap": 57.4,
+    "better == reference": 35.2
+   },
+   "tokens": {
+    "median": 97,
+    "longest": 153,
+    "within_planned": 1.0
+   }
+  },
+  "travel-transit-lock": {
+   "digest": "e6bf5805bcfcfd41a50f7f1e03bf78347cd79829cf3ed257d0d64173f2e66edd",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "day_off": 359,
+    "flipped_decision": 939,
+    "one_seat_off": 314,
+    "wrong_currency": 334,
+    "forgot_fee": 165,
+    "other_fare": 172,
+    "hour_slip": 229,
+    "hour_off": 409,
+    "minute_slip": 223,
+    "later_leg": 156
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 100.0,
+    "largest single neg": 0.0,
+    "length shortcut": 50.0,
+    "held-out leak": 0.0,
+    "surface probe": 51.1,
+    "with a reference": 100.0,
+    "reference overlap": 56.0,
+    "better == reference": 31.9
+   },
+   "tokens": {
+    "median": 120,
+    "longest": 191,
     "within_planned": 1.0
    }
   },
