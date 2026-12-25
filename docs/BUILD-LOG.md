@@ -63,3 +63,11 @@
 - No `batch`: 400. 101 items: 400. Unknown slug: 404. A third batch from one address while two run: 429, but the first try of that check was let into the queue.
   The proxy forgets its count when any of its routes changes; decision D24 says what that means.
 - The server loads in about a minute and used 3.0 GB while scoring.
+
+## 25 December 2026: the queue runs by itself
+
+- A timer starts `scripts/kitar.sh` every ten minutes. Its first round, at 02:38 UTC, started the first real training: the shared start, then hotel availability, credit score
+  checks, cloud resource usage and flight availability. The kernel may use 1.3 GPU hours at most.
+- The message about a start now says when the training should end: 03:24 UTC for this one. The numbers behind it, in `config/barisan.json` under `forecast`, are from the logs of the
+  two trials. The forecast limits nothing; the hours reserved before the push do.
+- From here the rounds collect the output, export, publish and register without anyone watching. Nothing was registered yet when this was written.
