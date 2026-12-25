@@ -52,3 +52,5 @@
 - The tests use a chain, a node and a GPU account in memory, and real processes for the exports. The rows that sort refusals into lost and technical are real answers of the node.
 - Trying the export against a real opponent found two faults that no test had shown: the lab server refused the opponent's package, and our scoring could not load its shape.
   See decisions D21 and D22.
+- With both repaired, a trial package was exported against that opponent in 15 minutes: 300 pairs scored for the opponent, 30 texts repeated by the node's engine, largest
+  difference 0.000026. The opponent was made for another family, so its score says nothing here; the run only proves the path.
