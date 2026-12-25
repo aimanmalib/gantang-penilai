@@ -63,6 +63,18 @@ def test_a_package_the_node_already_lists_is_not_sent(world):
     assert not world.chain.sent
 
 
+def test_a_quiet_chain_still_takes_the_tip(world):
+    world.chain.base_fee, world.chain.balance = 302_712, 0  # Sepolia on 25 December 2026; the bond is minted on the way
+    assert world.register(world.add())["id"] == 2100 and world.chain.names() == ["mint", "registerWasm"]
+
+
+def test_no_intent_is_left_when_the_fee_cannot_be_read(world):
+    world.chain.base_fee = None
+    with pytest.raises(Refused, match="base-fee"):
+        world.register(world.add())
+    assert not world.chain.sent and world.journal.open() is None
+
+
 # --- a crash between the intent and the receipt ---
 
 def test_the_intent_is_on_disk_before_the_transaction(world):

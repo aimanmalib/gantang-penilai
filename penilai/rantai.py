@@ -81,8 +81,13 @@ class Cast:
     def keccak(self, data: bytes) -> str:
         return self.run("keccak", network=False, given=data).lower()
 
-    def send(self, to: str, signature: str, *args, nonce: int) -> dict:
-        receipt = json.loads(self.run("send", to, signature, *args, "--nonce", nonce, "--priority-gas-price", self.settings["priority_fee"], "--json", signed=True))
+    def fees(self) -> tuple[int, int]:
+        """(tip, highest price for each gas) in wei. Left alone, `cast` offers a small multiple of the base fee; on a quiet chain that is less than the tip, and it refuses."""
+        tip = self.settings["priority_fee_wei"]
+        return tip, 2 * int(self.run("base-fee").split()[0]) + max(tip, self.settings["fee_margin_wei"])
+
+    def send(self, to: str, signature: str, *args, nonce: int, fees: tuple[int, int]) -> dict:
+        receipt = json.loads(self.run("send", to, signature, *args, "--nonce", nonce, "--priority-gas-price", fees[0], "--gas-price", fees[1], "--json", signed=True))
         if str(receipt.get("status")) not in ("0x1", "1"):
             raise Refused(f"transaction {receipt.get('transactionHash')} reverted")
         return receipt

@@ -207,7 +207,7 @@ def ensure_bond(desk: Desk, live: bool, out) -> bool:
         out(f"daftar: {signature.partition('(')[0]} {amount}{'' if live else ' (needed, not sent)'}")
         if live:
             ask_owner(s)
-            cast.send(s["usdc"], signature, who, amount, nonce=cast.nonce(desk.address))
+            cast.send(s["usdc"], signature, who, amount, nonce=cast.nonce(desk.address), fees=cast.fees())
     return live or not steps
 
 
@@ -250,12 +250,12 @@ def register(desk: Desk, name: str, live: bool = False, out=print) -> dict | Non
         if not live:
             return None
         nonce = desk.journal.open()["nonce"] if again else desk.cast.nonce(desk.address)
-        block = desk.cast.block()
+        block, fees = desk.cast.block(), desk.cast.fees()  # read before the intent: a failure here has sent nothing
         ask_owner(desk.settings)
         # NIAT_KELUAR: the intent is on disk before the transaction leaves; `settle` compares it with the chain after a crash.
         desk.journal.add("intent", name=name, family=record["family"], keccak256=record["keccak256"], url=record["url"], runnable=runnable, nonce=nonce, block=block)
         try:
-            event = registered(desk.cast.send(diamond, REGISTER, *args, nonce=nonce), desk.cast.topic(), diamond)
+            event = registered(desk.cast.send(diamond, REGISTER, *args, nonce=nonce, fees=fees), desk.cast.topic(), diamond)
         except Refused as e:
             if "revert" in str(e).lower():  # refused while estimating, or mined without effect
                 desk.journal.add("failed", name=name, reason=str(e))

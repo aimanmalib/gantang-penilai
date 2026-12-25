@@ -35,6 +35,7 @@ class Chain:
 
     def __init__(self):
         self.id, self.nonce, self.gas, self.balance, self.allowance = SEPOLIA, 7, 10**17, 10**9, 10**9
+        self.base_fee = 10**9
         self.events, self.sent, self.commands, self.fault, self.watch = [], [], [], None, None
 
     def __call__(self, command, input=None, **_):
@@ -57,6 +58,10 @@ class Chain:
                 return self.nonce
             case "block-number":
                 return 1000 + len(self.events)
+            case "base-fee":
+                if self.base_fee is None:
+                    raise Refused("the RPC is down")
+                return f"{self.base_fee} [3.027e5]"
             case "keccak":
                 return keccak(given)
             case "logs":
@@ -70,6 +75,9 @@ class Chain:
 
     def send(self, words):
         signature, args, nonce = words[2], words[3:words.index("--nonce")], int(words[words.index("--nonce") + 1])
+        tip, highest = (int(words[words.index(f"--{n}") + 1]) if f"--{n}" in words else 3 * self.base_fee for n in ("priority-gas-price", "gas-price"))
+        if tip > highest:
+            raise Refused(f"max priority fee per gas ({tip}) cannot exceed max fee per gas ({highest})")
         if self.watch:
             self.watch(signature)
         if self.fault == "revert":
