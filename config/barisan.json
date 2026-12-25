@@ -2,7 +2,8 @@
   "note": "What the queue trains, in this order. A kernel starts when the one before it is collected and every family in it has a generator. The first kernel also trains the shared start; later ones read it.",
   "kernels": [
     {"name": "gantang-latih-satu", "families": ["hotel-availability", "credit-score-verify", "cloud-resource-usage", "flight-availability"], "hours": 1.3, "hours_min": 0.9},
-    {"name": "gantang-latih-dua", "families": ["travel-transit-lock", "fraud-detection", "semantic-similarity", "task-completion"], "hours": 0.6, "hours_min": 0.4}
+    {"name": "gantang-latih-dua", "families": ["travel-transit-lock", "fraud-detection", "semantic-similarity", "task-completion"], "hours": 0.6, "hours_min": 0.4},
+    {"name": "gantang-latih-tiga", "families": ["agent-task", "port-scan-audit", "carrier-serviceability", "ship-rate-eta", "commerce-purchase-verify", "social-bot-detection"], "hours": 0.8, "hours_min": 0.55}
   ],
   "forecast": {"note": "From the logs of two trial kernels on 24 December 2026. Only for the message about the expected end; it limits nothing.",
                "gpus": 2, "seconds_before": 90, "seconds_per_step": 1.25, "seconds_per_family": 45},

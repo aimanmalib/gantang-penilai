@@ -122,3 +122,10 @@
   the pair before it: 3.84, 3.16 and 3.17 hours.
 - Registrations 2111, 2112, 2120, 2121, 2123, 2124, 2132 and 2133 all wait at the node, so nothing has been won or lost yet. The first six are past the endpoint check and wait for the next seed
   epoch. The last two are at the stage before that check.
+
+## 26 December 2026: the last six families are queued
+
+- The two registrations that were at the stage before the endpoint check, 2132 and 2133, are past it. All eight now wait for the next seed epoch of the node.
+- A third kernel is in `config/barisan.json`: agent tasks, port scan audits, carrier serviceability, shipping rates, purchase checks and social bot detection. It may use 0.8 GPU hours at
+  most. The forecast is 0.38 hours, because the shared start is read from an earlier kernel. It starts when the weekly GPU quota is back and no other kernel of the account runs.
+- Of these six, only social bot detection has an adapter that is active at the node, registration 1021. The export measures ours against that one instead of the foundation.

@@ -51,11 +51,11 @@
  "registration_id": 2132,
  "decision": {
   "status": "pending",
-  "stage": "registered_eligible",
-  "decision": null,
-  "reason": "",
+  "stage": "awaiting_compatible_material",
+  "decision": "awaiting_material",
+  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T15:36:05Z)",
   "outcome": null,
-  "read_at": "2026-12-25T15:38:05+00:00"
+  "read_at": "2026-12-25T16:48:06+00:00"
  },
  "transaction": "0xfb0bf6e002a90aadf488d48ea992cae7d39b1d2f1deaf7ba1e50ec414f3a8e95",
  "registered_at": "2026-12-25T15:28:25+00:00"
