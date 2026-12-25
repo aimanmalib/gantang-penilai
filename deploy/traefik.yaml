@@ -23,7 +23,8 @@ http:
         contentTypeNosniff: true
         referrerPolicy: no-referrer
         frameDeny: true
-    # The server holds four batches. One address gets two of them, so nobody can fill the queue alone. The node takes a 429 as "try again".
+    # The server holds four batches and one address gets two of them. The proxy forgets the count whenever any of its routes changes,
+    # so this keeps careless callers out, not determined ones. The node takes a 429 as "try again".
     gantang-skor-share:
       inFlightReq:
         amount: 2

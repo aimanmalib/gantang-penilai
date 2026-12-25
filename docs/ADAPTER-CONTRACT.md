@@ -159,7 +159,7 @@ One process loads the foundation once and serves every adapter:
     bash deploy/terbit.sh <package>            put one package on the running server; ends when the public address shows it
 
 - `deploy/deploy.conf` holds the settings; `state/deploy/host.conf` changes them for one machine. A release waits for running batches first, and a failed one goes back by itself.
-- One address may have two batches in the queue of four, and send 30 a minute (`deploy/traefik.yaml`). More gets a 429, which the node takes as "try again".
+- One address may have two batches in the queue of four, and send 30 a minute (`deploy/traefik.yaml`). More gets a 429, which the node takes as "try again" (limits of this: decision D24).
 - `foundation-only` is a package whose LoRA is zero: the foundation itself, for comparison. It is never registered.
 - `python3 ukur/skor_sama.py live <https://host>` checks a running server, `long <endpoint> 30` times the longest batch the node sends.
 

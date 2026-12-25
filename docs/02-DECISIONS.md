@@ -115,10 +115,13 @@ rank and part the node accepts. Checked against the ordinary way of loading it, 
 
 ## D23. The scoring server runs next to the API
 
-The plan was the lab server when the shared host has less than 18 GB free. It had 19 GB, and 17 GB with the foundation in place, above the floor of 15 GB. One machine less that
-has to stay up while the node checks. Way back: the same container on the lab server behind a small tunnel container of the same name; packages come from `state/skor/adapters`.
+The plan was the lab server when the shared host has less than 18 GB free. It had 19 GB before the foundation was fetched (1.8 GB). One machine less has to
+stay up while the node checks. Way back: the same container on the lab server behind a small tunnel container of the same name; packages come from `state/skor/adapters`.
 
 ## D24. One address gets half the queue
 
 Four batches fit into the queue and a batch may take minutes, so one caller could keep the node out. The proxy lets one address have two batches at a time. The cost: a third batch
 of the node at the same moment gets a 429, which the kit treats as a fault of the moment and not as a verdict on the adapter.
+
+It is not a guarantee. The proxy starts counting again whenever any route on the host changes: with two batches running, a third was refused, and after a harmless change
+of a route the next one was let in. Someone with several addresses gets past it too. A count inside the server would close the first gap only, so it was not built.

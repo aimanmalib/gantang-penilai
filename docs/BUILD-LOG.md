@@ -54,3 +54,12 @@
   See decisions D21 and D22.
 - With both repaired, a trial package was exported against that opponent in 15 minutes: 300 pairs scored for the opponent, 30 texts repeated by the node's engine, largest
   difference 0.000026. The opponent was made for another family, so its score says nothing here; the run only proves the path.
+
+## 25 December 2026: the scoring server is public
+
+- `deploy/` holds the release script, the routes, the download of the foundation and `terbit.sh`, which puts one package on the running server. First release 01:11 UTC.
+- Asked from another machine through the public address: two adapters at the same time gave the same bits as the kit's `adapterexec` on eight texts, run again the same day.
+- One batch of 30 texts with 512 tokens: 554 seconds, all 30 scored. The node allows 30 minutes. A batch of two short texts takes 1 to 2 seconds.
+- No `batch`: 400. 101 items: 400. Unknown slug: 404. A third batch from one address while two run: 429, but the first try of that check was let into the queue.
+  The proxy forgets its count when any of its routes changes; decision D24 says what that means.
+- The server loads in about a minute and used 3.0 GB while scoring.
