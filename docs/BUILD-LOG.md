@@ -106,3 +106,19 @@
 - The third was refused by our own tool before it was sent, because the chain's fees had fallen below our tip. Decision D27 has the repair; the queue sends it again by itself.
 - The second training started at 07:38 UTC: travel locks, fraud detection, semantic similarity and task completion.
 - `rekod/adapter/` holds the first records and `rekod/inventori.json` the first inventory.
+
+## 25 December 2026: eight adapters are registered
+
+- The second training took 0.27 GPU hours. All four adapters pass the local gate against the foundation, on 300 held-out pairs of our own, which are easier than the hidden ones of the node:
+
+  | Family | Foundation | Adapter | Chance of winning by 2 or more |
+  |---|---|---|---|
+  | TRAVEL_TRANSIT_LOCK | 74.7 % | 99.7 % | 0.9985 |
+  | FRAUD_DETECTION | 79.3 % | 99.7 % | 0.9965 |
+  | SEMANTIC_SIMILARITY | 84.7 % | 100.0 % | 0.9700 |
+  | TASK_COMPLETION | 88.0 % | 100.0 % | 0.8995 |
+
+- The queue registered the six that were left without help, among them the one that D27 was about. By the block times, each pair started more than three hours after the last transaction of
+  the pair before it: 3.84, 3.16 and 3.17 hours.
+- Registrations 2111, 2112, 2120, 2121, 2123, 2124, 2132 and 2133 all wait at the node, so nothing has been won or lost yet. The first six are past the endpoint check and wait for the next seed
+  epoch. The last two are at the stage before that check.

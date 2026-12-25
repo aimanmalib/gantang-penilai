@@ -48,6 +48,15 @@
   "foundation": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
   "start": "9f27cb649e0a360b49ec9f52e646a0548a28353cd0462168f414d2e640846554"
  },
- "registration_id": null,
- "decision": null
+ "registration_id": 2121,
+ "decision": {
+  "status": "pending",
+  "stage": "awaiting_compatible_material",
+  "decision": "awaiting_material",
+  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T08:59:17Z)",
+  "outcome": null,
+  "read_at": "2026-12-25T09:08:03+00:00"
+ },
+ "transaction": "0xd047fb5fb23ac62e0bf052ca9d7c54dd72adf812a46b5a2ed47cccf8f10fdeb7",
+ "registered_at": "2026-12-25T08:49:02+00:00"
 }
