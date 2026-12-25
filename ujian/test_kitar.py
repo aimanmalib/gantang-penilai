@@ -1,4 +1,5 @@
 """Rounds of the queue with a chain, a node, a GPU account and a lab server that exist only here. The jobs are real processes."""
+import datetime as dt
 import json
 import os
 import sys
@@ -11,7 +12,8 @@ from penilai import kerja, kitar, nilai, tetapan
 from penilai.rantai import Refused
 
 HOTEL, CREDIT, CLOUD, FLIGHT = "hotel-availability", "credit-score-verify", "cloud-resource-usage", "flight-availability"
-PLAN = {"kernels": [{"name": "gantang-latih-satu", "families": [HOTEL, CREDIT], "hours": 1.3, "hours_min": 0.9}],
+FORECAST = {"gpus": 2, "seconds_before": 100, "seconds_per_step": 2, "seconds_per_family": 50}
+PLAN = {"forecast": FORECAST, "kernels": [{"name": "gantang-latih-satu", "families": [HOTEL, CREDIT], "hours": 1.3, "hours_min": 0.9}],
         "continue_max": 1, "export": {"tries_max": 3, "families_max": 4}}
 LAB = '''
 import hashlib, json, pathlib, sys
@@ -150,6 +152,20 @@ def test_from_training_to_two_registrations(queue):
     for _ in range(3):
         queue.go()
     assert len(queue.names()) == 2 and len(queue.door.pushes) == 1 and len(queue.jobs.all()) == 1
+
+
+def test_the_message_about_a_start_says_when_it_should_end(queue):
+    queue.go()
+    end = queue.clock() + dt.timedelta(seconds=100 + 1500 * 2 + 1 * (300 * 2 + 50))  # two families fill one round of two GPUs
+    assert f"expected end {end.astimezone(dt.UTC):%d %b %H:%M} UTC, at most 1.3 hours" in queue.text
+
+
+def test_the_forecast_counts_rounds_and_a_shared_start_that_exists(queue):
+    now = kitar.Round(CONFIG, PLAN, queue.state, queue.desk, queue.jobs, tolak, queue.door)
+    assert now.forecast(["a", "b", "c"], None).total_seconds() == 100 + 3000 + 2 * 650
+    for word, shared in (("finished", 0), ("out of time", 3000)):
+        nilai.write_json(queue.state / "keluar" / "before" / "keluar" / "session.json", {"parts": {"umum": word}})
+        assert now.forecast(["a"], "before").total_seconds() == 100 + shared + 650
 
 
 def test_a_dry_round_starts_nothing(queue):

@@ -24,6 +24,7 @@ import datetime as dt
 import hashlib
 import importlib.util
 import json
+import math
 import os
 import pathlib
 import shlex
@@ -158,6 +159,14 @@ class Round:
             return self.push(self.names(entry)[len(pushed)], left, entry, source, fresh=bool(entry.get("fresh")) and not pushed)
         self.out("kitar: nothing left to train")
 
+    def forecast(self, slugs: list[str], source: str | None) -> dt.timedelta:
+        """How long a kernel for these families should take: the shared start alone, then the families side by side, one on each GPU."""
+        rule, steps = self.plan["forecast"], self.config["training"]
+        shared = 0 if source and self.parts(source).get(tetapan.SHARED) == "finished" else steps["shared_start_steps"]
+        rounds = math.ceil(len(slugs) / rule["gpus"])
+        family = steps["family_steps"] * rule["seconds_per_step"] + rule["seconds_per_family"]
+        return dt.timedelta(seconds=rule["seconds_before"] + shared * rule["seconds_per_step"] + rounds * family)
+
     def push(self, name: str, slugs: list[str], entry: dict, source: str | None, fresh: bool) -> None:
         free = min(self.door.quota_left(), self.door.max_hours - self.door.ledger.hours())
         hours = min(entry["hours"], int(free * 100) / 100)
@@ -167,7 +176,8 @@ class Round:
         if self.live:
             latih.pack(payload)
             pushed = self.door.push(name, payload, hours, ["run", *slugs, *(["--fresh"] if fresh and source else [])], True, source)
-            return self.tell(f"training started: {pushed['kernel']} for {', '.join(slugs)}, at most {hours:g} hours")
+            end = (self.desk.now() + self.forecast(slugs, source)).astimezone(dt.UTC)
+            return self.tell(f"training started: {pushed['kernel']} for {', '.join(slugs)}, expected end {end:%d %b %H:%M} UTC, at most {hours:g} hours")
         self.out(f"kitar: would push {name} for {', '.join(slugs)}, {hours:g} hours, after {source or 'nothing'}")
 
     # --- export ---
