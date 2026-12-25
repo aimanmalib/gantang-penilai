@@ -1,0 +1,61 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/SOCIAL_BOT_DETECTION",
+ "read_at": "2026-12-25T06:58Z",
+ "family": "SOCIAL_BOT_DETECTION",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "account",
+    "type": "string",
+    "required": true,
+    "description": "Account or handle"
+   }
+  ],
+  "schema_version": 3,
+  "served_by": "SOCIAL_BOT_DETECTION"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "account",
+    "description": "The account or handle assessed",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "verdict",
+    "description": "Bot verdict",
+    "type": "enum",
+    "allowed": [
+     "bot",
+     "likely_bot",
+     "inconclusive",
+     "likely_human",
+     "human"
+    ],
+    "processed": true
+   },
+   {
+    "name": "bot_score",
+    "description": "Bot likelihood score from 0 to 1",
+    "type": "number",
+    "unit": "fraction (0-1)",
+    "range": [
+     0,
+     1
+    ],
+    "decimals": 6,
+    "off_chain": true
+   },
+   {
+    "name": "signals",
+    "description": "Signals behind the verdict",
+    "type": "list",
+    "off_chain": true
+   }
+  ],
+  "format_version": 3,
+  "served_by": "SOCIAL_BOT_DETECTION"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/CARRIER_SERVICEABILITY",
+ "read_at": "2026-12-25T06:58Z",
+ "family": "CARRIER_SERVICEABILITY",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "carrier",
+    "type": "string",
+    "required": true,
+    "description": "The carrier"
+   },
+   {
+    "name": "area",
+    "type": "string",
+    "required": true,
+    "description": "Address or postal code to check"
+   }
+  ],
+  "schema_version": 3,
+  "served_by": "CARRIER_SERVICEABILITY"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "carrier",
+    "description": "The carrier checked",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "area",
+    "description": "The address or postal code checked",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "serviceable",
+    "description": "Whether the carrier serves the area",
+    "type": "bool",
+    "true_when": [
+     "true",
+     "yes",
+     "serviceable",
+     "served"
+    ],
+    "false_when": [
+     "false",
+     "no",
+     "0",
+     "not serviceable",
+     "unserviceable",
+     "not served"
+    ],
+    "scored": true
+   },
+   {
+    "name": "services",
+    "description": "Services available to the area",
+    "type": "list",
+    "off_chain": true
+   }
+  ],
+  "format_version": 3,
+  "served_by": "CARRIER_SERVICEABILITY"
+ }
+}

@@ -1,0 +1,117 @@
+# Wording for the port scan generator. See penilai/bentuk.py. Every host and every scan result is made up; the questions carry the results, nothing is scanned.
+names:
+  port: [21, 22, 23, 25, 53, 80, 110, 135, 139, 143, 161, 389, 443, 445, 587, 993, 1433, 1521, 3306, 3389, 5432, 5900, 6379, 8080, 8443, 9200, 11211, 27017]
+  program: [web server, mail server, file server, proxy, message broker, login service]
+phrases:
+  passed:
+    "yes": ["pass", "compliant", "ok"]
+    "no": ["fail", "not compliant", "not ok"]
+  exposed:
+    "yes": ["reachable", "open to all"]
+    "no": ["not reachable", "not open to all"]
+shapes:
+  policy:
+    label: host
+    phrases:
+      passed:
+        "yes": ["the host follows the policy", "the audit is passed", "only allowed ports answer"]
+        "no": ["the host breaks the policy", "the audit is not passed", "something answers that should stay shut"]
+    sentences:
+      - "{host}: {passed}. Open ports outside the list: {count}."
+      - "For {host}, {passed}."
+      - "Open ports on {host} that the policy does not name: {count}."
+      - "The policy names {allowed}. The scan found {seen}. Ports left over: {count}, so {passed}."
+      - "After comparing both lists for {host}, the number of extra open ports is {count}."
+      - "Measured against the allowed ports {allowed}, {passed} ({host})."
+  state:
+    label: host
+    phrases:
+      exposed:
+        "yes": ["the port is reachable", "the port answers from outside", "a stranger can connect to it"]
+        "no": ["the port is not reachable", "the port does not answer from outside", "a stranger cannot connect to it"]
+    sentences:
+      - "{host}, port {asked}: {exposed}. Open ports in all: {count}."
+      - "As for port {asked} on {host}, {exposed}."
+      - "The scan of {host} lists {count} ports as open."
+      - "Filtered and closed ports do not count as open. That leaves {count} on {host}."
+      - "Looking up {asked} in the scan of {host}: {exposed}."
+      - "Total of open ports on {host}: {count}. For port {asked}, {exposed}."
+  change:
+    label: host
+    phrases:
+      passed:
+        "yes": ["the change is within the limit", "the check is passed", "there is nothing to report"]
+        "no": ["the change is over the limit", "the check is not passed", "the change has to be reported"]
+    sentences:
+      - "{host}: {passed}. Newly open ports: {count}, the highest is {port}."
+      - "For {host}, {passed}."
+      - "Ports open now but not before: {count}."
+      - "The highest port that opened since the last scan of {host} is {port}."
+      - "Before: {before}. Now: {after}. New ones: {count}. The limit is {limit}, so {passed}."
+      - "Among the new ports on {host}, {port} has the highest number."
+      - "With at most {limit} new ports allowed, {passed} ({host})."
+  versions:
+    label: host
+    phrases:
+      passed:
+        "yes": ["every service is up to date", "the audit is passed", "all versions are recent enough"]
+        "no": ["not every service is up to date", "the audit is not passed", "at least one update is missing"]
+    sentences:
+      - "{host}: {passed}. Services below the minimum: {count}. The oldest runs on port {port}."
+      - "For {host}, {passed}."
+      - "Services older than version {least} on {host}: {count}."
+      - "The oldest version on {host} answers on port {port}."
+      - "The minimum is {least}. Number of services under it: {count}, so {passed}."
+      - "Look at port {port} first, it has the lowest version on {host}."
+  window:
+    label: net
+    phrases:
+      passed:
+        "yes": ["the scan fits the time window", "the scan ends in time", "the time is enough"]
+        "no": ["the scan does not fit the time window", "the scan ends too late", "the time is not enough"]
+    sentences:
+      - "{net}: {passed}. The scan takes {duration}."
+      - "For {net}, {passed}."
+      - "Scanning {net} takes {duration}."
+      - "{hosts} hosts with {ports} ports each at {speed} probes per second need {duration}. The window is {limit}, so {passed}."
+      - "Expected length of the scan of {net}: {duration}."
+      - "Given a window of {limit}, {passed} ({net})."
+  worst:
+    label: host
+    phrases:
+      passed:
+        "yes": ["the host stays under the limit", "the audit is passed", "the risk is acceptable"]
+        "no": ["the host reaches the limit", "the audit is not passed", "the risk is not acceptable"]
+    sentences:
+      - "{host}: {passed}. Worst score on an open port: {score}."
+      - "For {host}, {passed}."
+      - "The highest severity on an open port of {host} is {score}."
+      - "Closed ports are left out. The worst remaining finding is {score} and the limit is {limit}, so {passed}."
+      - "Severity that counts for {host}: {score}."
+      - "Next to a limit of {limit}, {passed} ({host})."
+train:
+  - {id: p1, shape: policy, prompt: "Port scan audit of {host}. Open ports found: {seen}. Ports allowed by the policy: {allowed}. Does the host follow the policy, and how many open ports are not allowed?"}
+  - {id: p2, shape: policy, prompt: "PORT_SCAN_AUDIT request. target: {host}. open: {seen}. allowed: {allowed}. Return passed and the count of open ports that are not on the allowed list."}
+  - {id: p3, shape: policy, prompt: "Our firewall on {host} should let through {allowed} and nothing else. The nightly scan saw {seen}. Is that fine? Count the ports that should not be there."}
+  - {id: s1, shape: state, prompt: "Scan result for {host}: {table}. Can port {asked} be reached from outside, and how many ports are open?"}
+  - {id: s2, shape: state, prompt: "Read this port table of {host}: {table}. Report whether port {asked} is open and the total number of open ports. Filtered is not open."}
+  - {id: s3, shape: state, prompt: "Which state has port {asked} on {host}? The scanner wrote: {table}. Please also give the number of ports in the state open."}
+  - {id: c1, shape: change, prompt: "Two scans of {host}. Last week open: {before}. Today open: {after}. More than {limit} newly open ports must be reported. How many are new, which new one has the highest number, and must it be reported?"}
+  - {id: c2, shape: change, prompt: "Compare port scans of {host}. Baseline: {before}. Current: {after}. The check passes with at most {limit} new ports. Return the result, the count of new ports and the highest new port."}
+  - {id: c3, shape: change, prompt: "What changed on {host}? Before the update these ports were open: {before}. After it: {after}. We accept up to {limit} new open ports."}
+  - {id: v1, shape: versions, prompt: "Service scan of {host}, all of them the same {program}: {services}. Anything below version {least} is outdated. How many are outdated, which port has the oldest, and is the audit passed (none outdated)?"}
+  - {id: v2, shape: versions, prompt: "Check the {program} instances on {host}. Found: {services}. Minimum version: {least}. All must meet it. Return the verdict, the number below the minimum and the port of the lowest version."}
+  - {id: v3, shape: versions, prompt: "Is every {program} on {host} recent enough? The banner scan shows {services}. We ask for {least} or newer everywhere."}
+  - {id: w1, shape: window, prompt: "A scan of {net} covers {hosts} hosts and {ports} ports on each. The scanner sends {speed} probes per second, one probe per port. Does it finish within {limit}, and how long does it take?"}
+  - {id: w2, shape: window, prompt: "Plan the audit scan of {net}. Hosts: {hosts}. Ports per host: {ports}. Speed: {speed} probes per second, one for each port. Maintenance window: {limit}. Give the duration and say if it fits."}
+  - {id: w3, shape: window, prompt: "We may scan {net} for {limit} at most. There are {hosts} machines, {ports} ports to test on every one, and we test {speed} ports a second. Is the time enough?"}
+  - {id: x1, shape: worst, prompt: "Findings on {host} (port, state, severity): {findings}. Only open ports count. A severity of {limit} or more fails the audit. What is the highest severity that counts, and does the host pass?"}
+  - {id: x2, shape: worst, prompt: "Vulnerability audit of {host}. List of port, state and score: {findings}. Ignore closed ports. The host passes when the worst score is below {limit}. Return the worst score and the result."}
+  - {id: x3, shape: worst, prompt: "How bad is {host}? The scanner reports {findings}, each as port, state and severity. A closed port is no risk. We draw the line at {limit}: that value or higher is too much."}
+test:
+  - {id: p9, shape: policy, prompt: "On {host} these ports answered: {seen}. The rule book lists only {allowed}. Tell me how many answers break the rule book and whether the machine is in order."}
+  - {id: s9, shape: state, prompt: "Here is what a scanner printed about {host}: {table}. Someone wants to use port {asked}. Will a connection work? And what is the count of open ports?"}
+  - {id: c9, shape: change, prompt: "{host} had {before} open a month ago and has {after} open now. Up to {limit} additions are tolerated. Name the number of additions, the largest port among them, and your decision."}
+  - {id: v9, shape: versions, prompt: "Several copies of a {program} run on {host}: {services}. The security team wants no copy under {least}. Who is behind, how many are there, and where is the oldest one?"}
+  - {id: w9, shape: window, prompt: "Every one of the {hosts} hosts in {net} gets {ports} probes. The tool manages {speed} probes each second. Work out the running time and compare it with the {limit} we have."}
+  - {id: x9, shape: worst, prompt: "Report for {host}: {findings}. The three parts are port, state and risk score. Leaving out whatever is closed, find the top score. Below {limit} we accept the machine."}

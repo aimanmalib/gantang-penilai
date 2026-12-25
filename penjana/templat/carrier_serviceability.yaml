@@ -1,0 +1,114 @@
+# Wording for the carrier serviceability generator. See penilai/bentuk.py. Every carrier, town, code and rule is made up.
+names:
+  carrier: [Northline, Swiftway, Parcelo, Greenvan, Bluebird Post, Quickcrate, Harbor Freight Lines, Redwheel, Skylark Cargo, Oakroute]
+  service: [Express, Standard, Economy, Overnight, Freight, Locker, Weekend]
+  town: [Millbrook, Eastvale, Stonebridge, Fairhaven, Lakemont, Ridgeway, Ashford, Brookfield, Clearwater, Pinecrest, Westbury, Oldport]
+phrases:
+  serviceable:
+    "yes": ["yes", "served", "true"]
+    "no": ["no", "not served", "false"]
+shapes:
+  ranges:
+    label: ref
+    phrases:
+      serviceable:
+        "yes": ["the area is served", "the address can be reached", "delivery there is possible"]
+        "no": ["the area is not served", "the address cannot be reached", "delivery there is not possible"]
+    sentences:
+      - "{carrier} and {code}: {serviceable}. Services available: {services} ({ref})."
+      - "{ref}: for postal code {code}, {serviceable}."
+      - "{ref}: number of {carrier} services that cover {code}: {services}."
+      - "{ref}: checking {code} against every range gives this many matches: {services}. So {serviceable}."
+      - "{carrier} offers this many services at {code}: {services} ({ref})."
+      - "Asked about {code}, {carrier} has to say that {serviceable} ({ref})."
+  prefixes:
+    label: ref
+    phrases:
+      serviceable:
+        "yes": ["all of them are served", "every address can be reached", "the whole list is serviceable"]
+        "no": ["not all of them are served", "at least one address cannot be reached", "the whole list is not serviceable"]
+    sentences:
+      - "{ref}, {carrier}: {serviceable}. Codes on the list that work: {areas}."
+      - "{ref}: for the codes {codes}, {serviceable}."
+      - "{carrier} delivers to {areas} of the codes asked about ({ref})."
+      - "The first digits have to match and the exceptions {excluded} are taken out. Codes left: {areas}, so {serviceable} ({ref})."
+      - "{ref}: codes from the list within the area of {carrier}: {areas}."
+      - "{ref}: with {carrier}, {serviceable}."
+  size:
+    label: ref
+    phrases:
+      serviceable:
+        "yes": ["the parcel is accepted", "the parcel is within the size limit", "yes, it can be sent"]
+        "no": ["the parcel is not accepted", "the parcel is over the size limit", "no, it cannot be sent"]
+    sentences:
+      - "{carrier} to {town}: {serviceable}. Length plus girth: {girth} ({ref})."
+      - "For {town}, {serviceable} ({ref})."
+      - "{ref}: length plus girth of the parcel is {girth}."
+      - "{ref}: twice the width and twice the height added to {length} make {girth}. {carrier} allows {limit}, so {serviceable}."
+      - "{ref}: {carrier} would measure {girth} on this parcel."
+      - "Under the {limit} rule of {carrier}, {serviceable} ({ref})."
+  days:
+    label: ref
+    phrases:
+      serviceable:
+        "yes": ["there is service on that day", "the requested day works", "yes, the van comes that day"]
+        "no": ["there is not any service on that day", "the requested day does not work", "no, the van does not come that day"]
+    sentences:
+      - "{ref}: {carrier} in {town}: {serviceable}. First possible day: {next_day}."
+      - "{ref}: for {town} on {date}, {serviceable}."
+      - "{ref}: the first day {carrier} can deliver in {town} is {next_day}."
+      - "{ref}: {date} is a {weekday} and {town} has deliveries on {days}, so {serviceable}."
+      - "Counting from {date}, the earliest delivery is on {next_day} ({ref})."
+      - "{ref}: {carrier} reaches {town} on {next_day} at the earliest."
+  road:
+    label: ref
+    phrases:
+      serviceable:
+        "yes": ["the town is within reach", "the town is served", "the depot can deliver there"]
+        "no": ["the town is out of reach", "the town is not served", "the depot cannot deliver there"]
+    sentences:
+      - "{ref}: {carrier} to {town}: {serviceable}. Distance by road: {distance}."
+      - "For {town}, {serviceable} ({ref})."
+      - "The road from the depot to {town} is {distance} long ({ref})."
+      - "{ref}: the parts {legs} add up to {distance}. {carrier} drives up to {limit}, so {serviceable}."
+      - "{town} lies {distance} from the depot of {carrier} ({ref})."
+      - "Given the limit of {limit}, {serviceable} ({ref})."
+  network:
+    label: ref
+    phrases:
+      serviceable:
+        "yes": ["the town is served", "deliveries there are possible", "yes, the town is on its list"]
+        "no": ["the town is not served", "deliveries there are not possible", "no, the town is not on its list"]
+    sentences:
+      - "{carrier} in {town}: {serviceable}. Carriers that go there: {services} ({ref})."
+      - "{ref}: as for {carrier} and {town}, {serviceable}."
+      - "{ref}: number of carriers in the table that go to {town}: {services}."
+      - "{ref}: reading the line of {carrier}: {serviceable}."
+      - "{town} appears in the lists of this many carriers: {services} ({ref})."
+      - "Carriers with {town} on their list: {services}. For {carrier}, {serviceable} ({ref})."
+train:
+  - {id: r1, shape: ranges, prompt: "This is {ref}. Does {carrier} deliver to postal code {code}? Its services cover these ranges, first and last code included: {ranges}. How many of the services are available there?"}
+  - {id: r2, shape: ranges, prompt: "CARRIER_SERVICEABILITY request {ref}. carrier: {carrier}. area: {code}. Coverage: {ranges}. Return serviceable (at least one service) and the number of services."}
+  - {id: r3, shape: ranges, prompt: "My inquiry has the number {ref}. I live at {code} and want to order something. The shop ships with {carrier}, which lists {ranges}. Can they reach me, and with how many services?"}
+  - {id: p1, shape: prefixes, prompt: "This is {ref}. {carrier} delivers to codes beginning with {heads}, except {excluded}. Can it deliver to all of {codes}? How many of them work?"}
+  - {id: p2, shape: prefixes, prompt: "Reference: {ref}. Check a batch of postal codes for {carrier}. Served prefixes: {heads}. Excluded codes: {excluded}. Batch: {codes}. Return serviceable (true only when all are) and the number that are."}
+  - {id: p3, shape: prefixes, prompt: "My inquiry has the number {ref}. We send parcels to {codes}. Would {carrier} take them all? It goes wherever the code starts with {heads}, but never to {excluded}."}
+  - {id: s1, shape: size, prompt: "This is {ref}. Will {carrier} take a parcel of {length} by {width} by {height} to {town}? Length plus girth may be {limit} at most; girth is twice the width plus twice the height. What is length plus girth?"}
+  - {id: s2, shape: size, prompt: "Reference: {ref}. Size check for {carrier}, destination {town}. Length {length}, width {width}, height {height}. Rule: length + 2 x width + 2 x height up to {limit}. Give the total and say if the parcel is accepted."}
+  - {id: s3, shape: size, prompt: "My inquiry has the number {ref}. My box for {town} is {length} long, {width} wide and {height} high. {carrier} adds the length to the distance around the box and refuses anything over {limit}. Can I send it?"}
+  - {id: d1, shape: days, prompt: "This is {ref}. {carrier} serves {town} on {days} only. Can it deliver on {weekday}, {date}? If not, what is the first day after that? Give the earliest delivery date."}
+  - {id: d2, shape: days, prompt: "Reference: {ref}. Area: {town}. Carrier: {carrier}. Delivery days: {days}. Requested: {date} ({weekday}). Is there service on the requested date, and which is the first possible date from then on?"}
+  - {id: d3, shape: days, prompt: "My inquiry has the number {ref}. The van of {carrier} comes to {town} every {days}. I would like my parcel on {date}, which is a {weekday}. Does that work? Name the earliest date."}
+  - {id: k1, shape: road, prompt: "This is {ref}. The {carrier} depot delivers up to {limit} by road. The way to {town} has these parts: {legs}. Is {town} served, and how far is it?"}
+  - {id: k2, shape: road, prompt: "Reference: {ref}. Is {town} inside the delivery area of {carrier}? Route from the depot: {legs}. Longest distance allowed: {limit}. Return serviceable and the distance."}
+  - {id: k3, shape: road, prompt: "My inquiry has the number {ref}. To get to {town} a driver of {carrier} covers {legs}, one after the other. Drivers may not go further than {limit} from the depot. Can we offer delivery there?"}
+  - {id: n1, shape: network, prompt: "This is {ref}. Which carriers go where? {network}. Does {carrier} serve {town}, and how many of these carriers do?"}
+  - {id: n2, shape: network, prompt: "Reference: {ref}. Coverage table: {network}. Query: carrier {carrier}, area {town}. Return serviceable and the number of carriers that serve the area."}
+  - {id: n3, shape: network, prompt: "My inquiry has the number {ref}. A customer in {town} asks for {carrier}. Our notes say: {network}. Is that possible? Also tell how many carriers we could use for this town."}
+test:
+  - {id: r9, shape: ranges, prompt: "Look at {ref}. These are the areas of {carrier}: {ranges}. A sender types in {code}. Say whether anything is on offer for that code and count the services."}
+  - {id: p9, shape: prefixes, prompt: "Look at {ref}. A sales team wants to know if {carrier} covers each code in {codes}. The first two digits must be one of {heads}. The codes {excluded} are left out. Count the good ones too."}
+  - {id: s9, shape: size, prompt: "Look at {ref}. {carrier} has a ceiling of {limit} for length and girth together (girth: around the parcel, two widths and two heights). Mine measures {length}, {width} and {height}, in that order. It goes to {town}. Allowed?"}
+  - {id: d9, shape: days, prompt: "Look at {ref}. People in {town} get their parcels from {carrier} on {days}. Someone picks {weekday}, {date} in the order form. Should the form accept it, and what is the earliest date it could show?"}
+  - {id: k9, shape: road, prompt: "Look at {ref}. {carrier} draws the line at {limit} of driving. Its map splits the trip to {town} into {legs}. Work out the whole trip and decide whether an order from there can be taken."}
+  - {id: n9, shape: network, prompt: "Look at {ref}. From a shipping handbook: {network}. Suppose the parcel goes to {town}. Is {carrier} an option? What is the total of carriers with this town?"}

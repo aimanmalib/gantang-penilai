@@ -1,0 +1,80 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/COMMERCE_PURCHASE_VERIFY",
+ "read_at": "2026-12-25T06:58Z",
+ "family": "COMMERCE_PURCHASE_VERIFY",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "order_id",
+    "type": "string",
+    "required": true,
+    "description": "Order or purchase identifier"
+   },
+   {
+    "name": "merchant",
+    "type": "string",
+    "required": true,
+    "description": "Merchant or store"
+   }
+  ],
+  "schema_version": 4,
+  "served_by": "COMMERCE_PURCHASE_VERIFY"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "order_id",
+    "description": "The order or purchase identifier",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "verified",
+    "description": "Whether the purchase or order exists and is confirmed",
+    "type": "bool",
+    "true_when": [
+     "true",
+     "yes",
+     "confirmed",
+     "verified",
+     "1"
+    ],
+    "false_when": [
+     "false",
+     "no",
+     "0",
+     "unconfirmed",
+     "unverified"
+    ],
+    "scored": true
+   },
+   {
+    "name": "status",
+    "description": "Order status as stated",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "amount",
+    "description": "Order total",
+    "type": "number",
+    "unit": "currency units",
+    "range": [
+     0,
+     1000000000000
+    ],
+    "decimals": 6,
+    "off_chain": true
+   },
+   {
+    "name": "currency",
+    "description": "Currency of the order total",
+    "type": "string",
+    "off_chain": true
+   }
+  ],
+  "format_version": 4,
+  "served_by": "COMMERCE_PURCHASE_VERIFY"
+ }
+}

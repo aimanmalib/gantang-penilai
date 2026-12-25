@@ -80,3 +80,13 @@
 - The first measurement gave 58.1 % to the word count for agent tasks: the offers always numbered four, so "4" as a count was always wrong. With three to five offers, and the good
   calls instead of all calls as the wrong count in tool logs, it is 54.4 %.
 - A test on the balance of yes and no found that only 28 % of the questions about who sold to whom had the answer "same". It is half now, for every kind of question about meaning.
+
+## 25 December 2026: the last five families have data
+
+- Generators for port scan audits, carrier serviceability, shipping rates, purchase checks and social bot detection: 30 kinds of question, each with a second path and hand-worked answers in
+  the tests. All 14 families and the shared start now have one.
+- Full sets on the lab server: 3,000 training pairs and 300 test pairs each, no row dropped, and the kit's check passes without a warning. Its word count finds the wrong answer in
+  51.5 to 55.8 % of cases, the answer closest to the reference is right in 56.3 to 58.0 %, and the longest text has 204 tokens. Figures: `rekod/data.json`.
+- The first measurement refused the carrier set: 12.2 % of the held-out wrong answers also stood in the training part, because short answers named only a carrier and a town. Every
+  question now has a case number, and the share is 0.2 %.
+- Nothing is trained on these sets yet.

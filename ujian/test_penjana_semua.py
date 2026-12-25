@@ -16,6 +16,7 @@ from ukur import data
 CONFIG = tetapan.load()
 SMALL = copy.deepcopy(CONFIG)
 SMALL["data"].update(pairs_min=96, shared_start_pairs=96, test_pairs=24)
+SMALL["data"]["reworded_share_min"] = 0.3  # chance alone moves a share of 60 % by 10 points in 24 rows; the full set is held to the real minimum in rekod/data.json
 SLUGS = sorted(p.stem.replace("_", "-") for p in (tetapan.ROOT / "penjana").glob("*.py") if p.stem != "__init__")
 RECORD = json.loads(data.RECORD.read_text())["generators"]
 
@@ -104,6 +105,9 @@ def test_names_on_every_text_are_filled(made):
 
 
 SCALE_ERRORS = {"unit_slip", "point_slip"}  # wrong by a factor on purpose
+NAMES = {"port"}  # numbers that name something: 9200 is not a hundred times port 80
+# The shared start was trained before this was measured (29 % yes). Changing its data now would part the registered adapters from the generator they came from.
+UNEVEN = {("umum", "tasks")}
 
 
 @pytest.mark.parametrize("slug", SLUGS)
@@ -117,5 +121,16 @@ def test_wrong_amounts_stay_believable(slug):
                 right = case.right[module.ERRORS[error]]
                 if isinstance(right, tuple):
                     right, wrong = right[0], wrong[0]
-                if type(right) is int and right and error not in SCALE_ERRORS:
+                if type(right) is int and right and error not in SCALE_ERRORS and module.ERRORS[error] not in NAMES:
                     assert 0 <= wrong <= 100 * right, (shape, error, right, wrong)
+
+
+@pytest.mark.parametrize("slug", SLUGS)
+def test_yes_is_as_common_as_no(slug):
+    """An answer that always says yes, or always no, must not solve any kind of question."""
+    module = importlib.import_module(f"penjana.{slug.replace('-', '_')}")
+    for shape in module.SPEC["shapes"]:
+        cases = [getattr(module, shape)(random.Random(n)).right for n in range(500)]
+        for field in cases[0]:
+            if module.KINDS[field] == "yes_no" and (slug, shape) not in UNEVEN:
+                assert 0.4 <= sum(case[field] for case in cases) / len(cases) <= 0.6, (shape, field)

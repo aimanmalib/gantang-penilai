@@ -1,0 +1,113 @@
+# Wording for the purchase check generator. See penilai/bentuk.py. Every shop, order and price is made up.
+names:
+  shop: [Alder Goods, Birch Market, Clover Home, Dahlia Books, Elm Outdoor, Fern Garden, Hazel Toys, Iris Optics, Juniper Tools, Laurel Kitchen]
+  item: [filters, cables, gloves, labels, batteries, cartridges, lamps, blankets, notebooks, cups, brushes, hooks]
+phrases:
+  verified:
+    "yes": ["yes", "confirmed", "true"]
+    "no": ["no", "unconfirmed", "false"]
+shapes:
+  total:
+    label: order
+    phrases:
+      verified:
+        "yes": ["the charge is correct", "the purchase is confirmed", "the shop charged the right sum"]
+        "no": ["the charge is not correct", "the purchase is not confirmed", "the shop charged the wrong sum"]
+    sentences:
+      - "{order}: {verified}. The order comes to {amount}."
+      - "For order {order}, {verified}."
+      - "The total of {order} at {shop} should be {amount}."
+      - "Goods and shipping of {shipping}, less the discount of {discount}, make {amount}. The card shows {charged}, so {verified}."
+      - "Correct total for {order}: {amount}."
+      - "With {charged} on the card, {verified} ({order})."
+  ledger:
+    label: order
+    phrases:
+      verified:
+        "yes": ["the purchase is confirmed", "the shop has the money", "yes, this order counts as bought"]
+        "no": ["the purchase is not confirmed", "the shop does not have the money", "no, this order does not count as bought"]
+    sentences:
+      - "{order} at {shop}: {verified}. Amount in the ledger: {amount}."
+      - "For {order}, {verified}."
+      - "The ledger of {shop} shows {amount} for {order}."
+      - "The line of {order} decides: {verified}."
+      - "Order {order} stands in the books with {amount}."
+      - "Amount of {order}: {amount}. As to its state, {verified}."
+  history:
+    label: order
+    phrases:
+      verified:
+        "yes": ["the purchase is confirmed", "the order exists at this shop", "yes, the order was found"]
+        "no": ["the purchase is not confirmed", "the order does not exist at this shop", "no, the order was not found"]
+    sentences:
+      - "{order} at {shop}: {verified}. Orders from this shop: {orders}."
+      - "For {order}, {verified}."
+      - "Number of orders from {shop} in the account: {orders}."
+      - "Order number and shop must both match. For {order} and {shop}, {verified}."
+      - "The account lists this many orders from {shop}: {orders}."
+      - "Orders from {shop}: {orders}. Looking for {order} among them: {verified}."
+  instalments:
+    label: order
+    phrases:
+      verified:
+        "yes": ["the order is fully paid", "the purchase is complete", "yes, nothing is owed"]
+        "no": ["the order is not fully paid", "the purchase is not complete", "no, money is still owed"]
+    sentences:
+      - "{order}: {verified}. Paid so far: {amount}."
+      - "For {order}, {verified}."
+      - "The payments to {shop} add up to {amount}."
+      - "{payments} make {amount}. The price is {price}, so {verified}."
+      - "{shop} has received {amount} for {order}."
+      - "Against a price of {price}, {verified} ({order})."
+  period:
+    label: order
+    phrases:
+      verified:
+        "yes": ["the return is in time", "the shop has to accept the return", "the request is valid"]
+        "no": ["the return is too late", "the shop does not have to accept the return", "the request is not valid"]
+    sentences:
+      - "{order}: {verified}. Last day for a return: {last_day}."
+      - "For {order}, {verified}."
+      - "{shop} accepts returns of {order} until {last_day}."
+      - "Bought on {bought} with {days} to return it, the last day is {last_day}. The request came on {returned}, so {verified}."
+      - "The return period of {order} ends on {last_day}."
+      - "Given a request on {returned}, {verified} ({order})."
+  parcels:
+    label: order
+    phrases:
+      verified:
+        "yes": ["the order arrived in full", "the delivery is complete", "yes, nothing is missing"]
+        "no": ["the order did not arrive in full", "the delivery is not complete", "no, something is missing"]
+    sentences:
+      - "{order}: {verified}. Received {item}: {items}."
+      - "For {order}, {verified}."
+      - "Number of {item} that arrived from {shop}: {items}."
+      - "The parcels held {parcels}, together {items}. Ordered were {wanted}, so {verified}."
+      - "The parcels of {order} contained {items} {item} in total."
+      - "Next to {wanted} ordered {item}, {verified} ({order})."
+train:
+  - {id: t1, shape: total, prompt: "Check the charge for order {order} at {shop}. Bought: {lines}. Shipping: {shipping}. Discount: {discount}. The card was charged {charged}. Is that right, and what should the total be?"}
+  - {id: t2, shape: total, prompt: "COMMERCE_PURCHASE_VERIFY request. order_id: {order}. merchant: {shop}. Lines: {lines}. Shipping {shipping}, discount {discount}. Charged: {charged}. Return verified (charge equals total) and the amount of the order."}
+  - {id: t3, shape: total, prompt: "I ordered {lines} from {shop}, plus {shipping} for shipping, and I had a voucher worth {discount}. For {order} they took {charged} from my card. Did they charge the correct sum?"}
+  - {id: l1, shape: ledger, prompt: "Ledger of {shop} (order, state, amount): {ledger}. Only a paid order counts as a confirmed purchase. Is {order} confirmed, and what amount is recorded for it?"}
+  - {id: l2, shape: ledger, prompt: "Verify purchase {order} with merchant {shop}. Records: {ledger}. Pending and cancelled orders are not confirmed. Return verified and the amount."}
+  - {id: l3, shape: ledger, prompt: "A buyer claims to have bought {order} from {shop}. The books say: {ledger}. Is the claim right if only the state paid counts? How much is the order worth?"}
+  - {id: h1, shape: history, prompt: "Orders in the account: {history}. Was {order} placed at {shop}? How many orders from {shop} are there?"}
+  - {id: h2, shape: history, prompt: "Look up an order. order_id: {order}. merchant: {shop}. Known orders (number, shop): {history}. Return verified only if this number belongs to this shop, and the number of orders from the shop."}
+  - {id: h3, shape: history, prompt: "Please confirm that I bought {order} at {shop}. My order history: {history}. And how often did I order from that shop?"}
+  - {id: i1, shape: instalments, prompt: "Order {order} at {shop} costs {price} and is paid in instalments. Received so far: {payments}. Is the order paid in full, and how much has been paid?"}
+  - {id: i2, shape: instalments, prompt: "Payment check for {order}, merchant {shop}. Price: {price}. Payments: {payments}. Return verified (paid in full) and the sum of the payments."}
+  - {id: i3, shape: instalments, prompt: "{shop} sends {order} only once the whole price of {price} is there. The customer has transferred {payments}. Can it be sent?"}
+  - {id: p1, shape: period, prompt: "{shop} takes goods back within {days} of the purchase. {order} was bought on {bought} and the return was requested on {returned}. Is the request in time, and what was the last day?"}
+  - {id: p2, shape: period, prompt: "Return check. Order: {order}. Merchant: {shop}. Purchase date: {bought}. Return period: {days}, the last day included. Request date: {returned}. Give the verdict and the last valid day."}
+  - {id: p3, shape: period, prompt: "Can I still return {order}? I bought it at {shop} on {bought}. They allow {days} after that date, and I asked on {returned}."}
+  - {id: d1, shape: parcels, prompt: "Order {order} at {shop} was for {wanted} {item}. The parcels that came held {parcels} of them. Did everything arrive, and how many {item} is that?"}
+  - {id: d2, shape: parcels, prompt: "Delivery check for {order}, merchant {shop}. Ordered {item}: {wanted}. Counted in each parcel: {parcels}. Return verified (nothing missing) and the number of items received."}
+  - {id: d3, shape: parcels, prompt: "We unpacked {parcels} {item} from the parcels of {order}. {shop} says the order of {wanted} is complete. Is it?"}
+test:
+  - {id: t9, shape: total, prompt: "Receipt {order} from {shop} lists {lines}. Then come {shipping} for delivery and a reduction of {discount}. My bank shows {charged}. Work out the sum and say if the bank entry fits."}
+  - {id: l9, shape: ledger, prompt: "These lines come from the sales book of {shop}: {ledger}. A purchase is real when its line says paid. Someone shows us the number {order}. Real or not, and for what sum?"}
+  - {id: h9, shape: history, prompt: "The customer file reads: {history}. A claim names {order} and the seller {shop}. Does the file support the claim? Count the entries of that seller as well."}
+  - {id: i9, shape: instalments, prompt: "So far {payments} went to {shop} for {order}. The agreed price was {price}. Add up what was sent and decide whether the buyer is done paying."}
+  - {id: p9, shape: period, prompt: "The rules of {shop} give a buyer {days} from the date of purchase. Purchase of {order}: {bought}. The parcel came back on {returned}. Which day was the final one, and must the shop take it?"}
+  - {id: d9, shape: parcels, prompt: "{shop} split {order} into parcels with {parcels} {item}. The buyer had paid for {wanted}. Add them up and tell whether any are missing."}

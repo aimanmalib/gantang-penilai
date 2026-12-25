@@ -1,0 +1,101 @@
+# Wording for the shipping rate and arrival generator. See penilai/bentuk.py. Every carrier, price and parcel is made up.
+names:
+  city: [Oslo, Lisbon, Madrid, Vienna, Warsaw, Athens, Dublin, Penang, Osaka, Seoul, Lima, Quito, Boston, Denver, Toronto, Cairo, Nairobi, Perth, Jakarta, Mumbai]
+  carrier: [Northline, Swiftway, Parcelo, Greenvan, Quickcrate, Redwheel, Skylark, Oakroute, Bluebird, Tidecargo]
+  leg: [pickup, sea freight, customs, rail, trucking, sorting, air freight, last mile]
+phrases:
+  in_time:
+    "yes": ["in time", "on time"]
+    "no": ["late", "not in time"]
+  in_budget:
+    "yes": ["within budget", "affordable"]
+    "no": ["over budget", "not affordable"]
+shapes:
+  steps:
+    label: ref
+    sentences:
+      - "{ref}: the rate is {rate} for {weight} billed."
+      - "Shipping {ref} from {origin} to {destination} costs {rate}."
+      - "The weight to bill for {ref} is {weight}."
+      - "{kilos} counts as {weight}. The first kilogram costs {first} and each further one {more}, in total {rate}."
+      - "Rate for {ref}: {rate}."
+      - "Every started kilogram counts, so {ref} is billed as {weight}."
+  arrival:
+    label: ref
+    phrases:
+      in_time:
+        "yes": ["the parcel comes in time", "the date can be kept", "it arrives early enough"]
+        "no": ["the parcel comes too late", "the date cannot be kept", "it does not arrive early enough"]
+    sentences:
+      - "{ref}: {in_time}. Expected delivery: {eta}."
+      - "For {ref}, {in_time}."
+      - "{ref} should reach {destination} on {eta}."
+      - "Sent on {sent} with {days} business days on the way, it arrives on {eta}. It is needed by {needed}, so {in_time}."
+      - "Weekends do not count. The ETA of {ref} is {eta}."
+      - "Compared with {needed}, {in_time} ({ref})."
+  quotes:
+    label: ref
+    sentences:
+      - "{ref}: the best rate is {rate}, with {transit_days} on the way."
+      - "The cheapest quote for {ref} that is fast enough costs {rate}."
+      - "The chosen quote needs {transit_days} from {origin} to {destination}."
+      - "Leaving out everything slower than {limit}, the lowest price is {rate}."
+      - "Transit time of the best quote for {ref}: {transit_days}."
+      - "Pay {rate} and wait {transit_days}."
+  volume:
+    label: ref
+    sentences:
+      - "{ref}: {rate} for a billed weight of {weight}."
+      - "Sending {ref} from {origin} to {destination} costs {rate}."
+      - "The billed weight of {ref} is {weight}."
+      - "The larger of volume weight and scale weight counts, here {weight}. At {price} per kilogram that is {rate}."
+      - "Price for {ref}: {rate}."
+      - "{ref} is billed as {weight}, since the higher weight decides."
+  surcharge:
+    label: ref
+    phrases:
+      in_budget:
+        "yes": ["the budget is enough", "the shipment can be paid", "it stays within the budget"]
+        "no": ["the budget is not enough", "the shipment cannot be paid", "it goes over the budget"]
+    sentences:
+      - "{ref}: {in_budget}. Full rate: {rate}."
+      - "For {ref}, {in_budget}."
+      - "With all surcharges {ref} costs {rate}."
+      - "{base} plus {fuel} fuel surcharge plus {fee} comes to {rate}. The budget is {budget}, so {in_budget}."
+      - "The final rate from {origin} to {destination} is {rate}."
+      - "Next to a budget of {budget}, {in_budget} ({ref})."
+  route:
+    label: ref
+    sentences:
+      - "{ref}: {transit_days} on the way, arrival on {eta}."
+      - "The whole route of {ref} takes {transit_days}."
+      - "{ref} arrives in {destination} on {eta}."
+      - "All stages from {origin} to {destination} together take {transit_days}. Counted from {sent}, that is {eta}."
+      - "Estimated delivery date of {ref}: {eta}."
+      - "Transit time for {ref}: {transit_days}."
+train:
+  - {id: s1, shape: steps, prompt: "What does it cost to ship {ref} ({kilos}) from {origin} to {destination}? The first kilogram costs {first}, every further started kilogram {more}. Also give the billed weight."}
+  - {id: s2, shape: steps, prompt: "SHIP_RATE_ETA request. {ref}, origin: {origin}, destination: {destination}, weight: {kilos}. Tariff: {first} for the first kg, {more} for each additional kg or part of it. Return the rate and the weight that is billed."}
+  - {id: s3, shape: steps, prompt: "I want to send {ref} to {destination}. It weighs {kilos}. The price list for parcels from {origin} says {first} up to one kilogram, then {more} per started kilogram. How much will I pay?"}
+  - {id: a1, shape: arrival, prompt: "{ref} leaves {origin} on {weekday}, {sent}, and needs {days} business days to {destination} (Monday to Friday, the day of dispatch not counted). When does it arrive, and is that by {needed}?"}
+  - {id: a2, shape: arrival, prompt: "Estimate the ETA of {ref}. Shipped: {sent} ({weekday}). Transit: {days} working days, weekends excluded, counting starts the next day. Route: {origin} to {destination}. Needed by: {needed}. Return eta and in_time."}
+  - {id: a3, shape: arrival, prompt: "Will {ref} be in {destination} by {needed}? It was handed over in {origin} on {weekday}, {sent}. The carrier promises {days} business days after that day and does not work on weekends."}
+  - {id: q1, shape: quotes, prompt: "Quotes for {ref} from {origin} to {destination}: {quotes}. It has to be there within {limit}. What is the lowest rate that is fast enough, and how long does that one take?"}
+  - {id: q2, shape: quotes, prompt: "Pick a carrier for {ref} ({origin} to {destination}). Offers: {quotes}. Condition: at most {limit} in transit. Return the rate and the transit time of the cheapest offer that meets it."}
+  - {id: q3, shape: quotes, prompt: "How cheaply can {ref} go from {origin} to {destination} if we can wait {limit} at most? We were offered {quotes}."}
+  - {id: v1, shape: volume, prompt: "Rate for {ref} from {origin} to {destination}: size {sides} in centimetres, scale weight {scale}, price {price} per kg. Volume weight is the product of the sides divided by 5000. The higher weight is billed. What are weight and rate?"}
+  - {id: v2, shape: volume, prompt: "Price a parcel. {ref}, {origin} to {destination}. Dimensions in cm: {sides}. Actual weight: {scale}. Divisor: 5000. Tariff: {price} for each kg of the greater of actual and volumetric weight. Return rate and billed weight."}
+  - {id: v3, shape: volume, prompt: "The box {ref} is light but large: {sides} cm, {scale} on the scale. The carrier divides the volume by 5000 and bills whichever is heavier at {price} per kilogram. How much to send it from {origin} to {destination}?"}
+  - {id: c1, shape: surcharge, prompt: "The base rate for {ref} from {origin} to {destination} is {base}. Add a fuel surcharge of {fuel} of the base rate and a remote area fee of {fee}. What is the full rate, and does a budget of {budget} cover it?"}
+  - {id: c2, shape: surcharge, prompt: "Total up the shipping of {ref}, {origin} to {destination}. Base: {base}. Fuel: {fuel} on the base. Fixed fee: {fee}. Budget: {budget}. Return the rate and whether it is within the budget."}
+  - {id: c3, shape: surcharge, prompt: "We have {budget} to get {ref} from {origin} to {destination}. The carrier wants {base}, then {fuel} of that for fuel and {fee} for handling. Is our money enough?"}
+  - {id: r1, shape: route, prompt: "{ref} leaves {origin} on {sent}. The stages to {destination} follow each other: {legs}. How many days does it take in all, and on which date does it arrive?"}
+  - {id: r2, shape: route, prompt: "Transit plan of {ref}, {origin} to {destination}. Start: {sent}. Stages: {legs}. Count calendar days. Return transit_days and eta."}
+  - {id: r3, shape: route, prompt: "When can {destination} expect {ref}? It starts in {origin} on {sent} and goes through {legs}, without breaks, every day of the week."}
+test:
+  - {id: s9, shape: steps, prompt: "A sender in {origin} puts {ref} on the scale: {kilos}. The tariff to {destination} begins at {first} for one kilogram and grows by {more} with every kilogram that is begun. Work out the price and the kilograms charged."}
+  - {id: a9, shape: arrival, prompt: "Someone in {destination} waits for {ref}, sent from {origin} on {sent}, a {weekday}. It travels {days} days, and only Mondays to Fridays after the sending day count. The party is on {needed}. Will it be there by then?"}
+  - {id: q9, shape: quotes, prompt: "Compare these offers for {ref}: {quotes}. The customer in {destination} accepts no more than {limit} from {origin}. Name the price and the travel time of the offer you would take to save money."}
+  - {id: v9, shape: volume, prompt: "{ref} goes from {origin} to {destination}. Measured {sides} centimetres, weighed {scale}. Take length times width times height over 5000 as kilograms, compare with the scale, use the bigger number and multiply by {price}."}
+  - {id: c9, shape: surcharge, prompt: "An offer for {ref} reads: {base} for {origin} to {destination}, {fuel} fuel on top of that amount, {fee} once for customs papers. Add everything and tell me if {budget} will do."}
+  - {id: r9, shape: route, prompt: "Follow {ref} on its way: {legs}. Day zero is {sent} in {origin}, and nothing stands still in between. Give the number of days until {destination} and the calendar date."}

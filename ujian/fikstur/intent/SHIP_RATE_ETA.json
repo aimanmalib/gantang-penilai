@@ -1,0 +1,81 @@
+{
+ "source": "https://devnode.telegraphprotocol.com/engine/v1/intents/SHIP_RATE_ETA",
+ "read_at": "2026-12-25T06:58Z",
+ "family": "SHIP_RATE_ETA",
+ "class": "judgment",
+ "request": {
+  "params": [
+   {
+    "name": "origin",
+    "type": "string",
+    "required": true,
+    "description": "Origin"
+   },
+   {
+    "name": "destination",
+    "type": "string",
+    "required": true,
+    "description": "Destination"
+   },
+   {
+    "name": "weight_kg",
+    "type": "number",
+    "required": true,
+    "description": "Parcel weight",
+    "min": 0,
+    "max": 100000,
+    "unit": "kg"
+   }
+  ],
+  "schema_version": 3,
+  "served_by": "SHIP_RATE_ETA"
+ },
+ "response": {
+  "fields": [
+   {
+    "name": "carrier",
+    "description": "Carrier and service quoted",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "rate",
+    "description": "Shipping rate quoted",
+    "type": "number",
+    "unit": "currency units",
+    "range": [
+     0,
+     10000000
+    ],
+    "scored": true,
+    "decimals": 6
+   },
+   {
+    "name": "currency",
+    "description": "Currency of the rate",
+    "type": "string",
+    "off_chain": true
+   },
+   {
+    "name": "transit_days",
+    "description": "Estimated transit time, days",
+    "type": "number",
+    "unit": "days",
+    "range": [
+     0,
+     365
+    ],
+    "decimals": 0,
+    "off_chain": true
+   },
+   {
+    "name": "eta",
+    "description": "Estimated delivery date",
+    "type": "date",
+    "off_chain": true
+   }
+  ],
+  "format_version": 3,
+  "served_by": "SHIP_RATE_ETA"
+ }
+}

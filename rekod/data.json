@@ -43,6 +43,43 @@
     "within_planned": 1.0
    }
   },
+  "carrier-serviceability": {
+   "digest": "9e01a324d8bd59e03e2ca7e99ac08322c0316283cbfdd3725dfbf0393b729d29",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "miscounted_services": 422,
+    "flipped_decision": 1207,
+    "miscounted_areas": 250,
+    "forgot_length": 199,
+    "counted_once": 171,
+    "day_off": 200,
+    "skipped_leg": 177,
+    "leg_twice": 192,
+    "overlooked": 265,
+    "week_off": 172,
+    "ignored_exception": 45
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 99.9,
+    "largest single neg": 0.1,
+    "length shortcut": 51.2,
+    "held-out leak": 0.2,
+    "surface probe": 53.6,
+    "with a reference": 100.0,
+    "reference overlap": 57.9,
+    "better == reference": 34.4
+   },
+   "tokens": {
+    "median": 116,
+    "longest": 169,
+    "within_planned": 1.0
+   }
+  },
   "cloud-resource-usage": {
    "digest": "78d94180baca429b68059f70527197ad8174598c5a254dfa734d5a5710d67919",
    "train": 3000,
@@ -79,6 +116,45 @@
    "tokens": {
     "median": 116,
     "longest": 184,
+    "within_planned": 1.0
+   }
+  },
+  "commerce-purchase-verify": {
+   "digest": "0a6f9426fe78cfc1f892b5c06cea73713783e9ab9bce2e3e136ce65648dede67",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "forgot_shipping": 120,
+    "skipped_line": 113,
+    "other_order": 172,
+    "miscounted_orders": 180,
+    "flipped_decision": 1037,
+    "wrong_currency": 477,
+    "skipped_payment": 183,
+    "day_off": 180,
+    "week_off": 176,
+    "miscounted_items": 183,
+    "forgot_discount": 106,
+    "counted_all": 183,
+    "skipped_parcel": 190
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 98.7,
+    "largest single neg": 0.1,
+    "length shortcut": 50.0,
+    "held-out leak": 1.3,
+    "surface probe": 51.5,
+    "with a reference": 100.0,
+    "reference overlap": 56.3,
+    "better == reference": 34.8
+   },
+   "tokens": {
+    "median": 104,
+    "longest": 163,
     "within_planned": 1.0
    }
   },
@@ -233,6 +309,45 @@
     "within_planned": 1.0
    }
   },
+  "port-scan-audit": {
+   "digest": "28cc68c181b944a164c509ab5f5e28b56c79d862a164bac4c163a9d5ec30d829",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "miscounted": 634,
+    "overlooked": 131,
+    "counted_filtered": 185,
+    "flipped_state": 187,
+    "flipped_decision": 781,
+    "wrong_port": 321,
+    "minute_slip": 138,
+    "hour_slip": 149,
+    "counted_closed": 112,
+    "half_speed": 131,
+    "lower_finding": 177,
+    "closed_finding": 189,
+    "counted_open": 165
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 97.8,
+    "largest single neg": 0.7,
+    "length shortcut": 51.4,
+    "held-out leak": 2.2,
+    "surface probe": 55.8,
+    "with a reference": 100.0,
+    "reference overlap": 58.0,
+    "better == reference": 36.5
+   },
+   "tokens": {
+    "median": 112,
+    "longest": 204,
+    "within_planned": 1.0
+   }
+  },
   "semantic-similarity": {
    "digest": "818969e5944f1b64c04921b71df08480424eeefdd70502afdec6bde92920d5b4",
    "train": 3000,
@@ -264,6 +379,86 @@
    "tokens": {
     "median": 109,
     "longest": 171,
+    "within_planned": 1.0
+   }
+  },
+  "ship-rate-eta": {
+   "digest": "8139fb87c5ad822cb40ac3f76d5bab28351678a3a5c304c897d1def2441d4854",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "rounded_down": 139,
+    "wrong_currency": 693,
+    "flipped_arrival": 185,
+    "day_off": 356,
+    "ignored_deadline": 90,
+    "weight_slip": 317,
+    "flipped_budget": 151,
+    "forgot_fuel": 135,
+    "leg_twice": 209,
+    "skipped_leg": 167,
+    "counted_weekend": 182,
+    "wrong_quote": 226,
+    "smaller_weight": 184,
+    "forgot_fee": 123,
+    "forgot_first": 143
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 100.0,
+    "largest single neg": 0.0,
+    "length shortcut": 50.7,
+    "held-out leak": 0.0,
+    "surface probe": 51.7,
+    "with a reference": 100.0,
+    "reference overlap": 58.0,
+    "better == reference": 34.6
+   },
+   "tokens": {
+    "median": 102,
+    "longest": 157,
+    "within_planned": 1.0
+   }
+  },
+  "social-bot-detection": {
+   "digest": "413f06050970e3ba379600022ac231f69b9260f4cf01311d4c5a9b24a029c43a",
+   "train": 3000,
+   "test": 300,
+   "tried": 3300,
+   "dropped": {},
+   "findings": [],
+   "errors": {
+    "skipped_detector": 181,
+    "highest_score": 176,
+    "own_share": 182,
+    "share_slip": 195,
+    "miscounted_signals": 224,
+    "counted_clear": 130,
+    "counted_silent": 185,
+    "flipped_verdict": 1121,
+    "miscounted_repeats": 194,
+    "counted_posts": 162,
+    "month_slip": 188,
+    "day_slip": 169,
+    "hour_slip": 193
+   },
+   "kit_refused": [],
+   "kit_percent": {
+    "unique negatives": 98.6,
+    "largest single neg": 0.2,
+    "length shortcut": 51.1,
+    "held-out leak": 2.4,
+    "surface probe": 52.5,
+    "with a reference": 100.0,
+    "reference overlap": 56.6,
+    "better == reference": 34.6
+   },
+   "tokens": {
+    "median": 113,
+    "longest": 165,
     "within_planned": 1.0
    }
   },

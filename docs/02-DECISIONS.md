@@ -134,3 +134,14 @@ the questions about a sale only seller and buyer change places, so that the same
 
 The other families take their field names from the intent: `locked`, `price`, `expires_at`; `verdict`, `risk_score`, `signals`; `status`. A status or a verdict is read as yes or no, so
 the values between the two ends (`partially_completed`, `INCONCLUSIVE`) never appear.
+
+## D26. The last five families: results stand in the question
+
+`PORT_SCAN_AUDIT` has no published answer format, like semantic similarity, so its field names are ours: `passed`, `exposed`, `count`, `port`, `score`, `duration`. Every question carries the
+scan result it asks about. Nothing is scanned and no host is real. The other four take their names from the intent: `serviceable` and `services`; `rate`, `transit_days` and `eta`; `verified`
+and `amount`; `verdict`, `bot_score` and `signals`. Between two ends such as `bot` and `human`, a value like `inconclusive` never appears.
+
+A field name may not be one of its own yes/no words: in the record `serviceable: no` the check reads both answers. So a record says `served` or `true`, never `serviceable`.
+
+A new test asks that yes and no are about equally common in every kind of question. One old kind fails it: the task lists of the shared start say yes in 29 % of cases. That start is already
+trained and registered adapters grew from it, so its data stays as it was and the test names the exception.

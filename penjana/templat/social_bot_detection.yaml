@@ -1,0 +1,118 @@
+# Wording for the social bot generator. See penilai/bentuk.py. Every account and every number is made up.
+names:
+  handle: [sunny_day, coffee_fan, news_flash, river_walk, book_corner, city_lights, daily_deal, green_leaf, night_owl, travel_log, music_box, chess_club]
+phrases:
+  verdict:
+    "yes": ["bot", "likely_bot", "automated"]
+    "no": ["human", "likely_human", "not a bot"]
+shapes:
+  panel:
+    label: account
+    phrases:
+      verdict:
+        "yes": ["this is likely a bot", "the account looks automated", "the average reaches the line"]
+        "no": ["this is likely a human", "the account does not look automated", "the average stays below the line"]
+    sentences:
+      - "{account}: {verdict}. Average score: {bot_score}."
+      - "For {account}, {verdict}."
+      - "Verdict on {account}: {verdict}."
+      - "The detectors give {account} {bot_score} on average."
+      - "The mean of {scores} is {bot_score}. The line is {limit}, so {verdict}."
+      - "Combined score of {account}: {bot_score}."
+      - "Measured against {limit}, {verdict} ({account})."
+  copies:
+    label: account
+    phrases:
+      verdict:
+        "yes": ["the account behaves like a bot", "too many posts are copies", "this points to automation"]
+        "no": ["the account behaves like a human", "the number of copies is acceptable", "this does not point to automation"]
+    sentences:
+      - "{account}: {verdict}. Copied share: {share}."
+      - "For {account}, {verdict}."
+      - "After counting the copies of {account}, {verdict}."
+      - "Of all posts by {account}, {share} are copied."
+      - "{copied} out of {posts} posts is {share}. The limit is {limit}, so {verdict}."
+      - "The share of repeated text on {account} is {share}."
+      - "Next to a limit of {limit}, {verdict} ({account})."
+  rules:
+    label: account
+    phrases:
+      verdict:
+        "yes": ["the account counts as a bot", "enough warning signs are present", "this account is likely automated"]
+        "no": ["the account counts as human", "there are too few warning signs", "this account is likely run by a person"]
+    sentences:
+      - "{account}: {verdict}. Signals found: {signals}."
+      - "For {account}, {verdict}."
+      - "Judging {account} by the four rules, {verdict}."
+      - "Number of rules that {account} sets off: {signals}."
+      - "Going through the four rules gives this many signals: {signals}. Needed are {needed}, so {verdict}."
+      - "Signals counted on {account}: {signals}."
+      - "Under the rule of at least {needed} signals, {verdict} ({account})."
+  sleep:
+    label: account
+    phrases:
+      verdict:
+        "yes": ["nobody sleeps that little, so it is likely a bot", "the break is too short for a person", "the account looks automated"]
+        "no": ["the break is long enough for a person", "it is likely a human", "the account does not look automated"]
+    sentences:
+      - "{account}: {verdict}. Longest silence: {rest}."
+      - "For {account}, {verdict}."
+      - "Judging {account} by its hours, {verdict}."
+      - "The longest break of {account} in a day is {rest}."
+      - "Counted across midnight, {account} is silent for {rest} at a stretch."
+      - "The longest silent stretch is {rest} and a person needs {limit}, so {verdict}."
+      - "With {limit} as the least amount of rest, {verdict} ({account})."
+  rhythm:
+    label: account
+    phrases:
+      verdict:
+        "yes": ["the timing is that of a bot", "the posts come from a timer", "the account looks automated"]
+        "no": ["the timing is that of a human", "the posts do not come from a timer", "the account does not look automated"]
+    sentences:
+      - "{account}: {verdict}. Gaps of exactly {gap}: {repeats}."
+      - "For {account}, {verdict}."
+      - "Judging {account} by its timing, {verdict}."
+      - "Number of gaps on {account} that last exactly {gap}: {repeats}."
+      - "Taking each post and the next one, the {gap} gap appears this often: {repeats}. The rule asks for {needed}, so {verdict}."
+      - "How often {account} waited {gap} between two posts: {repeats}."
+      - "By the rule of {needed} equal gaps, {verdict} ({account})."
+  age:
+    label: account
+    phrases:
+      verdict:
+        "yes": ["the account is suspiciously new", "it is treated as a likely bot", "the account is too young to be trusted"]
+        "no": ["the account is old enough", "it is treated as a likely human", "the age of the account gives no reason for doubt"]
+    sentences:
+      - "{account}: {verdict}. Age: {age}."
+      - "For {account}, {verdict}."
+      - "Checked on {seen}, {account} gets this answer: {verdict}."
+      - "On {seen} the account {account} was {age} old."
+      - "From {created} to {seen} are {age}. The rule asks for {limit}, so {verdict}."
+      - "{account} had existed for {age} when it was checked."
+      - "Under the rule of {limit}, {verdict} ({account})."
+train:
+  - {id: p1, shape: panel, prompt: "Is {account} a bot? The detectors gave these scores from 0 to 1: {scores}. The final score is their average, and {limit} or more means bot. Give the score and the verdict."}
+  - {id: p2, shape: panel, prompt: "SOCIAL_BOT_DETECTION request. account: {account}. Model outputs: {scores}. bot_score is the mean. Verdict bot from {limit}. Return verdict and bot_score."}
+  - {id: p3, shape: panel, prompt: "We ran several models on {account} and got {scores}. Take the mean. Would you call it a bot if the line is at {limit} or above?"}
+  - {id: c1, shape: copies, prompt: "{account} wrote {posts} posts, and {copied} of them are copies of other posts. An account with more than {limit} copies is treated as a bot. What is the share, and what is the verdict?"}
+  - {id: c2, shape: copies, prompt: "Duplicate check for {account}. Posts: {posts}. Duplicates: {copied}. Limit: {limit}. Above the limit the verdict is bot. Return the share in percent and the verdict."}
+  - {id: c3, shape: copies, prompt: "Does {account} just repeat things? {copied} of its {posts} posts were seen elsewhere word for word. We tolerate up to {limit} from a real person."}
+  - {id: r1, shape: rules, prompt: "Signals of a bot: younger than {young} days, more than {busy} posts a day, fewer than {alone} followers, links in more than {linked} of 100 posts. {account}: {age} days, {pace} posts a day, {followers} followers, links in {links} of 100. From {needed} signals it is a bot. How many signals, and what is the verdict?"}
+  - {id: r2, shape: rules, prompt: "Assess {account}. Age in days: {age} (signal if under {young}). Posts per day: {pace} (signal if over {busy}). Followers: {followers} (signal if under {alone}). Posts with links per 100: {links} (signal if over {linked}). Verdict bot with {needed} or more signals. Return signals and verdict."}
+  - {id: r3, shape: rules, prompt: "Is {account} run by a person? It is {age} days old, posts {pace} times a day, has {followers} followers and puts links in {links} of 100 posts. Warning signs: under {young} days, over {busy} posts, under {alone} followers, over {linked} with links. {needed} or more warning signs mean a bot."}
+  - {id: s1, shape: sleep, prompt: "{account} posts in these hours of the day (0 to 23): {hours}. The other hours are silent, every day the same. What is the longest silence, also across midnight? A person needs at least {limit}. Bot or human?"}
+  - {id: s2, shape: sleep, prompt: "Activity profile of {account}. Active hours on a 24-hour clock: {hours}. Find the longest run of hours without posts; the clock wraps around at midnight. Verdict bot if it is shorter than {limit}. Return the length and the verdict."}
+  - {id: s3, shape: sleep, prompt: "When does {account} sleep? Posts were seen during the hours {hours} and never in the others. We think nobody lives with less than {limit} of rest in a row. Midnight does not break a rest."}
+  - {id: g1, shape: rhythm, prompt: "{account} posted at these minutes: {times}. How many times are two posts in a row exactly {gap} apart? {needed} or more such gaps mean a bot. What is the verdict?"}
+  - {id: g2, shape: rhythm, prompt: "Timing check for {account}. Post times in minutes: {times}. Count the gaps between neighbours that equal {gap}. Verdict bot from {needed} equal gaps on. Return the count and the verdict."}
+  - {id: g3, shape: rhythm, prompt: "Is there a timer behind {account}? Its posts came at minute {times}. We look for pauses of exactly {gap} between one post and the next, and call it a bot when we find at least {needed}."}
+  - {id: a1, shape: age, prompt: "{account} was created on {created} and checked on {seen}. Accounts younger than {limit} are treated as likely bots. How old was it, and what is the verdict?"}
+  - {id: a2, shape: age, prompt: "Account age check. Handle: {account}. Created: {created}. Date of the check: {seen}. Minimum age: {limit}. Return the age in days and the verdict (likely_bot below the minimum)."}
+  - {id: a3, shape: age, prompt: "Should we trust {account}? It joined on {created}, and today is {seen}. Our rule: under {limit} of age we assume a bot."}
+test:
+  - {id: p9, shape: panel, prompt: "Different tools judged {account}: {scores}. Zero is surely a person, one is surely a machine. Average them. We flag the account when the average is at least {limit}. Flag it or not?"}
+  - {id: c9, shape: copies, prompt: "Someone counted {copied} repeated messages among the {posts} messages of {account}. Turn that into a percentage. If it is over {limit}, we assume a machine wrote them. What do you conclude?"}
+  - {id: r9, shape: rules, prompt: "Facts about {account}: {age} days old, {pace} posts daily, {followers} followers, {links} in 100 posts with a link. A point each for: less than {young} days, more than {busy} posts, less than {alone} followers, more than {linked} with a link. Machine if the points reach {needed}. Points and conclusion, please."}
+  - {id: s9, shape: sleep, prompt: "The clock hours in which {account} was active are {hours}. Look for its longest quiet stretch, going past midnight if needed. Less than {limit} would be too little for a living person. Your conclusion?"}
+  - {id: g9, shape: rhythm, prompt: "Minutes at which {account} published: {times}. Compare each with the one before it. Machines keep a steady beat, here {gap}. If the beat shows up {needed} times or more, we say machine. How often is it, and what do we say?"}
+  - {id: a9, shape: age, prompt: "The profile of {account} says it was opened on {created}. The review took place on {seen}. Count the days in between. We ask for {limit} at least before we believe there is a person behind it."}
