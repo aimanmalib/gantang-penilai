@@ -1,0 +1,23 @@
+{
+  "note": "Texts of rekod/inventori.json. {names} are filled from the record of each adapter. 'different' has one text for each family.",
+  "name": "{slug} v{version}",
+  "baseline": "On {pairs} held-out pairs of our own, the foundation without an adapter put {base} in the right order and this adapter {accuracy}. Those pairs are easier than the hidden ones of the node.",
+  "rival": "In the local gate it was measured against {opponent}, the adapter that was active then.",
+  "node_said": "The node: {reason}",
+  "different": {
+    "hotel-availability": "Judges answers about hotel availability: free rooms night by night, rooms left after bookings and closed periods, the cheapest rate that can be booked, and the day of departure. It was trained on slips such as a rate that is sold out or a total that is one night short.",
+    "credit-score-verify": "Judges credit score checks: the middle of three scores, a score after several changes, card utilisation, and how long a report stays valid. It was trained on slips such as another bureau's score or a change with the wrong sign.",
+    "cloud-resource-usage": "Judges answers about cloud usage: storage against a quota, a bill after free hours, average load, and the day a volume fills up. It was trained on slips such as decimal units taken for binary ones or the peak given as the average.",
+    "flight-availability": "Judges answers about flight availability: seats left after sales and holds, the lowest fare with enough seats, operating days, and the close of booking. It was trained on slips such as forgotten holds or the fare of a full cabin.",
+    "travel-transit-lock": "Judges answers about fare and seat locks: when a hold ends, the price under it, whether every leg of a route is held, and the time left to pay. It was trained on slips such as the end of a later leg or a forgotten fee.",
+    "fraud-detection": "Judges fraud checks: a risk score from weighted signals, payments in a short span, an unusual amount, impossible travel, and a chargeback rate. It was trained on slips such as a skipped signal or a payment outside the span.",
+    "semantic-similarity": "Judges whether two statements mean the same through their facts: who, how many, what, where and when. It also covers vectors, word lists and equal amounts of time. It was trained on pairs that use the same words with the roles exchanged.",
+    "task-completion": "Judges whether a task is finished: a checklist with optional steps, progress against a target, a chain of steps with a deadline, and the time spent. It was trained on slips such as optional steps counted as open ones.",
+    "agent-task": "Judges the result of tasks in several steps: a trip budget, a log of tool calls, a stock forecast, a meeting slot, and the best offer. It was trained on slips such as a forgotten fee or a meeting slot that only one calendar has free.",
+    "port-scan-audit": "Judges audits of scan results that stand in the question: a port policy, new ports, old versions, the time a scan takes, and the worst finding. It was trained on slips such as filtered ports counted as open. Nothing is scanned.",
+    "carrier-serviceability": "Judges whether a carrier serves a place: code ranges, prefixes with exceptions, parcel size, service days, and road distance. It was trained on slips such as an ignored exception or a skipped leg.",
+    "ship-rate-eta": "Judges shipping rates and arrival dates: weight steps, business days, volume weight, surcharges, and the cheapest quote in time. It was trained on slips such as a counted weekend or a weight that was rounded down.",
+    "commerce-purchase-verify": "Judges purchase checks: the total of an order, its line in a shop ledger, instalments, a return period, and the parcels of a delivery. It was trained on slips such as forgotten shipping or a skipped parcel.",
+    "social-bot-detection": "Judges bot checks on accounts: the average of several detectors, copied posts, a list of rules, hours of rest, and the age of an account. It was trained on slips such as the highest score given as the average. All accounts in the data are made up."
+  }
+}

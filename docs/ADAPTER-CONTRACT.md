@@ -110,6 +110,7 @@ A family where the foundation already reaches 0.95 is skipped. These pairs are e
 bytes, a second adapter for a family that has one pending or active, and any chain but Ethereum Sepolia.
 
 - The bond is 0.10 test USDC for each registration. It is minted and approved when missing.
+- Every transaction names its highest price: twice the base fee plus `fee_margin_wei`. Only the base fee and the tip are paid. The fee is read before the intent line.
 - The journal `state/adapter.jsonl` gets an `intent` line before the transaction and a `result` after it. After a crash the chain decides: the event is there, or the nonce
   went to another transaction, or the same registration is sent again with the same nonce, so that only one can ever count.
 - `python -m penilai.pantau` asks the node and keeps every change. **Lost** means the hidden round, or fewer than 70 % of the public pairs in order. Every other refusal
@@ -129,7 +130,8 @@ and starts what is next in `config/barisan.json`. `--kering` only says what woul
   and is tried again up to `export.tries_max` times. It is never a loss. A machine without room is not counted at all.
 - When another adapter became active on the family, it is fetched, scored on the same pairs, and the export is made again against it.
 - `python -m penilai.kitar ulang <slug>` allows a new version after a technical refusal was repaired. `python -m penilai.pantau catat` copies the records with their
-  registration ids and decisions to `rekod/adapter/`.
+  registration ids and decisions to `rekod/adapter/`, and makes `rekod/inventori.json` from them: one unit for each registration, with `id`, `nama`, `intent`, `keadaan`,
+  `why_distinct`, `access_url`, `versi` and `baseline`. `keadaan` is the node's word; only `active` claims a win. The texts are in `config/inventori.json`.
 - `state/gelombang-<n>-siap` appears when every family of a wave is registered or settled, `state/gelombang-<n>-diputuskan` when the node has decided about each of them.
 
 What differs between machines comes from the environment, or from `state/kitar.env`: `GANTANG_WALLET`, `GANTANG_WALLET_LOCK`, `GANTANG_SEPARATION`, `GANTANG_RUNNER`,

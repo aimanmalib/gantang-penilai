@@ -499,3 +499,11 @@ def test_the_real_plan_and_the_real_door():
     assert {s for e in plan["kernels"] for s in e["families"]} <= {f["slug"] for f in config["families"]}
     assert all(0 < e["hours_min"] <= e["hours"] for e in plan["kernels"]) and plan["continue_max"] < len(kitar.SUFFIXES)
     assert sum(e["hours"] for e in plan["kernels"]) <= config["training"]["gpu_hours_total_max"]
+
+
+def test_a_record_of_the_repository_counts_as_a_version(queue, monkeypatch, tmp_path):
+    """On a fresh clone state/ is empty, and the next package still may not take the name of an old one."""
+    monkeypatch.setattr(tetapan, "RECORDS", tmp_path / "kept")
+    nilai.write_json(tmp_path / "kept" / f"{HOTEL}-v1.json", {"version": 1})
+    now = kitar.Round(CONFIG, PLAN, queue.state, queue.desk, queue.jobs, tolak, queue.door)
+    assert set(now.records(HOTEL)) == {1}

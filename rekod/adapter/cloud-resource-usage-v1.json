@@ -1,0 +1,53 @@
+{
+ "family": "CLOUD_RESOURCE_USAGE",
+ "version": 1,
+ "url": "https://gantang.aimanmalib.com/adapter/cloud-resource-usage-v1.safetensors",
+ "sha256": "a5ecaf4c070f4cf68432825001aad84ab6618d8e570e76d8a4ee827fd5ce8aca",
+ "keccak256": "0xc2996427ec08feecfd6fc2261a2fc19dcad950dfa5511601d8865396046febf3",
+ "bytes": 3163320,
+ "opponent": "foundation",
+ "gate": {
+  "probability": 0.9985,
+  "base_accuracy": 0.7533333333333333,
+  "accuracy": 0.9933333333333333,
+  "pairs": 300
+ },
+ "verdict": "pass",
+ "note": "The held-out pairs come from our own generators and are easier than the hidden pairs of the node.",
+ "engine_check": {
+  "texts": 30,
+  "largest_difference": 4.4e-05,
+  "changed_wins": 0,
+  "same": true
+ },
+ "training": {
+  "steps": 300,
+  "steps_planned": 300,
+  "finished": true,
+  "seconds": 375.0,
+  "device": "Tesla T4",
+  "data": "pairs computed by code; no language model, no row of an evaluation pool",
+  "shared_start": {
+   "steps": 1500,
+   "pairs": 12000,
+   "pairs_sha256": "6f63688e3f9dcfaf5d8f750af01f7f5c7a8899aa12281009f2646f10e8e625b3"
+  },
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "warmup_share": 0.06,
+  "clip_norm": 1.0,
+  "max_tokens": 512,
+  "pairs_per_step": 16,
+  "pairs": 3000,
+  "pairs_sha256": "1d8af4da098757f3c5c30e1cdd03d2aaedd49b944d797f6c91ed2750136c89df",
+  "seed": 42,
+  "kit": "702b82c",
+  "foundation": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "start": "9f27cb649e0a360b49ec9f52e646a0548a28353cd0462168f414d2e640846554"
+ },
+ "registration_id": null,
+ "decision": null
+}

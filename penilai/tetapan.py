@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "latihan.json"
 SHARED = "umum"  # the generator of the shared start; every other generator is a family
 SETS = ROOT / "teras" / "set-intent.json"
+RECORDS = ROOT / "rekod" / "adapter"  # records that are in the repository; those of the queue are in state/adapter
 
 # The configuration may be stricter than these, never looser.
 LIMITS = [

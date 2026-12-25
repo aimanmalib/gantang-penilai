@@ -1,0 +1,62 @@
+{
+ "family": "CREDIT_SCORE_VERIFY",
+ "version": 1,
+ "url": "https://gantang.aimanmalib.com/adapter/credit-score-verify-v1.safetensors",
+ "sha256": "58ee2ed5b7b2b98ddb5c4867d4f4c45923be87f31a46bc3bdb6bd17ac7d43810",
+ "keccak256": "0xa87699520410f7cdc0385ae8e6996b9cf463f9c94561c4e6d9c03f0d802daa03",
+ "bytes": 3163320,
+ "opponent": "foundation",
+ "gate": {
+  "probability": 0.9915,
+  "base_accuracy": 0.7933333333333333,
+  "accuracy": 1.0,
+  "pairs": 300
+ },
+ "verdict": "pass",
+ "note": "The held-out pairs come from our own generators and are easier than the hidden pairs of the node.",
+ "engine_check": {
+  "texts": 30,
+  "largest_difference": 3.2e-05,
+  "changed_wins": 0,
+  "same": true
+ },
+ "training": {
+  "steps": 300,
+  "steps_planned": 300,
+  "finished": true,
+  "seconds": 376.6,
+  "device": "Tesla T4",
+  "data": "pairs computed by code; no language model, no row of an evaluation pool",
+  "shared_start": {
+   "steps": 1500,
+   "pairs": 12000,
+   "pairs_sha256": "6f63688e3f9dcfaf5d8f750af01f7f5c7a8899aa12281009f2646f10e8e625b3"
+  },
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "warmup_share": 0.06,
+  "clip_norm": 1.0,
+  "max_tokens": 512,
+  "pairs_per_step": 16,
+  "pairs": 3000,
+  "pairs_sha256": "5aec25cf7f076fd41b719b1af21ebd7c5e6bc79dc122f89dada0c9953d5284b4",
+  "seed": 42,
+  "kit": "702b82c",
+  "foundation": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "start": "9f27cb649e0a360b49ec9f52e646a0548a28353cd0462168f414d2e640846554"
+ },
+ "registration_id": 2112,
+ "decision": {
+  "status": "pending",
+  "stage": "awaiting_compatible_material",
+  "decision": "awaiting_material",
+  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T04:36:53Z)",
+  "outcome": null,
+  "read_at": "2026-12-25T04:58:02+00:00"
+ },
+ "transaction": "0x1ba56c91568bed013f30b04c0e4ea8509f2d35115cb57870a3d03a573ed72c24",
+ "registered_at": "2026-12-25T04:28:13+00:00"
+}

@@ -90,3 +90,19 @@
 - The first measurement refused the carrier set: 12.2 % of the held-out wrong answers also stood in the training part, because short answers named only a carrier and a town. Every
   question now has a case number, and the share is 0.2 %.
 - Nothing is trained on these sets yet.
+
+## 25 December 2026: the first four adapters, and a quiet chain
+
+- The first training took 0.74 GPU hours. On 300 held-out pairs of our own, which are easier than the hidden ones of the node, all four adapters pass the local gate against the foundation:
+
+  | Family | Foundation | Adapter | Chance of winning by 2 or more |
+  |---|---|---|---|
+  | HOTEL_AVAILABILITY | 76.3 % | 100.0 % | 0.9985 |
+  | CREDIT_SCORE_VERIFY | 79.3 % | 100.0 % | 0.9915 |
+  | CLOUD_RESOURCE_USAGE | 75.3 % | 99.3 % | 0.9985 |
+  | FLIGHT_AVAILABILITY | 75.3 % | 99.7 % | 0.9985 |
+
+- The first two are registered (2111 and 2112). Both passed the node's check of the endpoint and wait for its hidden round.
+- The third was refused by our own tool before it was sent, because the chain's fees had fallen below our tip. Decision D27 has the repair; the queue sends it again by itself.
+- The second training started at 07:38 UTC: travel locks, fraud detection, semantic similarity and task completion.
+- `rekod/adapter/` holds the first records and `rekod/inventori.json` the first inventory.

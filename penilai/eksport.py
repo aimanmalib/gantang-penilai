@@ -151,7 +151,7 @@ def export(slug: str, run_folder: pathlib.Path, version: int, kit: pathlib.Path,
            active: pathlib.Path | None) -> dict:
     config, name = tetapan.load(), f"{slug}-v{version}"
     family, target = tetapan.family_name(config, slug), out / f"{name}.safetensors"
-    if (out / f"{name}.json").exists() or (tetapan.ROOT / "rekod/adapter" / f"{name}.json").exists():
+    if (out / f"{name}.json").exists() or (tetapan.RECORDS / f"{name}.json").exists():
         raise ExportError(f"{name} exists already; a new package is a new version")
     target.unlink(missing_ok=True)  # a package without a record is what an interrupted export leaves behind
     out.mkdir(parents=True, exist_ok=True)

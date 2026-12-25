@@ -145,3 +145,14 @@ A field name may not be one of its own yes/no words: in the record `serviceable:
 
 A new test asks that yes and no are about equally common in every kind of question. One old kind fails it: the task lists of the shared start say yes in 29 % of cases. That start is already
 trained and registered adapters grew from it, so its data stays as it was and the test names the exception.
+
+## D27. Every transaction names its highest price
+
+The third registration was refused by `cast` before anything was sent: "max priority fee per gas (10000000) cannot exceed max fee per gas (911954)". Without a stated limit `cast` offers a
+small multiple of the base fee, and on 25 December the chain was so quiet that this was less than our tip of 0.01 gwei. The limit is now twice the base fee plus 1 gwei
+(`config/pendaftaran.json`), read before the intent line. The stand-in chain of the tests refuses the same way. A lower tip was the other choice, but it would fail again on a quieter day.
+
+## D28. The inventory lists registrations, not successes
+
+`rekod/inventori.json` has one unit for each registration, also for one that lost or still waits, with the node's own word as its state. Whoever writes the entries takes the active ones.
+It is made from `rekod/adapter/` alone, so it cannot say more than the records do.

@@ -198,7 +198,7 @@ class Round:
 
     def records(self, slug: str) -> dict[int, dict]:
         found = {}
-        for folder in (tetapan.ROOT / "rekod" / "adapter", self.state / "adapter"):
+        for folder in (tetapan.RECORDS, self.state / "adapter"):
             for path in folder.glob(f"{slug}-v*.json"):
                 found[int(path.stem.rpartition("-v")[2])] = json.loads(path.read_text())
         return found

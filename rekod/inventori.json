@@ -1,0 +1,32 @@
+{
+ "units": [
+  {
+   "id": "2111",
+   "nama": "hotel-availability v1",
+   "intent": [
+    "HOTEL_AVAILABILITY"
+   ],
+   "keadaan": "pending",
+   "why_distinct": "Judges answers about hotel availability: free rooms night by night, rooms left after bookings and closed periods, the cheapest rate that can be booked, and the day of departure. It was trained on slips such as a rate that is sold out or a total that is one night short.",
+   "access_url": "https://gantang.aimanmalib.com/skor/hotel-availability",
+   "versi": "1",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 76.3% in the right order and this adapter 100.0%. Those pairs are easier than the hidden ones of the node.",
+   "package_url": "https://gantang.aimanmalib.com/adapter/hotel-availability-v1.safetensors",
+   "keccak256": "0xeb8bad069599722c1e33f3769fe267a04ee5567ae07e2ac7f855632c302ddd62"
+  },
+  {
+   "id": "2112",
+   "nama": "credit-score-verify v1",
+   "intent": [
+    "CREDIT_SCORE_VERIFY"
+   ],
+   "keadaan": "pending",
+   "why_distinct": "Judges credit score checks: the middle of three scores, a score after several changes, card utilisation, and how long a report stays valid. It was trained on slips such as another bureau's score or a change with the wrong sign.",
+   "access_url": "https://gantang.aimanmalib.com/skor/credit-score-verify",
+   "versi": "1",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 79.3% in the right order and this adapter 100.0%. Those pairs are easier than the hidden ones of the node.",
+   "package_url": "https://gantang.aimanmalib.com/adapter/credit-score-verify-v1.safetensors",
+   "keccak256": "0xa87699520410f7cdc0385ae8e6996b9cf463f9c94561c4e6d9c03f0d802daa03"
+  }
+ ]
+}

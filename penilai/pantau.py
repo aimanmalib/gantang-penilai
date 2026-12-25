@@ -1,7 +1,8 @@
 """Asks the node about every registration and keeps a line whenever the answer changes.
 
   python -m penilai.pantau            one round
-  python -m penilai.pantau catat      copies the records with their registration ids and decisions to rekod/adapter/
+  python -m penilai.pantau catat      copies the records with their registration ids and decisions to rekod/adapter/,
+                                    and writes rekod/inventori.json from them
 """
 from __future__ import annotations
 
@@ -9,7 +10,7 @@ import json
 import re
 import sys
 
-from penilai import nilai, tetapan
+from penilai import inventori, nilai, tetapan
 from penilai.lejar import Journal
 from penilai.nod import CHAIN, Node
 from penilai.rantai import Refused
@@ -83,7 +84,8 @@ def publish_records(journal: Journal, source, target) -> list[str]:
 def main(argv: list[str]) -> int:
     journal = Journal(STATE / JOURNAL)
     if argv == ["catat"]:
-        print("written:", ", ".join(publish_records(journal, STATE / "adapter", tetapan.ROOT / "rekod" / "adapter")) or "nothing new")
+        print("written:", ", ".join(publish_records(journal, STATE / "adapter", tetapan.RECORDS)) or "nothing new")
+        print("inventory:", inventori.write(tetapan.RECORDS, tetapan.RECORDS.parent / "inventori.json") or "no registration")
     elif argv:
         print(__doc__, file=sys.stderr)
         return 2
