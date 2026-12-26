@@ -15,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+      - name: The scripts of the README parse under bash 3.2, the one of macOS
+        run: docker run --rm -v "$PWD/scripts:/scripts:ro" bash:3.2 bash -c 'for f in /scripts/*.sh; do bash -n "$f" || exit 1; done'
       - name: Tests and lint
         run: bash scripts/gate.sh
         env:
