@@ -1,0 +1,62 @@
+{
+ "family": "AGENT_TASK",
+ "version": 1,
+ "url": "https://gantang.aimanmalib.com/adapter/agent-task-v1.safetensors",
+ "sha256": "eda82aaa7aab8959b8b7a08f2c6b3753096f3c8fc864057257e79d6fd41b12b7",
+ "keccak256": "0x7f538f347c32cb934e2bf49e99305e8487b0dc9e0c1e9c3be6463786b0681c50",
+ "bytes": 3163296,
+ "opponent": "foundation",
+ "gate": {
+  "probability": 0.933,
+  "base_accuracy": 0.85,
+  "accuracy": 0.9933333333333333,
+  "pairs": 300
+ },
+ "verdict": "pass",
+ "note": "The held-out pairs come from our own generators and are easier than the hidden pairs of the node.",
+ "engine_check": {
+  "texts": 30,
+  "largest_difference": 4.9e-05,
+  "changed_wins": 0,
+  "same": true
+ },
+ "training": {
+  "steps": 300,
+  "steps_planned": 300,
+  "finished": true,
+  "seconds": 364.3,
+  "device": "Tesla T4",
+  "data": "pairs computed by code; no language model, no row of an evaluation pool",
+  "shared_start": {
+   "steps": 1500,
+   "pairs": 12000,
+   "pairs_sha256": "6f63688e3f9dcfaf5d8f750af01f7f5c7a8899aa12281009f2646f10e8e625b3"
+  },
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "warmup_share": 0.06,
+  "clip_norm": 1.0,
+  "max_tokens": 512,
+  "pairs_per_step": 16,
+  "pairs": 3000,
+  "pairs_sha256": "064dc415f95bf892ff5da1d19e5ba018159cdc6a7b930c5cd8793eb2e03f31ff",
+  "seed": 42,
+  "kit": "702b82c",
+  "foundation": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "start": "9f27cb649e0a360b49ec9f52e646a0548a28353cd0462168f414d2e640846554"
+ },
+ "registration_id": 2139,
+ "decision": {
+  "status": "pending",
+  "stage": "awaiting_compatible_material",
+  "decision": "awaiting_material",
+  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-26T01:12:05Z)",
+  "outcome": null,
+  "read_at": "2026-12-26T01:18:06+00:00"
+ },
+ "transaction": "0x23bb80a9e87a1639a7ab679f95f45d2dea89a24ea7b9f747927821d9ab8489f1",
+ "registered_at": "2026-12-26T00:59:25+00:00"
+}

@@ -1,0 +1,62 @@
+{
+ "family": "SHIP_RATE_ETA",
+ "version": 1,
+ "url": "https://gantang.aimanmalib.com/adapter/ship-rate-eta-v1.safetensors",
+ "sha256": "98d91735e7826ab416e5549f691795b479b0f1cb627b33a24bf8f77fedbde066",
+ "keccak256": "0x52669dc4b575524daef60673d5ec8c7ace05e8b17541ab879e8ffef0cde67953",
+ "bytes": 3163304,
+ "opponent": "foundation",
+ "gate": {
+  "probability": 0.983,
+  "base_accuracy": 0.8,
+  "accuracy": 0.99,
+  "pairs": 300
+ },
+ "verdict": "pass",
+ "note": "The held-out pairs come from our own generators and are easier than the hidden pairs of the node.",
+ "engine_check": {
+  "texts": 30,
+  "largest_difference": 0.000105,
+  "changed_wins": 0,
+  "same": true
+ },
+ "training": {
+  "steps": 300,
+  "steps_planned": 300,
+  "finished": true,
+  "seconds": 351.5,
+  "device": "Tesla T4",
+  "data": "pairs computed by code; no language model, no row of an evaluation pool",
+  "shared_start": {
+   "steps": 1500,
+   "pairs": 12000,
+   "pairs_sha256": "6f63688e3f9dcfaf5d8f750af01f7f5c7a8899aa12281009f2646f10e8e625b3"
+  },
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "warmup_share": 0.06,
+  "clip_norm": 1.0,
+  "max_tokens": 512,
+  "pairs_per_step": 16,
+  "pairs": 3000,
+  "pairs_sha256": "04360d30e676710206ce0347b50a3185979f73755cd9a0b1f9009cab07fcd35d",
+  "seed": 42,
+  "kit": "702b82c",
+  "foundation": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "start": "9f27cb649e0a360b49ec9f52e646a0548a28353cd0462168f414d2e640846554"
+ },
+ "registration_id": 2142,
+ "decision": {
+  "status": "pending",
+  "stage": "awaiting_compatible_material",
+  "decision": "awaiting_material",
+  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-26T05:08:55Z)",
+  "outcome": null,
+  "read_at": "2026-12-26T05:18:08+00:00"
+ },
+ "transaction": "0x9f701045978487c2fbff44040a156958089a3f1ca5602e3cd720ae6534c71bfa",
+ "registered_at": "2026-12-26T04:58:37+00:00"
+}

@@ -1,0 +1,62 @@
+{
+ "family": "COMMERCE_PURCHASE_VERIFY",
+ "version": 1,
+ "url": "https://gantang.aimanmalib.com/adapter/commerce-purchase-verify-v1.safetensors",
+ "sha256": "aebaefae9dd26d4a5d00ae184e039574294999a739106dd68ba3b86a7f8b631c",
+ "keccak256": "0xb3f93ea576b4e0f9a6b930c6032ea515e06c0f167da6f209fee81e3fdda50141",
+ "bytes": 3163336,
+ "opponent": "foundation",
+ "gate": {
+  "probability": 0.952,
+  "base_accuracy": 0.8566666666666667,
+  "accuracy": 1.0,
+  "pairs": 300
+ },
+ "verdict": "pass",
+ "note": "The held-out pairs come from our own generators and are easier than the hidden pairs of the node.",
+ "engine_check": {
+  "texts": 30,
+  "largest_difference": 4.1e-05,
+  "changed_wins": 0,
+  "same": true
+ },
+ "training": {
+  "steps": 300,
+  "steps_planned": 300,
+  "finished": true,
+  "seconds": 350.6,
+  "device": "Tesla T4",
+  "data": "pairs computed by code; no language model, no row of an evaluation pool",
+  "shared_start": {
+   "steps": 1500,
+   "pairs": 12000,
+   "pairs_sha256": "6f63688e3f9dcfaf5d8f750af01f7f5c7a8899aa12281009f2646f10e8e625b3"
+  },
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "warmup_share": 0.06,
+  "clip_norm": 1.0,
+  "max_tokens": 512,
+  "pairs_per_step": 16,
+  "pairs": 3000,
+  "pairs_sha256": "5943ff9c314c7acee851392316c9cc2e5abe04d3345704c9d213aa04a4d97993",
+  "seed": 42,
+  "kit": "702b82c",
+  "foundation": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "start": "9f27cb649e0a360b49ec9f52e646a0548a28353cd0462168f414d2e640846554"
+ },
+ "registration_id": 2143,
+ "decision": {
+  "status": "pending",
+  "stage": "awaiting_compatible_material",
+  "decision": "awaiting_material",
+  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-26T08:20:53Z)",
+  "outcome": null,
+  "read_at": "2026-12-26T08:28:07+00:00"
+ },
+ "transaction": "0x6b8a74922bef985e80a45dd4f6a6f93d7294d78eda7233d7a09571bcfc65d277",
+ "registered_at": "2026-12-26T08:08:37+00:00"
+}

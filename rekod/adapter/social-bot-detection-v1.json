@@ -1,0 +1,63 @@
+{
+ "family": "SOCIAL_BOT_DETECTION",
+ "version": 1,
+ "url": "https://gantang.aimanmalib.com/adapter/social-bot-detection-v1.safetensors",
+ "sha256": "4480e454bdacfb8ea096bd24c77e84f8820dd8243ba5c748d7c63c16faa8e899",
+ "keccak256": "0xc6e33c75799bafb912442b8761c48c01e8e571acec2b9d2c69843d66480705e5",
+ "bytes": 3163320,
+ "opponent": "registration-1021.safetensors",
+ "gate": {
+  "probability": 0.999,
+  "base_accuracy": 0.8333333333333334,
+  "accuracy": 0.9866666666666667,
+  "pairs": 300,
+  "active_accuracy": 0.7166666666666667
+ },
+ "verdict": "pass",
+ "note": "The held-out pairs come from our own generators and are easier than the hidden pairs of the node.",
+ "engine_check": {
+  "texts": 30,
+  "largest_difference": 2.6e-05,
+  "changed_wins": 0,
+  "same": true
+ },
+ "training": {
+  "steps": 300,
+  "steps_planned": 300,
+  "finished": true,
+  "seconds": 352.4,
+  "device": "Tesla T4",
+  "data": "pairs computed by code; no language model, no row of an evaluation pool",
+  "shared_start": {
+   "steps": 1500,
+   "pairs": 12000,
+   "pairs_sha256": "6f63688e3f9dcfaf5d8f750af01f7f5c7a8899aa12281009f2646f10e8e625b3"
+  },
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "warmup_share": 0.06,
+  "clip_norm": 1.0,
+  "max_tokens": 512,
+  "pairs_per_step": 16,
+  "pairs": 3000,
+  "pairs_sha256": "0b71600826f1914f6bf292b256099a069ad553bdde1ba573d738c10fb575bc24",
+  "seed": 42,
+  "kit": "702b82c",
+  "foundation": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "start": "9f27cb649e0a360b49ec9f52e646a0548a28353cd0462168f414d2e640846554"
+ },
+ "registration_id": 2144,
+ "decision": {
+  "status": "pending",
+  "stage": "awaiting_compatible_material",
+  "decision": "awaiting_material",
+  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-26T08:40:11Z)",
+  "outcome": null,
+  "read_at": "2026-12-26T09:28:07+00:00"
+ },
+ "transaction": "0x32a10d29ff5ebd70dd48077c5843c4bb72fa306ad9446d05a00d18b047d2e364",
+ "registered_at": "2026-12-26T08:28:37+00:00"
+}

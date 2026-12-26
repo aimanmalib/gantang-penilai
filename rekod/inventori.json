@@ -111,6 +111,90 @@
    "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 88.0% in the right order and this adapter 100.0%. Those pairs are easier than the hidden ones of the node.",
    "package_url": "https://gantang.aimanmalib.com/adapter/task-completion-v1.safetensors",
    "keccak256": "0xf5942c07f5bb124c15a8d600527d91d945bb24ba727930cf292f03ca912b563b"
+  },
+  {
+   "id": "2139",
+   "nama": "agent-task v1",
+   "intent": [
+    "AGENT_TASK"
+   ],
+   "keadaan": "pending",
+   "why_distinct": "Judges the result of tasks in several steps: a trip budget, a log of tool calls, a stock forecast, a meeting slot, and the best offer. It was trained on slips such as a forgotten fee or a meeting slot that only one calendar has free.",
+   "access_url": "https://gantang.aimanmalib.com/skor/agent-task",
+   "versi": "1",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 85.0% in the right order and this adapter 99.3%. Those pairs are easier than the hidden ones of the node.",
+   "package_url": "https://gantang.aimanmalib.com/adapter/agent-task-v1.safetensors",
+   "keccak256": "0x7f538f347c32cb934e2bf49e99305e8487b0dc9e0c1e9c3be6463786b0681c50"
+  },
+  {
+   "id": "2140",
+   "nama": "port-scan-audit v1",
+   "intent": [
+    "PORT_SCAN_AUDIT"
+   ],
+   "keadaan": "pending",
+   "why_distinct": "Judges audits of scan results that stand in the question: a port policy, new ports, old versions, the time a scan takes, and the worst finding. It was trained on slips such as filtered ports counted as open. Nothing is scanned.",
+   "access_url": "https://gantang.aimanmalib.com/skor/port-scan-audit",
+   "versi": "1",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 84.0% in the right order and this adapter 99.3%. Those pairs are easier than the hidden ones of the node.",
+   "package_url": "https://gantang.aimanmalib.com/adapter/port-scan-audit-v1.safetensors",
+   "keccak256": "0xebd37dac71604234f8ceaa38a60c54986b5164430b0da990c2cf344727a5e596"
+  },
+  {
+   "id": "2141",
+   "nama": "carrier-serviceability v1",
+   "intent": [
+    "CARRIER_SERVICEABILITY"
+   ],
+   "keadaan": "pending",
+   "why_distinct": "Judges whether a carrier serves a place: code ranges, prefixes with exceptions, parcel size, service days, and road distance. It was trained on slips such as an ignored exception or a skipped leg.",
+   "access_url": "https://gantang.aimanmalib.com/skor/carrier-serviceability",
+   "versi": "1",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 90.0% in the right order and this adapter 99.7%. Those pairs are easier than the hidden ones of the node.",
+   "package_url": "https://gantang.aimanmalib.com/adapter/carrier-serviceability-v1.safetensors",
+   "keccak256": "0xd029083c1c5e3e09b23c06da8aad8d3a6a51b1ff16632e41a32827b328e1b9db"
+  },
+  {
+   "id": "2142",
+   "nama": "ship-rate-eta v1",
+   "intent": [
+    "SHIP_RATE_ETA"
+   ],
+   "keadaan": "pending",
+   "why_distinct": "Judges shipping rates and arrival dates: weight steps, business days, volume weight, surcharges, and the cheapest quote in time. It was trained on slips such as a counted weekend or a weight that was rounded down.",
+   "access_url": "https://gantang.aimanmalib.com/skor/ship-rate-eta",
+   "versi": "1",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 80.0% in the right order and this adapter 99.0%. Those pairs are easier than the hidden ones of the node.",
+   "package_url": "https://gantang.aimanmalib.com/adapter/ship-rate-eta-v1.safetensors",
+   "keccak256": "0x52669dc4b575524daef60673d5ec8c7ace05e8b17541ab879e8ffef0cde67953"
+  },
+  {
+   "id": "2143",
+   "nama": "commerce-purchase-verify v1",
+   "intent": [
+    "COMMERCE_PURCHASE_VERIFY"
+   ],
+   "keadaan": "pending",
+   "why_distinct": "Judges purchase checks: the total of an order, its line in a shop ledger, instalments, a return period, and the parcels of a delivery. It was trained on slips such as forgotten shipping or a skipped parcel.",
+   "access_url": "https://gantang.aimanmalib.com/skor/commerce-purchase-verify",
+   "versi": "1",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 85.7% in the right order and this adapter 100.0%. Those pairs are easier than the hidden ones of the node.",
+   "package_url": "https://gantang.aimanmalib.com/adapter/commerce-purchase-verify-v1.safetensors",
+   "keccak256": "0xb3f93ea576b4e0f9a6b930c6032ea515e06c0f167da6f209fee81e3fdda50141"
+  },
+  {
+   "id": "2144",
+   "nama": "social-bot-detection v1",
+   "intent": [
+    "SOCIAL_BOT_DETECTION"
+   ],
+   "keadaan": "pending",
+   "why_distinct": "Judges bot checks on accounts: the average of several detectors, copied posts, a list of rules, hours of rest, and the age of an account. It was trained on slips such as the highest score given as the average. All accounts in the data are made up.",
+   "access_url": "https://gantang.aimanmalib.com/skor/social-bot-detection",
+   "versi": "1",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 83.3% in the right order and this adapter 98.7%. Those pairs are easier than the hidden ones of the node. In the local gate it was measured against registration 1021, the adapter that was active then.",
+   "package_url": "https://gantang.aimanmalib.com/adapter/social-bot-detection-v1.safetensors",
+   "keccak256": "0xc6e33c75799bafb912442b8761c48c01e8e571acec2b9d2c69843d66480705e5"
   }
  ]
 }

@@ -129,3 +129,20 @@
 - A third kernel is in `config/barisan.json`: agent tasks, port scan audits, carrier serviceability, shipping rates, purchase checks and social bot detection. It may use 0.8 GPU hours at
   most. The forecast is 0.38 hours, because the shared start is read from an earlier kernel. It starts when the weekly GPU quota is back and no other kernel of the account runs.
 - Of these six, only social bot detection has an adapter that is active at the node, registration 1021. The export measures ours against that one instead of the foundation.
+
+## 26 December 2026: all fourteen attempts are registered
+
+- The third training took 0.40 GPU hours; the project has used 1.58 of its 8. All six adapters pass the local gate on 300 held-out pairs of our own, which are easier than the hidden ones of the node:
+
+  | Family | Opponent | Its accuracy | Adapter | Chance of winning by 2 or more |
+  |---|---|---|---|---|
+  | AGENT_TASK | foundation | 85.0 % | 99.3 % | 0.9330 |
+  | PORT_SCAN_AUDIT | foundation | 84.0 % | 99.3 % | 0.9555 |
+  | CARRIER_SERVICEABILITY | foundation | 90.0 % | 99.7 % | 0.8125 |
+  | SHIP_RATE_ETA | foundation | 80.0 % | 99.0 % | 0.9830 |
+  | COMMERCE_PURCHASE_VERIFY | foundation | 85.7 % | 100.0 % | 0.9520 |
+  | SOCIAL_BOT_DETECTION | registration 1021 | 71.7 % | 98.7 % | 0.9990 |
+
+- The queue registered them as 2139 to 2144 without help. By the block times, the pairs started 8.85, 3.16 and 3.17 hours after the last transaction of the pair before.
+- All fourteen are past the endpoint check and wait for the next seed epoch of the node. None has been won, lost or refused, so the rule that stops training after three losses never applied.
+- This was the last training: the plan allows fourteen attempts, one for each family. `rekod/adapter/` and `rekod/inventori.json` now hold all fourteen.
