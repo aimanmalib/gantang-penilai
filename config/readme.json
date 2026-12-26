@@ -1,0 +1,30 @@
+{
+  "note": "Words of the blocks that skrip/readme.py writes into README.md, README.ms.md and docs/EVALUATION.md. {names} are filled from rekod/.",
+  "months": {
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "ms": ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"]
+  },
+  "states": {
+    "en": {"won": "active", "superseded": "replaced", "lost": "lost", "technical": "refused, technical", "ended": "withdrawn", "pending": "pending"},
+    "ms": {"won": "aktif", "superseded": "digantikan", "lost": "kalah", "technical": "ditolak, teknikal", "ended": "ditarik balik", "pending": "menunggu"}
+  },
+  "headline": {
+    "en": "{count} adapters are registered on Ethereum Sepolia: {states}. Their opponents put {low} to {high} of our 300 held-out pairs in the right order; the adapters {own_low} to {own_high}.",
+    "ms": "{count} adapter didaftarkan di Ethereum Sepolia: {states}. Lawannya menyusun {low} hingga {high} daripada 300 pasangan ujian kami dengan betul; adapter ini {own_low} hingga {own_high}."
+  },
+  "table": {
+    "en": "| Family | Registration | Version | Opponent | Opponent right | Adapter right | Chance of winning by 2 | State |",
+    "ms": "| Keluarga | Pendaftaran | Versi | Lawan | Lawan betul | Adapter betul | Peluang menang 2 lebih | Keadaan |"
+  },
+  "foundation": {"en": "foundation", "ms": "model asas"},
+  "active": {"en": "adapter {id}", "ms": "adapter {id}"},
+  "read": {
+    "en": "States as the node reported them; the last change is from {when} UTC.",
+    "ms": "Keadaan seperti yang dilaporkan nod; perubahan terakhir pada {when} UTC."
+  },
+  "mistakes": {
+    "totals": "Over all {pairs} held-out pairs the opponents put {fixed_and_missed} in the wrong order. The adapters put {missed} in the wrong order: {broken} that the opponent had right, and {both} that both had wrong.",
+    "table": "| Family | Opponent wrong | Adapter wrong | Pairs the adapter gets wrong: number and kind of slip |",
+    "none": "none"
+  }
+}

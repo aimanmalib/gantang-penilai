@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these adapters or generators, please cite this repository."
+title: "Gantang Penilai"
+type: software
+abstract: "Evaluation adapters for Telegraph intent families, trained on answer pairs computed by code, with a scoring server and repeatable tests."
+license: Apache-2.0
+repository-code: "https://github.com/aimanmalib/gantang-penilai"
+authors:
+  - given-names: Aiman
+    family-names: Malib
+    affiliation: Sasa Teguh

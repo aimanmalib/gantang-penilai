@@ -1,0 +1,115 @@
+"""The figures of the README, in both languages, are the figures of the records."""
+import json
+import re
+
+import pytest
+from palsu import record
+
+from skrip import gambar, readme, tanya, ulang
+
+pytestmark = pytest.mark.usefixtures("records_of_the_repository")
+FOUND = ulang.records()
+SAID = {"won": "active", "lost": "rejected", "technical": "rejected", "ended": "deregistered"}
+
+
+def judged(outcome, status=None):
+    decision = {"status": status or SAID[outcome], "outcome": outcome, "reason": "", "read_at": "2026-12-30T01:02:03+00:00"}
+    return record(registration_id=2100, decision=decision)
+
+
+@pytest.mark.parametrize("name", readme.FILES)
+def test_the_file_says_what_the_records_say(name):
+    text = (readme.ROOT / name).read_text()
+    assert readme.filled(text, FOUND, readme.FILES[name]) == text, "run: uv run python skrip/readme.py"
+
+
+@pytest.mark.parametrize("name", readme.FILES)
+def test_every_adapter_has_its_row(name):
+    text = (readme.ROOT / name).read_text()
+    for _, r in FOUND:
+        [row] = [line for line in text.splitlines() if f"[{r['registration_id']}]" in line]
+        assert f"`{r['family']}`" in row and f"{r['gate']['accuracy']:.1%}" in row and f"{readme.opponent_share(r):.1%}" in row
+
+
+@pytest.mark.parametrize("outcome, word", [("won", "active"), ("lost", "lost"), ("technical", "refused, technical"), ("ended", "withdrawn")])
+def test_a_decision_is_called_what_it_is(outcome, word):
+    found = [("hotel-availability", judged(outcome))]
+    assert readme.table(found, "en").splitlines()[2].endswith(f"| {word} |") and f"1 {word}." in readme.headline(found, "en")
+
+
+def test_an_adapter_that_was_replaced_is_not_called_active():
+    assert readme.state(judged("won", "superseded")) == "superseded"
+
+
+def test_no_decision_is_pending():
+    assert readme.state(record(registration_id=2100)) == readme.state(record(registration_id=2100, decision={"status": "pending", "outcome": None})) == "pending"
+
+
+def test_the_time_of_the_last_change_is_shown_in_both_languages():
+    found = [("hotel-availability", judged("won"))]
+    assert "30 December 2026, 01:02 UTC" in readme.table(found, "en") and "30 Disember 2026, 01:02 UTC" in readme.table(found, "ms")
+
+
+def test_both_languages_have_every_word():
+    for name, words in readme.WORDS.items():
+        if name not in ("note", "mistakes"):
+            assert set(words) == {"en", "ms"}, name
+    assert set(readme.WORDS["states"]["en"]) == set(readme.WORDS["states"]["ms"])
+
+
+def test_every_file_that_is_linked_exists():
+    for name in ("README.md", "README.ms.md", "THIRD_PARTY.md", "CONTRIBUTING.md", "SECURITY.md"):
+        text = (readme.ROOT / name).read_text()
+        for target in re.findall(r"""(?:\]\(|(?:href|src)=")([^)"#]+)""", text):
+            assert "://" in target or (readme.ROOT / target).exists(), f"{name}: {target}"
+
+
+def test_the_commands_of_the_pictures_stand_in_the_readme():
+    text = (readme.ROOT / "README.md").read_text()
+    for name, command in gambar.COMMANDS.items():
+        assert command in text, name
+        assert name in gambar.WITHOUT_TEXT or (gambar.IMAGES / f"{name}.txt").read_text().startswith(f"$ {command}\n"), name
+
+
+def test_the_picture_of_the_repeated_test_shows_the_records_of_today():
+    shown = (gambar.IMAGES / "repeat-the-test.txt").read_text()
+    for slug, r in FOUND:
+        assert re.search(rf"{slug}-v{r['version']} .*{readme.opponent_share(r):.1%} .*{r['gate']['accuracy']:.1%}  {r['gate']['probability']:.4f}  the same", shown), slug
+
+
+def test_the_chart_has_a_row_for_every_adapter():
+    assert gambar.chart().count('r="6.5"') == len(FOUND) + 1  # and one in the legend
+
+
+# --- skrip/tanya.py ---
+
+class Tok:
+    def encode(self, text):
+        self.ids = [len(text)]
+        return self
+
+
+def test_question_and_reference_are_cut_as_the_node_cuts_them():
+    text = tanya.text("1" * 500, "2" * 800, "3" * 900, ulang.tetapan.load())
+    assert (text.count("1"), text.count("2"), text.count("3")) == (400, 700, 900)
+
+
+def test_the_right_answer_goes_first():
+    pair = {"question": "?", "reference": "7", "right": "7", "wrong": "999"}
+    first, second = tanya.request(pair, Tok(), ulang.tetapan.load())["batch"]
+    assert second["tokens"][0] - first["tokens"][0] == 2
+
+
+def test_a_tie_is_not_a_preference_for_the_right_answer():
+    assert "WRONG" in tanya.said("x", [1.0, 1.0]) and "WRONG" not in tanya.said("x", [1.1, 1.0])
+
+
+def test_the_example_request_is_a_batch_of_two():
+    batch = json.loads((readme.ROOT / "docs/examples/hotel-availability.json").read_text())["batch"]
+    assert len(batch) == 2 and all(item["tokens"][0] == 1 and item["tokens"][-1] == 2 for item in batch)
+
+
+def test_a_refused_text_ends_with_the_words_of_the_server(monkeypatch):
+    monkeypatch.setattr(tanya.skor_sama, "fetch", lambda *_: {"results": [{"error": "bad item: no tokens"}]})
+    with pytest.raises(SystemExit, match="no tokens"):
+        tanya.score("x", {})

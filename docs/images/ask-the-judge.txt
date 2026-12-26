@@ -1,0 +1,14 @@
+$ uv run --group live python skrip/tanya.py hotel-availability --pair 269
+
+question   Of the 188 rooms in Juniper Residence, 176 are reserved and 5 are being painted.
+           Please confirm 5 rooms for 4 nights starting 2027-05-14. Each costs 182.95 GBP a
+           night. What is the bill, and what is left before this booking?
+reference  At Juniper Residence it is available, with 7 left to sell.
+right      Still free at Juniper Residence: 7.
+wrong      At Juniper Residence yes, there is availability, with 9 left to sell.
+
+                     right    wrong
+foundation         -5.2359   3.2561   prefers the WRONG answer
+adapter v1          7.9858  -9.8550   prefers the right answer
+
+Largest difference from the scores in rekod/skor/: 0.000022 (limit 0.001)

@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Tests and lint
+        run: bash scripts/gate.sh
+        env:
+          GATE_WORKERS: 4
+      - name: Repeat the local test of every adapter
+        run: uv run --frozen python skrip/ulang.py
+
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scoring server
+        run: bash scripts/gate-go.sh

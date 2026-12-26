@@ -146,3 +146,11 @@
 - The queue registered them as 2139 to 2144 without help. By the block times, the pairs started 8.85, 3.16 and 3.17 hours after the last transaction of the pair before.
 - All fourteen are past the endpoint check and wait for the next seed epoch of the node. None has been won, lost or refused, so the rule that stops training after three losses never applied.
 - This was the last training: the plan allows fourteen attempts, one for each family. `rekod/adapter/` and `rekod/inventori.json` now hold all fourteen.
+
+## 26 December 2026: something to run for whoever reads this
+
+- `skrip/ulang.py` repeats the local test of all fourteen adapters from the repository alone. Every pair was built again and every figure equals its record. The first version built the training
+  pairs too and took 74 seconds; the held-out pairs alone take 8.
+- `skrip/tanya.py` asks the live server. On the pair in the README its scores differ from the stored ones by 0.000022.
+- Written down in `docs/EVALUATION.md`: all 17 pairs that an adapter still gets wrong, and that 52 of the 4,200 held-out wrong answers also occur in training.
+- Not tested yet: answers that try to persuade the judge. The README names it as a limit.

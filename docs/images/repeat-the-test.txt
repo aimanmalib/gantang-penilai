@@ -1,0 +1,20 @@
+$ uv run python skrip/ulang.py
+
+adapter                       pairs  opponent  adapter  chance  against the record
+hotel-availability-v1           300     76.3%   100.0%  0.9985  the same
+credit-score-verify-v1          300     79.3%   100.0%  0.9915  the same
+cloud-resource-usage-v1         300     75.3%    99.3%  0.9985  the same
+flight-availability-v1          300     75.3%    99.7%  0.9985  the same
+travel-transit-lock-v1          300     74.7%    99.7%  0.9985  the same
+fraud-detection-v1              300     79.3%    99.7%  0.9965  the same
+semantic-similarity-v1          300     84.7%   100.0%  0.9700  the same
+task-completion-v1              300     88.0%   100.0%  0.8995  the same
+agent-task-v1                   300     85.0%    99.3%  0.9330  the same
+port-scan-audit-v1              300     84.0%    99.3%  0.9555  the same
+carrier-serviceability-v1       300     90.0%    99.7%  0.8125  the same
+ship-rate-eta-v1                300     80.0%    99.0%  0.9830  the same
+commerce-purchase-verify-v1     300     85.7%   100.0%  0.9520  the same
+social-bot-detection-v1         300     71.7%    98.7%  0.9990  the same
+
+The share of pairs in the right order, and the chance of winning by 2 or more of 30.
+Every pair was built again and every figure is the same.

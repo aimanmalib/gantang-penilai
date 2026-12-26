@@ -1,0 +1,14 @@
+name: The judge got it wrong
+description: A pair of answers that an adapter puts in the wrong order
+body:
+  - type: input
+    id: family
+    attributes: {label: Family, placeholder: hotel-availability}
+    validations: {required: true}
+  - type: textarea
+    id: pair
+    attributes: {label: "Question, reference, right answer, wrong answer", description: "The output of skrip/tanya.py is best."}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why the other answer is right}

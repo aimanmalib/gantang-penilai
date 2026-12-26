@@ -156,3 +156,14 @@ small multiple of the base fee, and on 25 December the chain was so quiet that t
 
 `rekod/inventori.json` has one unit for each registration, also for one that lost or still waits, with the node's own word as its state. Whoever writes the entries takes the active ones.
 It is made from `rekod/adapter/` alone, so it cannot say more than the records do.
+
+## D29. The scores are in the repository, the figures of the README are not typed
+
+`rekod/skor/` keeps every score behind the local gate (350 kB), so anyone can repeat the comparison without a model: `skrip/ulang.py` builds the held-out pairs again, compares their digest
+and computes the record anew. `skrip/readme.py` writes the figures into both READMEs and the evaluation, and a test fails when they differ from the records. Before this the figures would have to be
+copied by hand after every decision of the node.
+
+## D30. A small renderer for people who ask the live server
+
+`skrip/tanya.py` writes the text of the node itself, against the rule that only the kit's renderer is used, because the kit needs numpy and more. It is never used for training or for a gate. For a held-out
+pair it compares the scores of the live server with the ones made through the kit's renderer, and ends with an error above the engine tolerance. `tokenizers` stays below 1.0, which dropped the calls used here.
