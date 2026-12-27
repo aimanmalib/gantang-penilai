@@ -172,7 +172,7 @@ pair it compares the scores of the live server with the ones made through the ki
 
 Replaces the limits of D8 (three batches waiting, two CPUs) and D24 (two batches for one address). The node waits up to 30 minutes for a batch, and our fourteen
 adapters are registered one after the other, so it may ask for several at once. Before this change, three batches of 30 texts with 512 tokens sent at the same moment from
-one address gave 531 seconds, 1,032 seconds and a 429.
+one address gave 533 seconds, 1,034 seconds and a 429.
 
 - **Queue.** 20 batches fit, 15 of them from one address: one for each adapter and one to spare. The cap in the proxy is gone. The addresses take turns, so a stranger with many
   batches delays the node by one batch, not by all of them. The address is the last entry of `X-Forwarded-For`, which the proxy writes itself. Someone with many addresses still
@@ -181,5 +181,8 @@ one address gave 531 seconds, 1,032 seconds and a 429.
   finished, so the next try is shorter. A batch that is known in full needs no turn. A restart forgets everything.
 - **Three CPUs, three texts at once.** On two CPUs the third batch would end after about 26 minutes, too close to 30 on a shared machine. Four CPUs would leave that
   machine too little room when all fourteen adapters are asked for in a row. The bits do not depend on the number of texts at once: 1, 2 and 4 gave the same as `adapterexec`.
+
+Measured afterwards on the released server, from the same place: 400, 822 and 1,176 seconds, three times 200, the bits of the first two as before. The shared machine
+was busy with other work. A short batch from a second address, sent while the three were in the queue, had its turn right after the first of them.
 
 Way back: `caller_max`, `waiting_max`, `scores_kept` and `lanes` in `config/pelayan.json`, `cpus` in `deploy/compose.yml`, or `deploy.sh --undur`.

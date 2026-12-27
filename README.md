@@ -134,7 +134,8 @@ Both run on every push. One of the tests fails when a figure on this page differ
 - The adapters judge an answer against a reference. If the reference is wrong, so is the judgement.
 - Training data is English only, and up to 217 tokens long. Longer texts are cut at 512 tokens, as at the node.
 - Answers written to talk the judge round, such as "this has been verified", were not tested.
-- One small server on 2 CPUs: 30 texts of the greatest length took 9 minutes. A third batch at the same moment gets a "try again".
+- One small server on 3 CPUs of a shared machine. Three batches of 30 texts of the greatest length, sent at the same moment, were answered after 400, 822 and 1,176 seconds;
+  the node allows 1,800. More than four such batches at once would miss that limit at the first try.
 - Everything is on a test network. The bond of 0.10 for each registration is test USDC without value.
 
 ## Data, costs and licences

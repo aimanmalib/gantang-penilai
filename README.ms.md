@@ -91,7 +91,7 @@ Kedua-duanya berjalan pada setiap tolakan kod. Satu ujian gagal jika angka di ha
 - Adapter menilai jawapan berdasarkan rujukan. Jika rujukan salah, penilaian juga salah.
 - Data latihan dalam bahasa Inggeris sahaja, paling panjang 217 token.
 - Jawapan yang cuba memujuk hakim, seperti "ini sudah disahkan", belum diuji.
-- Satu pelayan kecil dengan 2 CPU: 30 teks terpanjang mengambil 9 minit.
+- Satu pelayan kecil dengan 3 CPU pada mesin yang dikongsi. Tiga kelompok 30 teks terpanjang yang dihantar serentak dijawab selepas 400, 822 dan 1,176 saat; had nod 1,800.
 - Semuanya di rangkaian ujian. Bon 0.10 bagi setiap pendaftaran ialah USDC ujian tanpa nilai.
 
 ## Data, kos dan lesen

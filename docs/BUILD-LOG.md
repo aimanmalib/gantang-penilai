@@ -154,3 +154,12 @@
 - `skrip/tanya.py` asks the live server. On the pair in the README its scores differ from the stored ones by 0.000022.
 - Written down in `docs/EVALUATION.md`: all 17 pairs that an adapter still gets wrong, and that 52 of the 4,200 held-out wrong answers also occur in training.
 - Not tested yet: answers that try to persuade the judge. The README names it as a limit.
+
+## 27 December 2026: three batches at once
+
+- Before: three batches of 30 texts with 512 tokens, sent from another machine at the same moment, gave 200 after 533 seconds, 200 after 1,034 seconds, and a 429.
+- After (decision D31): 400, 822 and 1,176 seconds, all with 200 and 30 scores. The two adapters that had answered before gave the same bits.
+- A batch of two short texts from a second address came while the three were in the queue. It waited for one batch, not for three. Sent again, it took half a second instead of 383.
+- With four texts at once on the lab server, the bits are those of `adapterexec` and the server used 3.4 GB. The release scores three at once.
+- Correction: the entries of 25 and 26 December say that the registrations are past the endpoint check. That was read from the stage the node reports. The server's log from the first
+  registration until this release holds no batch of the node's size, so the node has not asked for scores yet.

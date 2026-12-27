@@ -62,5 +62,17 @@
   ],
   "same_bits": true, "adapters": 2,
   "note": "ukur/skor_sama.sh: two random test adapters asked at the same time; the first batch is timed, the second one waits its turn"
+ },
+ "public_burst": {
+  "measured_at": "2026-12-27T18:47:00Z",
+  "texts": 30,
+  "tokens": 512,
+  "batches_at_once": 3,
+  "from": "another machine, through the public address",
+  "runs": [
+   {"cpus": 2, "lanes": 2, "status": [200, 200, 429], "seconds": [532.6, 1033.7, 0.8]},
+   {"cpus": 3, "lanes": 3, "status": [200, 200, 200], "seconds": [400.2, 1175.7, 821.9]}
+  ],
+  "same_bits": true
  }
 }
