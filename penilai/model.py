@@ -95,21 +95,26 @@ def put_adapter(model, source) -> None:
         raise ValueError(f"{source}: {len(weights)} weights for {len(wanted)} trained parts, unknown: {left.unexpected_keys[:3]}")
 
 
-def score(kit, model, tok, pairs: list[dict], training: dict) -> list[tuple[float, float]]:
-    """(better, worse) reward of every pair, in full precision like the node's engine. Texts of similar length share a batch."""
+def rewards(kit, model, tok, some: list[str], training: dict) -> list[float]:
+    """The reward of every text, in full precision like the node's engine. Texts of similar length share a batch."""
     import torch
 
     device = next(model.parameters()).device
-    every = [t for p in pairs for t in texts(kit, p)]
-    ids = tokens(tok, every, training["max_tokens"])
+    ids = tokens(tok, some, training["max_tokens"])
     order, out = sorted(range(len(ids)), key=lambda i: len(ids[i])), [0.0] * len(ids)
     model.eval()
     with torch.no_grad():
         for at in range(0, len(order), training["score_batch"]):
-            some = order[at:at + training["score_batch"]]
-            batch = tok.pad({"input_ids": [ids[i] for i in some]}, return_tensors="pt").to(device)
-            for i, value in zip(some, kit._reward(model, batch["input_ids"], batch["attention_mask"]).float().cpu().tolist(), strict=True):
+            part = order[at:at + training["score_batch"]]
+            batch = tok.pad({"input_ids": [ids[i] for i in part]}, return_tensors="pt").to(device)
+            for i, value in zip(part, kit._reward(model, batch["input_ids"], batch["attention_mask"]).float().cpu().tolist(), strict=True):
                 out[i] = value
+    return out
+
+
+def score(kit, model, tok, pairs: list[dict], training: dict) -> list[tuple[float, float]]:
+    """(better, worse) reward of every pair."""
+    out = rewards(kit, model, tok, [t for p in pairs for t in texts(kit, p)], training)
     return list(zip(out[::2], out[1::2], strict=True))
 
 
