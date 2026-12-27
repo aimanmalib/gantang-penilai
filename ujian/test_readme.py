@@ -50,6 +50,24 @@ def test_the_time_of_the_last_change_is_shown_in_both_languages():
     assert "30 December 2026, 01:02 UTC" in readme.table(found, "en") and "30 Disember 2026, 01:02 UTC" in readme.table(found, "ms")
 
 
+def active(**families):
+    found = [("hotel-availability", record(registration_id=2100)), ("fraud-detection", record("fraud-detection", registration_id=2101, opponent="registration-7.safetensors"))]
+    entries = {"hotel-availability": {"opponent": "foundation"}, "fraud-detection": {"opponent": "registration-7.safetensors"}}
+    return [readme.rivals(found, language, {"read_at": "2026-12-30T01:02:03+00:00", "families": families}, entries) for language in ("en", "ms")]
+
+
+def test_an_active_adapter_that_was_not_measured_is_named():
+    en, ms = active(HOTEL_AVAILABILITY=8, FRAUD_DETECTION=7)
+    assert "foundation on 1 of 2 families" in en and "30 December 2026, 01:02 UTC" in en and "active on 2: `HOTEL_AVAILABILITY` (8), `FRAUD_DETECTION` (7)." in en
+    assert en.endswith("has not measured against `HOTEL_AVAILABILITY` (8).") and ms.endswith("belum mengukur `HOTEL_AVAILABILITY` (8).")
+
+
+def test_all_active_adapters_measured_and_our_own_is_no_rival():
+    en, _ = active(HOTEL_AVAILABILITY=2100, FRAUD_DETECTION=7)
+    assert "active on 1: `FRAUD_DETECTION` (7). The second test measures against each of them." in en and "2100" not in en
+    assert active(HOTEL_AVAILABILITY=2100, FRAUD_DETECTION=None)[0].endswith("no adapter of anyone else was active on these families.")
+
+
 def test_both_languages_have_every_word():
     for name, words in readme.WORDS.items():
         if name not in ("note", "mistakes", "phrases"):

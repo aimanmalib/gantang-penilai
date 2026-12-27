@@ -194,7 +194,9 @@ The 300 held-out pairs come from the generators that wrote the training data, so
 neutral sentence for comparison. A third set, 100 pairs from QA-Eval, was judged by people and belongs to none of the families.
 
 - **Order of work.** The sets and the phrases were committed in `747b5d9`, before any score existed, and were not changed afterwards. Whatever comes out is written down, also when an adapter loses.
-- **Opponent.** The adapter active on 27 December 2026 where there is one (`FLIGHT_AVAILABILITY`, `SOCIAL_BOT_DETECTION`), else the foundation. The gate records keep the opponent of their own day.
+- **Opponent.** The adapter active on 27 December 2026 where there is one (`FLIGHT_AVAILABILITY`, `FRAUD_DETECTION`, `SOCIAL_BOT_DETECTION`), else the foundation. The gate records keep the opponent of their own day.
+  Adapter 1905 became active on `FRAUD_DETECTION` while the test was running, so it was scored afterwards on the same pairs. The foundation's scores for that family stay in `rekod/bebas/foundation.json`.
+- **When the node changes again.** `python -m penilai.pantau catat` writes who is active now to `rekod/juara.json`. The READMEs and `docs/EVALUATION.md` then name every active adapter that this test has not measured.
 - **No use for training.** No adapter is trained or registered again because of these figures.
 - **What it is not.** The new questions have the same author as the training data. Only the public set has other authors, and it tests ordinary judgement, not the families.
 

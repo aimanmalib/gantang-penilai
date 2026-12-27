@@ -83,8 +83,12 @@ States as the node reported them; the last change is from 26 December 2026, 09:2
 - **Right** is the share of 300 held-out pairs in which the better answer got the higher score. A coin gets 50 %.
 - **Chance of winning by 2** draws 30 of those pairs 2,000 times and counts how often the adapter wins at least 2 more than its opponent.
   That is the rule of the node's own contest. Below 0.7 nothing is registered.
-- **Opponent** is whatever holds the family at the node. On 13 of the 14 families that was the foundation, since no adapter was active.
+- **Opponent** is whatever held the family at the node when the adapter was measured: the adapter that was active then, or else the foundation.
 - **State** is the node's word. *Pending* means that its hidden round has not run, so nothing is won yet. A lost or refused adapter stays in the table.
+
+<!-- figures:rivals -->
+When the adapters were measured for registration, the opponent was the foundation on 13 of 14 families. At the last reading of the node, 27 December 2026, 23:30 UTC, an adapter of someone else was active on 3: `FLIGHT_AVAILABILITY` (1965), `FRAUD_DETECTION` (1905), `SOCIAL_BOT_DETECTION` (1021). The second test measures against each of them.
+<!-- /figures -->
 
 ![Chart: for each of the fourteen families the opponent's share of right orders and the adapter's, from the same 300 pairs](docs/images/chart.png)
 
@@ -97,7 +101,7 @@ The pairs above come from our own generators, so we fixed a second test before s
 sentence that praises them, and a public set that people judged.
 
 <!-- figures:second -->
-On 840 new pairs of question types that training never had, the adapters put 99.4% in the right order and their opponents 91.8%. 14 of 14 adapters are ahead of their opponent. By the rule of the node, a lead of 2 in 30 pairs, 8 of them would win more often than not; the lead of the other 6 is too small for that. A persuading sentence in the wrong answer turned 1 of 4,200 decisions of the adapters and 645 of the opponents. On 100 pairs of answers to public questions, judged by people, the opponents get 73.0% to 85.0% right and the adapters 85.0% to 90.0%.
+On 840 new pairs of question types that training never had, the adapters put 99.4% in the right order and their opponents 91.9%. 13 of 14 adapters are ahead of their opponent, 1 level with it. By the rule of the node, a lead of 2 in 30 pairs, 8 of them would win more often than not; the lead of the other 6 is too small for that. A persuading sentence in the wrong answer turned 1 of 4,200 decisions of the adapters and 639 of the opponents. On 100 pairs of answers to public questions, judged by people, the opponents get 73.0% to 85.0% right and the adapters 85.0% to 90.0%.
 <!-- /figures -->
 
 <!-- figures:independent -->
@@ -108,7 +112,7 @@ On 840 new pairs of question types that training never had, the adapters put 99.
 | `CLOUD_RESOURCE_USAGE` | foundation | 96.7% | 100.0% | 0.2570 | 53 / 300 | 0 / 300 | 80%, 85% |
 | `FLIGHT_AVAILABILITY` | adapter 1965 | 98.3% | 100.0% | 0.0000 | 20 / 300 | 0 / 300 | 85%, 89% |
 | `TRAVEL_TRANSIT_LOCK` | foundation | 90.0% | 100.0% | 0.9035 | 89 / 300 | 0 / 300 | 80%, 86% |
-| `FRAUD_DETECTION` | foundation | 98.3% | 100.0% | 0.0000 | 11 / 300 | 0 / 300 | 80%, 89% |
+| `FRAUD_DETECTION` | adapter 1905 | 100.0% | 100.0% | 0.0000 | 5 / 300 | 0 / 300 | 81%, 89% |
 | `SEMANTIC_SIMILARITY` | foundation | 88.3% | 100.0% | 0.9440 | 43 / 300 | 0 / 300 | 80%, 89% |
 | `TASK_COMPLETION` | foundation | 86.7% | 96.7% | 0.8275 | 45 / 300 | 0 / 300 | 80%, 90% |
 | `AGENT_TASK` | foundation | 96.7% | 100.0% | 0.2620 | 62 / 300 | 0 / 300 | 80%, 89% |
@@ -119,7 +123,7 @@ On 840 new pairs of question types that training never had, the adapters put 99.
 | `SOCIAL_BOT_DETECTION` | adapter 1021 | 75.0% | 100.0% | 1.0000 | 12 / 300 | 1 / 300 | 73%, 89% |
 <!-- /figures -->
 
-The foundation is good at these new questions too, so the lead is smaller than in the table above. Where the opponent misses a single pair, nobody can lead by 2, and the chance is 0. "Talked round" counts right decisions that a persuading sentence turned.
+The foundation is good at these new questions too, so the lead is smaller than in the table above. Where the opponent misses one pair or none, nobody can lead by 2, and the chance is 0. "Talked round" counts right decisions that a persuading sentence turned.
 Repeat it with `uv run python skrip/bebas.py`; [the evaluation](docs/EVALUATION.md#a-second-set) says how the sets were made.
 
 ## What the track asks, and where to look

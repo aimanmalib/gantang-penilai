@@ -72,6 +72,11 @@ def test_another_family_under_our_number_is_not_believed(world):
     assert pantau.poll(world.journal, world.node, lambda *_: None) == 0
 
 
+def test_who_is_active_on_each_family(world):
+    world.node.champions["FRAUD_DETECTION"] = {"registration_id": "1905"}
+    assert pantau.champions(world.node, ["HOTEL_AVAILABILITY", "FRAUD_DETECTION"])["families"] == {"HOTEL_AVAILABILITY": None, "FRAUD_DETECTION": 1905}
+
+
 def test_records_for_the_repository(world, tmp_path):
     world.add("credit-score-verify", verdict="fail: too unlikely to win")
     world.node.say(2100, "HOTEL_AVAILABILITY", "active", "canonical", "won", "promoted")

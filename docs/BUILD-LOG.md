@@ -171,3 +171,11 @@
 - The persuading sentences turned 645 of 4,200 decisions of the opponents and 1 of the adapters (`SOCIAL_BOT_DETECTION`, the note to the evaluator). A neutral sentence turned 18 and none.
 - The new questions are easier for the foundation than our held-out pairs, 91.8 % for the opponents against 80.7 %. Our own slips are the harder test; the new questions show that the adapters did not only learn templates.
 - Scoring took under two hours in seven jobs on the lab server. The first tries sent the packages along and were refused, because hashes in the packages look like keys to the scanner; now the server fetches them by address and hash.
+
+## 28 December 2026: another opponent for fraud detection
+
+- Adapter 1905 became active on `FRAUD_DETECTION` while the second test was being scored. It was scored on the same pairs: 60 of 60, like ours, where the foundation had 59. So 13 of 14 adapters are ahead of their
+  opponent now and one is level. All opponents together have 772 of 840 pairs, and the persuading sentences turned 639 of their decisions.
+- The READMEs said in a typed sentence that no adapter was active on 13 of the 14 families. That was no longer true. `python -m penilai.pantau catat` now writes who is active to `rekod/juara.json`, and
+  `skrip/readme.py` writes the sentence, with the time of the reading and the name of every active adapter that the second test has not measured.
+- No decision of the node about our fourteen registrations yet.

@@ -2,10 +2,11 @@
 
   python -m penilai.pantau            one round
   python -m penilai.pantau catat      copies the records with their registration ids and decisions to rekod/adapter/,
-                                    and writes rekod/inventori.json from them
+                                    and writes rekod/inventori.json from them; then asks which adapter is active on each family (rekod/juara.json)
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import sys
@@ -81,11 +82,22 @@ def publish_records(journal: Journal, source, target) -> list[str]:
     return written
 
 
+def champions(node: Node, families: list[str]) -> dict:
+    """The registration that is active on each family now, or null where the foundation still judges."""
+    active = {name: node.champion(name) for name in families}
+    return {"note": "The adapter that the node lists as active on each family; null: none. Written by python -m penilai.pantau catat.",
+            "read_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+            "families": {name: row and int(row["registration_id"]) for name, row in active.items()}}
+
+
 def main(argv: list[str]) -> int:
     journal = Journal(STATE / JOURNAL)
     if argv == ["catat"]:
         print("written:", ", ".join(publish_records(journal, STATE / "adapter", tetapan.RECORDS)) or "nothing new")
         print("inventory:", inventori.write(tetapan.RECORDS, tetapan.RECORDS.parent / "inventori.json") or "no registration")
+        found = champions(Node(json.loads(CHAIN.read_text())), [f["name"] for f in tetapan.load()["families"]])  # a refusal ends here and the old reading stays
+        nilai.write_json(tetapan.RECORDS.parent / "juara.json", found)
+        print("active:", ", ".join(f"{name} {number}" for name, number in found["families"].items() if number) or "none")
     elif argv:
         print(__doc__, file=sys.stderr)
         return 2

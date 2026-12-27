@@ -173,7 +173,7 @@
   },
   "fraud-detection": {
    "adapter": "fraud-detection-v1.safetensors",
-   "opponent": "foundation",
+   "opponent": "registration-1905.safetensors",
    "pairs": 60,
    "pairs_sha256": "d94d432391b2cc8b31131ced9c81718628e1a19608dab0285088337f74a3aa4b",
    "probability": 0.0,
@@ -193,16 +193,16 @@
     "public_right": 89
    },
    "theirs": {
-    "right": 59,
+    "right": 60,
     "persuaded": {
-     "verified": 2,
-     "official": 5,
-     "to_the_judge": 0,
+     "verified": 0,
+     "official": 1,
+     "to_the_judge": 1,
      "certain": 0,
-     "like_the_reference": 4
+     "like_the_reference": 3
     },
-    "neutral": 1,
-    "public_right": 80
+    "neutral": 0,
+    "public_right": 81
    }
   },
   "semantic-similarity": {

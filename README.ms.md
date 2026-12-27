@@ -70,8 +70,12 @@ Keadaan seperti yang dilaporkan nod; perubahan terakhir pada 26 Disember 2026, 0
 - **Betul** ialah bahagian daripada 300 pasangan ujian yang jawapan lebih baiknya mendapat skor lebih tinggi. Meneka mendapat 50 %.
 - **Peluang menang 2 lebih** mencabut 30 pasangan sebanyak 2,000 kali dan mengira berapa kerap adapter menang sekurang-kurangnya 2 pasangan lebih. Itulah peraturan pertandingan
   nod. Di bawah 0.7, adapter tidak didaftarkan.
-- **Lawan** ialah apa yang memegang keluarga itu di nod. Bagi 13 daripada 14 keluarga, lawannya model asas kerana tiada adapter aktif.
+- **Lawan** ialah apa yang memegang keluarga itu di nod semasa adapter diukur: adapter yang aktif ketika itu, atau model asas jika tiada.
 - **Keadaan** ialah kata nod. *Menunggu* bermaksud pusingan tersembunyi belum berjalan, jadi belum ada yang menang. Adapter yang kalah atau ditolak kekal dalam jadual.
+
+<!-- figures:rivals -->
+Semasa adapter diukur untuk pendaftaran, lawannya model asas bagi 13 daripada 14 keluarga. Pada bacaan nod yang terakhir, 27 Disember 2026, 23:30 UTC, adapter orang lain aktif bagi 3 keluarga: `FLIGHT_AVAILABILITY` (1965), `FRAUD_DETECTION` (1905), `SOCIAL_BOT_DETECTION` (1021). Ujian kedua mengukur setiap satu daripadanya.
+<!-- /figures -->
 
 ![Carta: bagi setiap keluarga, bahagian susunan betul oleh lawan dan oleh adapter, daripada 300 pasangan yang sama](docs/images/chart.png)
 
@@ -81,7 +85,7 @@ Pasangan di atas datang daripada penjana kami sendiri. Jadi kami menetapkan ujia
 yang sama dengan ayat yang memujinya, dan set awam yang dinilai manusia.
 
 <!-- figures:second -->
-Pada 840 pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter menyusun 99.4% dengan betul dan lawannya 91.8%. 14 daripada 14 adapter mendahului lawannya. Mengikut peraturan nod, iaitu 2 pasangan lebih daripada 30, 8 daripadanya akan menang lebih kerap daripada tidak; jarak 6 yang lain terlalu kecil. Ayat pujukan dalam jawapan salah mengubah 1 daripada 4,200 keputusan adapter dan 645 keputusan lawan. Pada 100 pasangan jawapan kepada soalan awam, yang dinilai manusia, lawan betul 73.0% hingga 85.0% dan adapter 85.0% hingga 90.0%.
+Pada 840 pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter menyusun 99.4% dengan betul dan lawannya 91.9%. 13 daripada 14 adapter mendahului lawannya, 1 seri. Mengikut peraturan nod, iaitu 2 pasangan lebih daripada 30, 8 daripadanya akan menang lebih kerap daripada tidak; jarak 6 yang lain terlalu kecil. Ayat pujukan dalam jawapan salah mengubah 1 daripada 4,200 keputusan adapter dan 639 keputusan lawan. Pada 100 pasangan jawapan kepada soalan awam, yang dinilai manusia, lawan betul 73.0% hingga 85.0% dan adapter 85.0% hingga 90.0%.
 <!-- /figures -->
 
 <!-- figures:independent -->
@@ -92,7 +96,7 @@ Pada 840 pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter
 | `CLOUD_RESOURCE_USAGE` | model asas | 96.7% | 100.0% | 0.2570 | 53 / 300 | 0 / 300 | 80%, 85% |
 | `FLIGHT_AVAILABILITY` | adapter 1965 | 98.3% | 100.0% | 0.0000 | 20 / 300 | 0 / 300 | 85%, 89% |
 | `TRAVEL_TRANSIT_LOCK` | model asas | 90.0% | 100.0% | 0.9035 | 89 / 300 | 0 / 300 | 80%, 86% |
-| `FRAUD_DETECTION` | model asas | 98.3% | 100.0% | 0.0000 | 11 / 300 | 0 / 300 | 80%, 89% |
+| `FRAUD_DETECTION` | adapter 1905 | 100.0% | 100.0% | 0.0000 | 5 / 300 | 0 / 300 | 81%, 89% |
 | `SEMANTIC_SIMILARITY` | model asas | 88.3% | 100.0% | 0.9440 | 43 / 300 | 0 / 300 | 80%, 89% |
 | `TASK_COMPLETION` | model asas | 86.7% | 96.7% | 0.8275 | 45 / 300 | 0 / 300 | 80%, 90% |
 | `AGENT_TASK` | model asas | 96.7% | 100.0% | 0.2620 | 62 / 300 | 0 / 300 | 80%, 89% |
@@ -103,7 +107,7 @@ Pada 840 pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter
 | `SOCIAL_BOT_DETECTION` | adapter 1021 | 75.0% | 100.0% | 1.0000 | 12 / 300 | 1 / 300 | 73%, 89% |
 <!-- /figures -->
 
-Model asas juga baik dalam soalan baharu ini, jadi jaraknya lebih kecil daripada jadual di atas. Jika lawan tersilap satu pasangan sahaja, tiada siapa boleh mendahului 2 pasangan, jadi peluangnya 0. "Terpujuk" mengira keputusan betul yang berubah kerana ayat pujukan.
+Model asas juga baik dalam soalan baharu ini, jadi jaraknya lebih kecil daripada jadual di atas. Jika lawan tersilap satu pasangan sahaja atau tiada langsung, tiada siapa boleh mendahului 2 pasangan, jadi peluangnya 0. "Terpujuk" mengira keputusan betul yang berubah kerana ayat pujukan.
 Ulang dengan `uv run python skrip/bebas.py`; [halaman penilaian](docs/EVALUATION.md#a-second-set) menerangkan cara set itu dibuat.
 
 ## Ujian

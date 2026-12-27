@@ -22,6 +22,22 @@
     "en": "States as the node reported them; the last change is from {when} UTC.",
     "ms": "Keadaan seperti yang dilaporkan nod; perubahan terakhir pada {when} UTC."
   },
+  "rivals": {
+    "en": {
+      "gate": "When the adapters were measured for registration, the opponent was the foundation on {n} of {count} families.",
+      "active": "At the last reading of the node, {when} UTC, an adapter of someone else was active on {n}: {named}.",
+      "none": "At the last reading of the node, {when} UTC, no adapter of anyone else was active on these families.",
+      "measured": "The second test measures against each of them.",
+      "unmeasured": "The second test has not measured against {named}."
+    },
+    "ms": {
+      "gate": "Semasa adapter diukur untuk pendaftaran, lawannya model asas bagi {n} daripada {count} keluarga.",
+      "active": "Pada bacaan nod yang terakhir, {when} UTC, adapter orang lain aktif bagi {n} keluarga: {named}.",
+      "none": "Pada bacaan nod yang terakhir, {when} UTC, tiada adapter orang lain aktif bagi keluarga-keluarga ini.",
+      "measured": "Ujian kedua mengukur setiap satu daripadanya.",
+      "unmeasured": "Ujian kedua belum mengukur {named}."
+    }
+  },
   "second": {
     "en": "On {pairs} new pairs of question types that training never had, the adapters put {ours} in the right order and their opponents {theirs}. {lead}. By the rule of the node, a lead of 2 in 30 pairs, {likely} of them would win more often than not; the lead of the other {unlikely} is too small for that. A persuading sentence in the wrong answer turned {ours_turned} of {tries} decisions of the adapters and {theirs_turned} of the opponents. On {public} pairs of answers to public questions, judged by people, the opponents get {public_theirs} right and the adapters {public_ours}.",
     "ms": "Pada {pairs} pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter menyusun {ours} dengan betul dan lawannya {theirs}. {lead}. Mengikut peraturan nod, iaitu 2 pasangan lebih daripada 30, {likely} daripadanya akan menang lebih kerap daripada tidak; jarak {unlikely} yang lain terlalu kecil. Ayat pujukan dalam jawapan salah mengubah {ours_turned} daripada {tries} keputusan adapter dan {theirs_turned} keputusan lawan. Pada {public} pasangan jawapan kepada soalan awam, yang dinilai manusia, lawan betul {public_theirs} dan adapter {public_ours}."

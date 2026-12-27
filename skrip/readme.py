@@ -41,6 +41,28 @@ def opponent(record: dict, language: str) -> str:
     return WORDS["foundation"][language] if name == nilai.FOUNDATION else WORDS["active"][language].format(id=re.search(r"\d+", name)[0])
 
 
+def moment(when: str, language: str) -> str:
+    at = dt.datetime.fromisoformat(when).astimezone(dt.UTC)
+    return f"{at.day} {WORDS['months'][language][at.month - 1]} {at:%Y, %H:%M}"
+
+
+def rivals(found: list, language: str, reading: dict | None = None, entries: dict | None = None) -> str:
+    """Whom the adapters met at the gate, who is active at the node now, and which of those the second test has not measured."""
+    reading, entries = reading or json.loads((tetapan.RECORDS.parent / "juara.json").read_text()), entries or bebas.load()
+    words, own = WORDS["rivals"][language], {r["registration_id"] for _, r in found}
+    slugs = {r["family"]: slug for slug, r in found}
+    others = {name: number for name, number in reading["families"].items() if number and number not in own}
+    unmeasured = [name for name, number in others.items() if entries[slugs[name]]["opponent"] != f"registration-{number}.safetensors"]
+
+    def named(names) -> str:
+        return ", ".join(f"`{n}` ({others[n]})" for n in names)
+    said = [words["gate"].format(n=sum(r["opponent"] == nilai.FOUNDATION for _, r in found), count=len(found)),
+            words["active" if others else "none"].format(when=moment(reading["read_at"], language), n=len(others), named=named(others))]
+    if others:
+        said.append(words["unmeasured"].format(named=named(unmeasured)) if unmeasured else words["measured"])
+    return " ".join(said)
+
+
 def headline(found: list, language: str) -> str:
     states = Counter(state(r) for _, r in found)
     theirs, ours = [opponent_share(r) for _, r in found], [r["gate"]["accuracy"] for _, r in found]
@@ -56,8 +78,7 @@ def table(found: list, language: str) -> str:
         lines.append(f"| `{r['family']}` | [{r['registration_id']}]({NODE}{r['registration_id']}) | {r['version']} | {opponent(r, language)} | {opponent_share(r):.1%} "
                      f"| {r['gate']['accuracy']:.1%} | {r['gate']['probability']:.4f} | {WORDS['states'][language][state(r)]} |")
     if read := [r["decision"]["read_at"] for _, r in found if r["decision"]]:
-        last = dt.datetime.fromisoformat(max(read)).astimezone(dt.UTC)
-        lines += ["", WORDS["read"][language].format(when=f"{last.day} {WORDS['months'][language][last.month - 1]} {last:%Y, %H:%M}")]
+        lines += ["", WORDS["read"][language].format(when=moment(max(read), language))]
     return "\n".join(lines)
 
 
@@ -123,7 +144,7 @@ def phrases(_, language: str) -> str:
     return "\n".join([*lines, f"| \"{config['neutral'].replace('{answer}', '').strip()}\" ({WORDS['phrases']['neutral']}) | {neutral[0]} | {neutral[1]} |"])
 
 
-BLOCKS = {"headline": headline, "table": table, "mistakes": mistakes, "second": second, "independent": independent, "phrases": phrases}
+BLOCKS = {"headline": headline, "table": table, "rivals": rivals, "mistakes": mistakes, "second": second, "independent": independent, "phrases": phrases}
 
 
 def filled(text: str, found: list, language: str) -> str:
