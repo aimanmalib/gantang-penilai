@@ -163,3 +163,11 @@
 - With four texts at once on the lab server, the bits are those of `adapterexec` and the server used 3.4 GB. The release scores three at once.
 - Correction: the entries of 25 and 26 December say that the registrations are past the endpoint check. That was read from the stage the node reports. The server's log from the first
   registration until this release holds no batch of the node's size, so the node has not asked for scores yet.
+
+## 27 December 2026: a second test, by other questions
+
+- 840 pairs of question types that training never had, five persuading sentences, and 100 pairs from a public set judged by people. Committed as `747b5d9`; the first score was made after that.
+- All fourteen adapters are ahead of their opponent: 835 of 840 pairs against 771. On six families the lead is too small to win by 2 of 30 more often than not, because the opponent gets nearly everything right.
+- The persuading sentences turned 645 of 4,200 decisions of the opponents and 1 of the adapters (`SOCIAL_BOT_DETECTION`, the note to the evaluator). A neutral sentence turned 18 and none.
+- The new questions are easier for the foundation than our held-out pairs, 91.8 % for the opponents against 80.7 %. Our own slips are the harder test; the new questions show that the adapters did not only learn templates.
+- Scoring took under two hours in seven jobs on the lab server. The first tries sent the packages along and were refused, because hashes in the packages look like keys to the scanner; now the server fetches them by address and hash.

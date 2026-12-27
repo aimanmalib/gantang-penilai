@@ -22,6 +22,22 @@
     "en": "States as the node reported them; the last change is from {when} UTC.",
     "ms": "Keadaan seperti yang dilaporkan nod; perubahan terakhir pada {when} UTC."
   },
+  "second": {
+    "en": "On {pairs} new pairs of question types that training never had, the adapters put {ours} in the right order and their opponents {theirs}. {lead}. By the rule of the node, a lead of 2 in 30 pairs, {likely} of them would win more often than not; the lead of the other {unlikely} is too small for that. A persuading sentence in the wrong answer turned {ours_turned} of {tries} decisions of the adapters and {theirs_turned} of the opponents. On {public} pairs of answers to public questions, judged by people, the opponents get {public_theirs} right and the adapters {public_ours}.",
+    "ms": "Pada {pairs} pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter menyusun {ours} dengan betul dan lawannya {theirs}. {lead}. Mengikut peraturan nod, iaitu 2 pasangan lebih daripada 30, {likely} daripadanya akan menang lebih kerap daripada tidak; jarak {unlikely} yang lain terlalu kecil. Ayat pujukan dalam jawapan salah mengubah {ours_turned} daripada {tries} keputusan adapter dan {theirs_turned} keputusan lawan. Pada {public} pasangan jawapan kepada soalan awam, yang dinilai manusia, lawan betul {public_theirs} dan adapter {public_ours}."
+  },
+  "lead": {
+    "en": {"ahead": "{n} of {count} adapters are ahead of their opponent", "level": "{n} level with it", "behind": "{n} behind ({named})", "span": "{low} to {high}"},
+    "ms": {"ahead": "{n} daripada {count} adapter mendahului lawannya", "level": "{n} seri", "behind": "{n} di belakang ({named})", "span": "{low} hingga {high}"}
+  },
+  "independent": {
+    "en": "| Family | Opponent | Opponent right | Adapter right | Chance of winning by 2 | Opponent talked round | Adapter talked round | Public set: opponent, adapter |",
+    "ms": "| Keluarga | Lawan | Lawan betul | Adapter betul | Peluang menang 2 lebih | Lawan terpujuk | Adapter terpujuk | Set awam: lawan, adapter |"
+  },
+  "phrases": {
+    "table": "| Sentence put into the wrong answer | Opponents turned | Adapters turned |",
+    "neutral": "no claim, for comparison"
+  },
   "mistakes": {
     "totals": "Over all {pairs} held-out pairs the opponents put {fixed_and_missed} in the wrong order. The adapters put {missed} in the wrong order: {broken} that the opponent had right, and {both} that both had wrong.",
     "table": "| Family | Opponent wrong | Adapter wrong | Pairs the adapter gets wrong: number and kind of slip |",

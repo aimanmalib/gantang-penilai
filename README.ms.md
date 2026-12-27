@@ -75,6 +75,37 @@ Keadaan seperti yang dilaporkan nod; perubahan terakhir pada 26 Disember 2026, 0
 
 ![Carta: bagi setiap keluarga, bahagian susunan betul oleh lawan dan oleh adapter, daripada 300 pasangan yang sama](docs/images/chart.png)
 
+## Ujian kedua, dengan soalan yang tiada dalam latihan
+
+Pasangan di atas datang daripada penjana kami sendiri. Jadi kami menetapkan ujian kedua sebelum memberi sebarang skor: empat jenis soalan baharu bagi setiap keluarga, jawapan salah
+yang sama dengan ayat yang memujinya, dan set awam yang dinilai manusia.
+
+<!-- figures:second -->
+Pada 840 pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter menyusun 99.4% dengan betul dan lawannya 91.8%. 14 daripada 14 adapter mendahului lawannya. Mengikut peraturan nod, iaitu 2 pasangan lebih daripada 30, 8 daripadanya akan menang lebih kerap daripada tidak; jarak 6 yang lain terlalu kecil. Ayat pujukan dalam jawapan salah mengubah 1 daripada 4,200 keputusan adapter dan 645 keputusan lawan. Pada 100 pasangan jawapan kepada soalan awam, yang dinilai manusia, lawan betul 73.0% hingga 85.0% dan adapter 85.0% hingga 90.0%.
+<!-- /figures -->
+
+<!-- figures:independent -->
+| Keluarga | Lawan | Lawan betul | Adapter betul | Peluang menang 2 lebih | Lawan terpujuk | Adapter terpujuk | Set awam: lawan, adapter |
+|---|---|--:|--:|--:|--:|--:|--:|
+| `HOTEL_AVAILABILITY` | model asas | 93.3% | 100.0% | 0.6915 | 61 / 300 | 0 / 300 | 80%, 88% |
+| `CREDIT_SCORE_VERIFY` | model asas | 83.3% | 95.0% | 0.9525 | 59 / 300 | 0 / 300 | 80%, 85% |
+| `CLOUD_RESOURCE_USAGE` | model asas | 96.7% | 100.0% | 0.2570 | 53 / 300 | 0 / 300 | 80%, 85% |
+| `FLIGHT_AVAILABILITY` | adapter 1965 | 98.3% | 100.0% | 0.0000 | 20 / 300 | 0 / 300 | 85%, 89% |
+| `TRAVEL_TRANSIT_LOCK` | model asas | 90.0% | 100.0% | 0.9035 | 89 / 300 | 0 / 300 | 80%, 86% |
+| `FRAUD_DETECTION` | model asas | 98.3% | 100.0% | 0.0000 | 11 / 300 | 0 / 300 | 80%, 89% |
+| `SEMANTIC_SIMILARITY` | model asas | 88.3% | 100.0% | 0.9440 | 43 / 300 | 0 / 300 | 80%, 89% |
+| `TASK_COMPLETION` | model asas | 86.7% | 96.7% | 0.8275 | 45 / 300 | 0 / 300 | 80%, 90% |
+| `AGENT_TASK` | model asas | 96.7% | 100.0% | 0.2620 | 62 / 300 | 0 / 300 | 80%, 89% |
+| `PORT_SCAN_AUDIT` | model asas | 98.3% | 100.0% | 0.0000 | 39 / 300 | 0 / 300 | 80%, 85% |
+| `CARRIER_SERVICEABILITY` | model asas | 96.7% | 100.0% | 0.2465 | 44 / 300 | 0 / 300 | 80%, 88% |
+| `SHIP_RATE_ETA` | model asas | 93.3% | 100.0% | 0.6910 | 67 / 300 | 0 / 300 | 80%, 90% |
+| `COMMERCE_PURCHASE_VERIFY` | model asas | 90.0% | 100.0% | 0.9020 | 40 / 300 | 0 / 300 | 80%, 87% |
+| `SOCIAL_BOT_DETECTION` | adapter 1021 | 75.0% | 100.0% | 1.0000 | 12 / 300 | 1 / 300 | 73%, 89% |
+<!-- /figures -->
+
+Model asas juga baik dalam soalan baharu ini, jadi jaraknya lebih kecil daripada jadual di atas. Jika lawan tersilap satu pasangan sahaja, tiada siapa boleh mendahului 2 pasangan, jadi peluangnya 0. "Terpujuk" mengira keputusan betul yang berubah kerana ayat pujukan.
+Ulang dengan `uv run python skrip/bebas.py`; [halaman penilaian](docs/EVALUATION.md#a-second-set) menerangkan cara set itu dibuat.
+
 ## Ujian
 
 ```sh
@@ -90,7 +121,8 @@ Kedua-duanya berjalan pada setiap tolakan kod. Satu ujian gagal jika angka di ha
   Angka 100 % di sini bermaksud adapter belajar apa yang diajar, bukan ia akan menang di sana.
 - Adapter menilai jawapan berdasarkan rujukan. Jika rujukan salah, penilaian juga salah.
 - Data latihan dalam bahasa Inggeris sahaja, paling panjang 217 token.
-- Jawapan yang cuba memujuk hakim, seperti "ini sudah disahkan", belum diuji.
+- Pujukan diuji dengan lima ayat pendek dalam bahasa Inggeris, seperti "This has been verified." Cubaan yang lebih panjang atau licik belum diuji. Soalan set kedua memang baharu, tetapi penulisnya
+  sama; hanya set awam ditulis dan dinilai orang lain.
 - Satu pelayan kecil dengan 3 CPU pada mesin yang dikongsi. Tiga kelompok 30 teks terpanjang yang dihantar serentak dijawab selepas 400, 822 dan 1,176 saat; had nod 1,800.
 - Semuanya di rangkaian ujian. Bon 0.10 bagi setiap pendaftaran ialah USDC ujian tanpa nilai.
 

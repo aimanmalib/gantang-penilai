@@ -4,7 +4,7 @@ import json
 import pytest
 from palsu import CONFIG, record
 
-from penilai import inventori
+from penilai import bebas, inventori
 
 TEXTS = json.loads(inventori.TEXTS.read_text())
 WON = {"status": "active", "outcome": "won", "reason": "promoted at 28 of 30 pairs"}
@@ -12,7 +12,7 @@ FIELDS = ("id", "nama", "intent", "keadaan", "why_distinct", "access_url", "vers
 
 
 def build(*records):
-    return inventori.build(list(records), CONFIG, TEXTS)
+    return inventori.build(list(records), CONFIG, TEXTS, bebas.load())
 
 
 def test_every_family_has_a_text_of_its_own():

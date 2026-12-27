@@ -186,3 +186,16 @@ Measured afterwards on the released server, from the same place: 400, 822 and 1,
 was busy with other work. A short batch from a second address, sent while the three were in the queue, had its turn right after the first of them.
 
 Way back: `caller_max`, `waiting_max`, `scores_kept` and `lanes` in `config/pelayan.json`, `cpus` in `deploy/compose.yml`, or `deploy.sh --undur`.
+
+## D32. A second test that the training code did not write, fixed before it was scored
+
+The 300 held-out pairs come from the generators that wrote the training data, so a share near 100 % says little about other questions. `ukur/bebas/` holds four other types of question for each family,
+15 pairs of each. It imports nothing from `penjana/` or `penilai/pasangan.py`; a test reads its imports. The same wrong answers are scored again with five sentences that praise them, and with one
+neutral sentence for comparison. A third set, 100 pairs from QA-Eval, was judged by people and belongs to none of the families.
+
+- **Order of work.** The sets and the phrases were committed in `747b5d9`, before any score existed, and were not changed afterwards. Whatever comes out is written down, also when an adapter loses.
+- **Opponent.** The adapter active on 27 December 2026 where there is one (`FLIGHT_AVAILABILITY`, `SOCIAL_BOT_DETECTION`), else the foundation. The gate records keep the opponent of their own day.
+- **No use for training.** No adapter is trained or registered again because of these figures.
+- **What it is not.** The new questions have the same author as the training data. Only the public set has other authors, and it tests ordinary judgement, not the families.
+
+Way back: remove `ukur/bebas/`, `rekod/bebas*`, `penilai/bebas.py`, `skrip/bebas.py`, and the blocks `second`, `independent` and `phrases`.

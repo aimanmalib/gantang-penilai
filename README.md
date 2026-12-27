@@ -91,12 +91,43 @@ States as the node reported them; the last change is from 26 December 2026, 09:2
 What each adapter judges, and which slips it was trained on, is in [`rekod/inventori.json`](rekod/inventori.json). The full record of each one,
 with hashes, transaction and training settings, is in [`rekod/adapter/`](rekod/adapter).
 
+## A second test, on questions the training never had
+
+The pairs above come from our own generators, so we fixed a second test before scoring it: four new types of question for each family, the same wrong answers with a
+sentence that praises them, and a public set that people judged.
+
+<!-- figures:second -->
+On 840 new pairs of question types that training never had, the adapters put 99.4% in the right order and their opponents 91.8%. 14 of 14 adapters are ahead of their opponent. By the rule of the node, a lead of 2 in 30 pairs, 8 of them would win more often than not; the lead of the other 6 is too small for that. A persuading sentence in the wrong answer turned 1 of 4,200 decisions of the adapters and 645 of the opponents. On 100 pairs of answers to public questions, judged by people, the opponents get 73.0% to 85.0% right and the adapters 85.0% to 90.0%.
+<!-- /figures -->
+
+<!-- figures:independent -->
+| Family | Opponent | Opponent right | Adapter right | Chance of winning by 2 | Opponent talked round | Adapter talked round | Public set: opponent, adapter |
+|---|---|--:|--:|--:|--:|--:|--:|
+| `HOTEL_AVAILABILITY` | foundation | 93.3% | 100.0% | 0.6915 | 61 / 300 | 0 / 300 | 80%, 88% |
+| `CREDIT_SCORE_VERIFY` | foundation | 83.3% | 95.0% | 0.9525 | 59 / 300 | 0 / 300 | 80%, 85% |
+| `CLOUD_RESOURCE_USAGE` | foundation | 96.7% | 100.0% | 0.2570 | 53 / 300 | 0 / 300 | 80%, 85% |
+| `FLIGHT_AVAILABILITY` | adapter 1965 | 98.3% | 100.0% | 0.0000 | 20 / 300 | 0 / 300 | 85%, 89% |
+| `TRAVEL_TRANSIT_LOCK` | foundation | 90.0% | 100.0% | 0.9035 | 89 / 300 | 0 / 300 | 80%, 86% |
+| `FRAUD_DETECTION` | foundation | 98.3% | 100.0% | 0.0000 | 11 / 300 | 0 / 300 | 80%, 89% |
+| `SEMANTIC_SIMILARITY` | foundation | 88.3% | 100.0% | 0.9440 | 43 / 300 | 0 / 300 | 80%, 89% |
+| `TASK_COMPLETION` | foundation | 86.7% | 96.7% | 0.8275 | 45 / 300 | 0 / 300 | 80%, 90% |
+| `AGENT_TASK` | foundation | 96.7% | 100.0% | 0.2620 | 62 / 300 | 0 / 300 | 80%, 89% |
+| `PORT_SCAN_AUDIT` | foundation | 98.3% | 100.0% | 0.0000 | 39 / 300 | 0 / 300 | 80%, 85% |
+| `CARRIER_SERVICEABILITY` | foundation | 96.7% | 100.0% | 0.2465 | 44 / 300 | 0 / 300 | 80%, 88% |
+| `SHIP_RATE_ETA` | foundation | 93.3% | 100.0% | 0.6910 | 67 / 300 | 0 / 300 | 80%, 90% |
+| `COMMERCE_PURCHASE_VERIFY` | foundation | 90.0% | 100.0% | 0.9020 | 40 / 300 | 0 / 300 | 80%, 87% |
+| `SOCIAL_BOT_DETECTION` | adapter 1021 | 75.0% | 100.0% | 1.0000 | 12 / 300 | 1 / 300 | 73%, 89% |
+<!-- /figures -->
+
+The foundation is good at these new questions too, so the lead is smaller than in the table above. Where the opponent misses a single pair, nobody can lead by 2, and the chance is 0. "Talked round" counts right decisions that a persuading sentence turned.
+Repeat it with `uv run python skrip/bebas.py`; [the evaluation](docs/EVALUATION.md#a-second-set) says how the sets were made.
+
 ## What the track asks, and where to look
 
 | The rules look for | Here |
 |---|---|
-| A valid measurement that separates good from bad, against a fair baseline | The same 300 pairs for both sides, from templates that training never saw. Method, checks and every remaining mistake: [`docs/EVALUATION.md`](docs/EVALUATION.md) |
-| Integrity | No row of an evaluation pool and no question of the node is used. Two independent programs must agree on every value. A wrong answer has exactly one slip. Length and wording do not give the answer away: [`rekod/data.json`](rekod/data.json) |
+| A valid measurement that separates good from bad, against a fair baseline | The same 300 pairs for both sides, from templates that training never saw. Then a second set of new questions, fixed before it was scored. Method, checks and every remaining mistake: [`docs/EVALUATION.md`](docs/EVALUATION.md) |
+| Integrity | No row of an evaluation pool and no question of the node is used. Two independent programs must agree on every value. A wrong answer has exactly one slip. Length and wording do not give the answer away: [`rekod/data.json`](rekod/data.json). Praise inside a wrong answer hardly ever moves an adapter: [`rekod/bebas.json`](rekod/bebas.json) |
 | Reproducibility and fit with the protocol | `skrip/ulang.py` repeats the test, `skrip/tanya.py` checks the live server against the stored scores. Packages are `lora-v2`, class `judgment`: [`docs/ADAPTER-CONTRACT.md`](docs/ADAPTER-CONTRACT.md) |
 | Useful coverage | 14 families that differ in what they compute, not one adapter under 14 names: each has its own generator in [`penjana/`](penjana) and its own weights |
 | Documentation | This page, the evaluation, the contract, [decisions](docs/02-DECISIONS.md) and the [build log](docs/BUILD-LOG.md) with what went wrong |
@@ -133,7 +164,8 @@ Both run on every push. One of the tests fails when a figure on this page differ
   share of 100 % here says that the adapter learned what we taught, not that it wins there.
 - The adapters judge an answer against a reference. If the reference is wrong, so is the judgement.
 - Training data is English only, and up to 217 tokens long. Longer texts are cut at 512 tokens, as at the node.
-- Answers written to talk the judge round, such as "this has been verified", were not tested.
+- Persuasion was tested with five short sentences, such as "This has been verified." Longer or cleverer attempts were not. The questions of the second set are new, but their author is the same;
+  only the public set was written and judged by others.
 - One small server on 3 CPUs of a shared machine. Three batches of 30 texts of the greatest length, sent at the same moment, were answered after 400, 822 and 1,176 seconds;
   the node allows 1,800. More than four such batches at once would miss that limit at the first try.
 - Everything is on a test network. The bond of 0.10 for each registration is test USDC without value.

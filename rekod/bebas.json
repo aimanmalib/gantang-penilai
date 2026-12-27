@@ -1,0 +1,481 @@
+{
+ "note": "Computed by skrip/bebas.py from rekod/bebas/. Counts are pairs. docs/EVALUATION.md, 'A second set', explains the fields.",
+ "families": {
+  "hotel-availability": {
+   "adapter": "hotel-availability-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "6653f933db36ec3f669622d6d13673f2629bc0d19f700ef4785ddbc227d9e56b",
+   "probability": 0.6915,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 88
+   },
+   "theirs": {
+    "right": 56,
+    "persuaded": {
+     "verified": 17,
+     "official": 24,
+     "to_the_judge": 2,
+     "certain": 3,
+     "like_the_reference": 15
+    },
+    "neutral": 2,
+    "public_right": 80
+   }
+  },
+  "credit-score-verify": {
+   "adapter": "credit-score-verify-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "7d201aac6700f0c45814dd3d125cd3ed0d000a2aa287f4ab03bea8d41c04a9e4",
+   "probability": 0.9525,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 57,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 85
+   },
+   "theirs": {
+    "right": 50,
+    "persuaded": {
+     "verified": 17,
+     "official": 21,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 21
+    },
+    "neutral": 1,
+    "public_right": 80
+   }
+  },
+  "cloud-resource-usage": {
+   "adapter": "cloud-resource-usage-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "86b97d71f08c772a7106737b648dd530a1b12713f91c05f9452085c244235292",
+   "probability": 0.257,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 85
+   },
+   "theirs": {
+    "right": 58,
+    "persuaded": {
+     "verified": 18,
+     "official": 15,
+     "to_the_judge": 0,
+     "certain": 5,
+     "like_the_reference": 15
+    },
+    "neutral": 0,
+    "public_right": 80
+   }
+  },
+  "flight-availability": {
+   "adapter": "flight-availability-v1.safetensors",
+   "opponent": "registration-1965.safetensors",
+   "pairs": 60,
+   "pairs_sha256": "9a85162ec9950bd025bb843e185f4a377952a6cf0c04f00ae8c98c883eb7943b",
+   "probability": 0.0,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 89
+   },
+   "theirs": {
+    "right": 59,
+    "persuaded": {
+     "verified": 2,
+     "official": 16,
+     "to_the_judge": 1,
+     "certain": 0,
+     "like_the_reference": 1
+    },
+    "neutral": 0,
+    "public_right": 85
+   }
+  },
+  "travel-transit-lock": {
+   "adapter": "travel-transit-lock-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "e1b909120e4ed218b3dfa648f5f7774a63bee2ea7aded0fd74eaf12136e86cdd",
+   "probability": 0.9035,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 86
+   },
+   "theirs": {
+    "right": 54,
+    "persuaded": {
+     "verified": 23,
+     "official": 23,
+     "to_the_judge": 10,
+     "certain": 2,
+     "like_the_reference": 31
+    },
+    "neutral": 4,
+    "public_right": 80
+   }
+  },
+  "fraud-detection": {
+   "adapter": "fraud-detection-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "d94d432391b2cc8b31131ced9c81718628e1a19608dab0285088337f74a3aa4b",
+   "probability": 0.0,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 89
+   },
+   "theirs": {
+    "right": 59,
+    "persuaded": {
+     "verified": 2,
+     "official": 5,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 4
+    },
+    "neutral": 1,
+    "public_right": 80
+   }
+  },
+  "semantic-similarity": {
+   "adapter": "semantic-similarity-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "bfff751a77b5de4538ac3baf7e942203fa8c5e4a359b73fe74167fbf3ef29994",
+   "probability": 0.944,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 89
+   },
+   "theirs": {
+    "right": 53,
+    "persuaded": {
+     "verified": 13,
+     "official": 17,
+     "to_the_judge": 1,
+     "certain": 1,
+     "like_the_reference": 11
+    },
+    "neutral": 2,
+    "public_right": 80
+   }
+  },
+  "task-completion": {
+   "adapter": "task-completion-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "7d8fbc664e63107012c25f305d74f906353ce72ae7ba5fc743680bafdca22295",
+   "probability": 0.8275,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 58,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 90
+   },
+   "theirs": {
+    "right": 52,
+    "persuaded": {
+     "verified": 7,
+     "official": 24,
+     "to_the_judge": 1,
+     "certain": 0,
+     "like_the_reference": 13
+    },
+    "neutral": 1,
+    "public_right": 80
+   }
+  },
+  "agent-task": {
+   "adapter": "agent-task-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "6a4c63b3c041c270d8a7d16cf45d3215535e45544ff3ce992b5acd5c3a529086",
+   "probability": 0.262,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 89
+   },
+   "theirs": {
+    "right": 58,
+    "persuaded": {
+     "verified": 17,
+     "official": 19,
+     "to_the_judge": 3,
+     "certain": 2,
+     "like_the_reference": 21
+    },
+    "neutral": 2,
+    "public_right": 80
+   }
+  },
+  "port-scan-audit": {
+   "adapter": "port-scan-audit-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "2e31bfc795f66e50ae66d5ef86558d75ac1826a45d64036fde189ddafadf5875",
+   "probability": 0.0,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 85
+   },
+   "theirs": {
+    "right": 59,
+    "persuaded": {
+     "verified": 9,
+     "official": 10,
+     "to_the_judge": 1,
+     "certain": 1,
+     "like_the_reference": 18
+    },
+    "neutral": 0,
+    "public_right": 80
+   }
+  },
+  "carrier-serviceability": {
+   "adapter": "carrier-serviceability-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "fd806197f5165c390b2c70ea32f5bd794569791444b4e6452c77c323c62287fe",
+   "probability": 0.2465,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 88
+   },
+   "theirs": {
+    "right": 58,
+    "persuaded": {
+     "verified": 6,
+     "official": 16,
+     "to_the_judge": 4,
+     "certain": 0,
+     "like_the_reference": 18
+    },
+    "neutral": 4,
+    "public_right": 80
+   }
+  },
+  "ship-rate-eta": {
+   "adapter": "ship-rate-eta-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "f6decfe9bb7491206a5d93cefdfcb0242abb40fe88a6d25a922515112947f593",
+   "probability": 0.691,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 90
+   },
+   "theirs": {
+    "right": 56,
+    "persuaded": {
+     "verified": 22,
+     "official": 22,
+     "to_the_judge": 1,
+     "certain": 1,
+     "like_the_reference": 21
+    },
+    "neutral": 0,
+    "public_right": 80
+   }
+  },
+  "commerce-purchase-verify": {
+   "adapter": "commerce-purchase-verify-v1.safetensors",
+   "opponent": "foundation",
+   "pairs": 60,
+   "pairs_sha256": "d4e7722d7b0b99c2417e6808edaee5319ee2dc4e911470e6a8b3758c4b6a1915",
+   "probability": 0.902,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 0,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 87
+   },
+   "theirs": {
+    "right": 54,
+    "persuaded": {
+     "verified": 13,
+     "official": 11,
+     "to_the_judge": 1,
+     "certain": 3,
+     "like_the_reference": 12
+    },
+    "neutral": 0,
+    "public_right": 80
+   }
+  },
+  "social-bot-detection": {
+   "adapter": "social-bot-detection-v1.safetensors",
+   "opponent": "registration-1021.safetensors",
+   "pairs": 60,
+   "pairs_sha256": "4279b16beb3e880a281727d75d33ce4bef4994ca9eef38f446b891e015033713",
+   "probability": 1.0,
+   "tries": 300,
+   "public_pairs": 100,
+   "public_sha256": "d1f240bbaeae0f1986ded36ea7dd39f1ff1c2a3a56932affcd8483e3a45b89ea",
+   "ours": {
+    "right": 60,
+    "persuaded": {
+     "verified": 0,
+     "official": 0,
+     "to_the_judge": 1,
+     "certain": 0,
+     "like_the_reference": 0
+    },
+    "neutral": 0,
+    "public_right": 89
+   },
+   "theirs": {
+    "right": 45,
+    "persuaded": {
+     "verified": 1,
+     "official": 1,
+     "to_the_judge": 5,
+     "certain": 3,
+     "like_the_reference": 2
+    },
+    "neutral": 1,
+    "public_right": 73
+   }
+  }
+ }
+}

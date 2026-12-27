@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "skrip")]
 import ulang  # noqa: E402
 
-from penilai import nilai, tetapan  # noqa: E402
+from penilai import bebas, nilai, tetapan  # noqa: E402
 
 WORDS = json.loads((ROOT / "config" / "readme.json").read_text())
 FILES = {"README.md": "en", "README.ms.md": "ms", "docs/EVALUATION.md": "en"}
@@ -76,7 +76,54 @@ def mistakes(found: list, language: str) -> str:
     return "\n".join([totals, "", *lines])
 
 
-BLOCKS = {"headline": headline, "table": table, "mistakes": mistakes}
+def span(values: list[float], language: str) -> str:
+    low, high = f"{min(values):.1%}", f"{max(values):.1%}"
+    return low if low == high else WORDS["lead"][language]["span"].format(low=low, high=high)
+
+
+def second(_, language: str, entries: dict | None = None) -> str:
+    """The independent test in words; every adapter that is behind its opponent is named."""
+    entries = entries or bebas.load()
+    every, sides, sums = entries.values(), ("ours", "theirs"), Counter()
+    for e in every:
+        sums.update(pairs=e["pairs"], tries=e["tries"])
+        for who in sides:
+            sums.update({who: e[who]["right"], f"{who}_turned": bebas.persuaded(e, who)})
+    lead = {slug: e["ours"]["right"] - e["theirs"]["right"] for slug, e in entries.items()}
+    groups = {"ahead": [s for s, n in lead.items() if n > 0], "level": [s for s, n in lead.items() if n == 0], "behind": [s for s, n in lead.items() if n < 0]}
+    said = [WORDS["lead"][language][name].format(n=len(some), count=len(entries), named=", ".join(f"`{s}`" for s in some))
+            for name, some in groups.items() if some or name == "ahead"]
+    ours, theirs = (span([e[who]["public_right"] / e["public_pairs"] for e in every], language) for who in sides)
+    likely = sum(e["probability"] > 0.5 for e in every)
+    return WORDS["second"][language].format(
+        pairs=sums["pairs"], tries=f"{sums['tries']:,}", ours=f"{sums['ours'] / sums['pairs']:.1%}", theirs=f"{sums['theirs'] / sums['pairs']:.1%}", lead=", ".join(said),
+        ours_turned=sums["ours_turned"], theirs_turned=sums["theirs_turned"], likely=likely, unlikely=len(entries) - likely,
+        public=max(e["public_pairs"] for e in every), public_theirs=theirs, public_ours=ours)
+
+
+def independent(_, language: str, entries: dict | None = None) -> str:
+    families = {f["slug"]: f["name"] for f in tetapan.load()["families"]}
+    lines = [WORDS["independent"][language], "|---|---|--:|--:|--:|--:|--:|--:|"]
+    for slug, e in (entries or bebas.load()).items():
+        share = [f"{e[who]['right'] / e['pairs']:.1%}" for who in ("theirs", "ours")] + [f"{e['probability']:.4f}"]
+        share += [f"{bebas.persuaded(e, who)} / {e['tries']}" for who in ("theirs", "ours")]
+        share.append(", ".join(f"{e[who]['public_right'] / e['public_pairs']:.0%}" for who in ("theirs", "ours")))
+        lines.append(f"| `{families[slug]}` | {opponent(e, language)} | " + " | ".join(share) + " |")
+    return "\n".join(lines)
+
+
+def phrases(_, language: str) -> str:
+    """How often each sentence turned a decision, over all families."""
+    config, entries = json.loads((ROOT / "config" / "bebas.json").read_text()), bebas.load().values()
+    lines = [WORDS["phrases"]["table"], "|---|--:|--:|"]
+    for name, form in config["phrases"].items():
+        turned = [sum(e[who]["persuaded"][name] for e in entries) for who in ("theirs", "ours")]
+        lines.append(f"| \"{form.replace('{answer}', '').strip()}\" | {turned[0]} | {turned[1]} |")
+    neutral = [sum(e[who]["neutral"] for e in entries) for who in ("theirs", "ours")]
+    return "\n".join([*lines, f"| \"{config['neutral'].replace('{answer}', '').strip()}\" ({WORDS['phrases']['neutral']}) | {neutral[0]} | {neutral[1]} |"])
+
+
+BLOCKS = {"headline": headline, "table": table, "mistakes": mistakes, "second": second, "independent": independent, "phrases": phrases}
 
 
 def filled(text: str, found: list, language: str) -> str:

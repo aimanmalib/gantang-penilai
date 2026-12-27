@@ -52,7 +52,7 @@ def test_the_time_of_the_last_change_is_shown_in_both_languages():
 
 def test_both_languages_have_every_word():
     for name, words in readme.WORDS.items():
-        if name not in ("note", "mistakes"):
+        if name not in ("note", "mistakes", "phrases"):
             assert set(words) == {"en", "ms"}, name
     assert set(readme.WORDS["states"]["en"]) == set(readme.WORDS["states"]["ms"])
 
