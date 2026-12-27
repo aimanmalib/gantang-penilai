@@ -101,7 +101,7 @@ A family where the foundation already reaches 0.95 is skipped. These pairs are e
 
 - `registerWasm(bytes32 hash, string url, string FAMILY, address fee, string runnableUrl)` on the family name, never on `<FAMILY>_GENERAL`.
 - Dry run first, intent record on disk before sending, one sender at a time.
-- Two per window, windows at least 3 hours apart. Send the second one only after the node has finished checking the first endpoint, or after 30 minutes: one batch of 30 long texts takes about 14 minutes on 2 CPUs, and both share one queue.
+- Two per window, windows at least 3 hours apart. Send the second one only after the node has finished checking the first endpoint, or after 30 minutes: both share one queue.
 - The node first asks the runnable URL for 30 texts (15 public pairs) and needs 70 % in the right order. Then it downloads the package,
   repeats the scores bit for bit, and runs 30 hidden pairs against the opponent. The adapter must win at least 2 more.
 
@@ -146,7 +146,8 @@ One process loads the foundation once and serves every adapter:
   A slug may have several versions: the one named by `adapter_hash` answers, or else the newest. A registered version keeps working after the next one arrives.
 - A text that cannot be scored (no tokens, a token outside the vocabulary) gets `{"error": ...}` in its own place. A fault of the server is a 503 for the whole
   batch, because the node counts an item error against the adapter.
-- 400 without a `batch` array, at most 100 items and 1 MiB. Requests wait in one queue. A full queue answers 503, never a partial result.
+- 400 without a `batch` array, at most 100 items and 1 MiB. Requests wait in one queue, and the addresses in it take turns. A full queue answers 503, never a partial result.
+- Finished scores are remembered by package and tokens. A batch that is sent again pays only for the texts that were not finished; one that is known in full is answered at once.
 - `GET /adapter/<slug>-v<n>.safetensors`: immutable bytes. A new version is a new name.
 - `GET /skor/healthz`: foundation hash, the list of loaded adapters, the reason for each refused file, and the queue.
 - Packages are read from one folder, checked every few seconds. A file is refused when its name is not `<slug>-v<n>.safetensors`, when the package was built for another
@@ -161,9 +162,10 @@ One process loads the foundation once and serves every adapter:
     bash deploy/terbit.sh <package>            put one package on the running server; ends when the public address shows it
 
 - `deploy/deploy.conf` holds the settings; `state/deploy/host.conf` changes them for one machine. A release waits for running batches first, and a failed one goes back by itself.
-- One address may have two batches in the queue of four, and send 30 a minute (`deploy/traefik.yaml`). More gets a 429, which the node takes as "try again" (limits of this: decision D24).
+- The queue holds 20 batches, 15 of them for one address (`config/pelayan.json`); more gets a 503. The proxy lets one address send 30 a minute (`deploy/traefik.yaml`); more gets a 429. The node takes both as "try again" (decision D31).
 - `foundation-only` is a package whose LoRA is zero: the foundation itself, for comparison. It is never registered.
-- `python3 ukur/skor_sama.py live <https://host>` checks a running server, `long <endpoint> 30` times the longest batch the node sends.
+- `python3 ukur/skor_sama.py live <https://host>` checks a running server, `burst 30 <endpoint>...` sends the longest batch of the node to
+  every endpoint named, all at the same moment.
 
 No redirect, no HTML in front of it, and no proxy that cuts requests at 100 seconds: a batch takes minutes.
 

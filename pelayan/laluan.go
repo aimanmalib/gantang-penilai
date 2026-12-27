@@ -18,7 +18,12 @@ type server struct {
 	f     *wasmrt.Foundation
 	store *store
 	queue *queue
+	known *memory
 	s     settings
+}
+
+func newServer(f *wasmrt.Foundation, packages string, s settings) *server {
+	return &server{f: f, store: newStore(f, packages, s.Class), queue: newQueue(s.WaitingMax, s.CallerMax), known: newMemory(s.ScoresKept), s: s}
 }
 
 type batchRequest struct {
@@ -92,31 +97,42 @@ func (v *server) score(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	a := v.store.pick(slug, req.AdapterHash)
+	j := newJob(a.rt, v.known, req.Batch)
+	if len(j.recall()) > 0 && !v.scoreInTurn(w, r, a, j) {
+		return
+	}
+	id := a.rt.Identity()
+	reply := batchReply{Results: j.results, FoundationHash: id.FoundationHash, AdapterHash: id.AdapterHash, TokenizerHash: id.TokenizerHash}
+	if req.InputRoot != "" {
+		reply.InputRoot = remote.BatchInputRoot(j.tokens)
+	}
+	writeJSON(w, http.StatusOK, reply)
+}
+
+// scoreInTurn waits for a turn and scores what is still missing then. When it returns false, the
+// request is over: it was answered with an error, or the caller has left.
+func (v *server) scoreInTurn(w http.ResponseWriter, r *http.Request, a *adapter, j *job) bool {
 	came := time.Now()
-	if err := v.queue.enter(r.Context()); err != nil {
+	if err := v.queue.enter(r.Context(), callerOf(r)); err != nil {
 		if errors.Is(err, errFull) {
 			w.Header().Set("Retry-After", "60")
 			fail(w, http.StatusServiceUnavailable, "%v", err)
 		}
-		return // otherwise the caller left while waiting
+		return false
 	}
 	defer v.queue.leave()
-	start := time.Now()
-	results, tokens, err := scoreBatch(r.Context(), a.rt, req.Batch, v.s.Lanes)
+	start, missing := time.Now(), j.recall()
+	err := j.score(r.Context(), missing, v.s.Lanes)
+	took := time.Since(start).Round(time.Millisecond)
 	if err != nil {
-		log.Printf("%s: batch of %d stopped after %s: %v", a.file, len(req.Batch), time.Since(start).Round(time.Millisecond), err)
+		log.Printf("%s: batch of %d stopped after %s: %v", a.file, len(j.results), took, err)
 		if r.Context().Err() == nil {
 			fail(w, http.StatusServiceUnavailable, "scoring stopped, try again later")
 		}
-		return
+		return false
 	}
-	id := a.rt.Identity()
-	reply := batchReply{Results: results, FoundationHash: id.FoundationHash, AdapterHash: id.AdapterHash, TokenizerHash: id.TokenizerHash}
-	if req.InputRoot != "" {
-		reply.InputRoot = remote.BatchInputRoot(tokens)
-	}
-	log.Printf("%s: batch of %d waited %s, scored in %s", a.file, len(req.Batch), start.Sub(came).Round(time.Millisecond), time.Since(start).Round(time.Millisecond))
-	writeJSON(w, http.StatusOK, reply)
+	log.Printf("%s: batch of %d waited %s, scored %d in %s", a.file, len(j.results), start.Sub(came).Round(time.Millisecond), len(missing), took)
+	return true
 }
 
 func (v *server) download(w http.ResponseWriter, r *http.Request) {
@@ -145,8 +161,9 @@ func (v *server) health(w http.ResponseWriter, _ *http.Request) {
 	for i, a := range all {
 		adapters[i] = healthAdapter{a.rt.Adapter().Header.Intent, a.version, "/skor/" + a.slug, "/adapter/" + a.file, "0x" + a.hash()}
 	}
+	batches, callers := v.queue.length()
 	writeJSON(w, http.StatusOK, map[string]any{
 		"foundation_hash": v.f.Hash(), "engine_hash": v.f.EngineHash(), "tokenizer_hash": v.f.TokenizerHash(),
-		"adapters": adapters, "refused": refused, "queue": v.queue.length(), "queue_max": v.s.WaitingMax + 1,
+		"adapters": adapters, "refused": refused, "queue": batches, "queue_callers": callers, "queue_max": v.s.WaitingMax + 1,
 	})
 }

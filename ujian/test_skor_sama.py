@@ -4,6 +4,7 @@ import importlib.util
 import json
 import pathlib
 import struct
+import urllib.error
 
 import pytest
 
@@ -57,6 +58,19 @@ def test_a_running_server_is_judged_by_its_scores(health, bits, said):
 
 def test_a_server_that_does_not_answer_is_a_fault():
     assert "127.0.0.1:9" in skor_sama.live("http://127.0.0.1:9")[0]
+
+
+def test_a_burst_reports_every_endpoint_even_when_one_refuses():
+    def ask_one(url, lengths):
+        if url == "full":
+            raise urllib.error.HTTPError(url, 429, "", {}, None)
+        return {"bits": [1] * (len(lengths) - (url == "short"))}
+
+    results = skor_sama.burst(3, ["good", "full", "short"], ask_one)
+    assert [r["status"] for r in results] == [200, 429, 200]
+    wrong = skor_sama.unanswered(3, results)
+    assert len(wrong) == 2 and wrong[0].startswith("full: 429") and wrong[1].startswith("short")
+    assert skor_sama.unanswered(3, [results[0] | {"seconds": 1800.0}])
 
 
 def test_the_test_adapter_is_a_whole_package():

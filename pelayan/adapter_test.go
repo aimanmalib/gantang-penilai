@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -197,7 +198,7 @@ func TestSettings(t *testing.T) {
 	}
 	for name, change := range map[string][2]string{
 		"unknown field": {`"lanes"`, `"lane":1,"lanes"`},
-		"zero":          {`"waiting_max":3`, `"waiting_max":0`},
+		"zero":          {fmt.Sprintf(`"caller_max":%d`, good.CallerMax), `"caller_max":0`},
 		"no class":      {`"class":"judgment"`, `"class":""`},
 	} {
 		changed := strings.Replace(string(raw), change[0], change[1], 1)

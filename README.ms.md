@@ -79,7 +79,7 @@ Keadaan seperti yang dilaporkan nod; perubahan terakhir pada 26 Disember 2026, 0
 
 ```sh
 bash scripts/gate.sh        # lebih 700 ujian Python dan pemeriksa gaya kod; tanpa model, tanpa GPU
-bash scripts/gate-go.sh     # 17 ujian Go untuk pelayan; Linux sahaja
+bash scripts/gate-go.sh     # 24 ujian Go untuk pelayan; Linux sahaja
 ```
 
 Kedua-duanya berjalan pada setiap tolakan kod. Satu ujian gagal jika angka di halaman ini berbeza daripada rekod.

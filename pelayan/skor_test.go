@@ -106,7 +106,7 @@ func TestBadRequestsAreRefused(t *testing.T) {
 	if status, _, _, _ := post(r.url+"/skor/unknown", items(1)); status != http.StatusNotFound {
 		t.Errorf("unknown adapter: status %d", status)
 	}
-	if n := r.queue.length(); n != 0 {
+	if n, _ := r.queue.length(); n != 0 {
 		t.Errorf("%d places are still taken", n)
 	}
 }
@@ -157,12 +157,12 @@ func TestAFullQueueAnswers503(t *testing.T) {
 	r := newRig(t, testSettings()) // one runs, two wait
 	r.add(t, "tiny-judgment-v1.safetensors", fixture(t, "tiny_judgment.safetensors"))
 	url, body := r.url+"/skor/tiny-judgment", batchBody(t, [][]int64{{1, 5, 2}}, nil)
-	if err := r.queue.enter(context.Background()); err != nil {
+	if err := r.queue.enter(context.Background(), "test"); err != nil {
 		t.Fatal(err)
 	}
 	waiting := make(chan int, 1)
 	go func() { status, _, _, _ := post(url, body); waiting <- status }()
-	waitFor(t, "the first request to queue", func() bool { return r.queue.length() == 2 })
+	waitFor(t, "the first request to queue", func() bool { return r.places() == 2 })
 	ctx, leave := context.WithCancel(context.Background())
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, strings.NewReader(body))
 	if err != nil {
@@ -176,7 +176,7 @@ func TestAFullQueueAnswers503(t *testing.T) {
 		}
 		gone <- err
 	}()
-	waitFor(t, "the queue to fill", func() bool { return r.queue.length() == 3 })
+	waitFor(t, "the queue to fill", func() bool { return r.places() == 3 })
 	if status, h, _, err := post(url, body); err != nil || status != http.StatusServiceUnavailable || h.Get("Retry-After") == "" {
 		t.Errorf("full queue: status %d, headers %v, error %v", status, h, err)
 	}
@@ -184,12 +184,12 @@ func TestAFullQueueAnswers503(t *testing.T) {
 	if err := <-gone; err == nil {
 		t.Error("the cancelled request got a reply")
 	}
-	waitFor(t, "the place to be given back", func() bool { return r.queue.length() == 2 })
+	waitFor(t, "the place to be given back", func() bool { return r.places() == 2 })
 	r.queue.leave()
 	if status := <-waiting; status != http.StatusOK {
 		t.Errorf("the waiting request: status %d", status)
 	}
-	waitFor(t, "an empty queue", func() bool { return r.queue.length() == 0 })
+	waitFor(t, "an empty queue", func() bool { return r.places() == 0 })
 }
 
 // A batch takes minutes, sending it seconds: the time limit must end with the body.
@@ -198,7 +198,7 @@ func TestTheTimeLimitIsForTheBodyOnly(t *testing.T) {
 	s.BodySeconds = 1
 	r := newRig(t, s)
 	r.add(t, "tiny-judgment-v1.safetensors", fixture(t, "tiny_judgment.safetensors"))
-	if err := r.queue.enter(context.Background()); err != nil {
+	if err := r.queue.enter(context.Background(), "test"); err != nil {
 		t.Fatal(err)
 	}
 	go func() { time.Sleep(2 * time.Second); r.queue.leave() }()

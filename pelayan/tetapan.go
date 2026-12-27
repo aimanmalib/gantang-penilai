@@ -23,6 +23,8 @@ type settings struct {
 	ResidentAdaptersMax int   `json:"resident_adapters_max"`
 	ScoreTimeoutSeconds int   `json:"score_timeout_seconds"`
 	WaitingMax          int   `json:"waiting_max"`
+	CallerMax           int   `json:"caller_max"`  // batches of one address in the queue
+	ScoresKept          int   `json:"scores_kept"` // finished scores that are remembered
 	BodyBytesMax        int64 `json:"body_bytes_max"`
 	BodySeconds         int   `json:"body_seconds"`
 	ScanSeconds         int   `json:"scan_seconds"`
@@ -45,7 +47,8 @@ func readSettings(path string) (settings, error) {
 	for name, n := range map[string]int64{
 		"lanes": int64(s.Lanes), "memory_mib": int64(s.MemoryMiB), "resident_adapters_max": int64(s.ResidentAdaptersMax),
 		"score_timeout_seconds": int64(s.ScoreTimeoutSeconds), "waiting_max": int64(s.WaitingMax), "body_bytes_max": s.BodyBytesMax,
-		"body_seconds": int64(s.BodySeconds), "scan_seconds": int64(s.ScanSeconds), "stop_seconds": int64(s.StopSeconds),
+		"caller_max": int64(s.CallerMax), "scores_kept": int64(s.ScoresKept), "body_seconds": int64(s.BodySeconds),
+		"scan_seconds": int64(s.ScanSeconds), "stop_seconds": int64(s.StopSeconds),
 	} {
 		if n < 1 {
 			return s, fmt.Errorf("%s: %s must be at least 1", path, name)

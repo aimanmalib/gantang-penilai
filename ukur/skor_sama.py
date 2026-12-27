@@ -3,7 +3,8 @@
   python3 skor_sama.py ask <out.json> <name>=<url> [<name>=<url> ...]      all endpoints are asked at the same time
   python3 skor_sama.py same <a.json> <b.json> [...]                         exit 1 unless every score has the same bits
   python3 skor_sama.py live <https://host>                                  exit 1 unless the server scores two short texts, twice the same
-  python3 skor_sama.py long <endpoint> <texts>                              time of one batch of texts with 512 tokens
+  python3 skor_sama.py burst <texts> <endpoint> [<endpoint> ...]            one batch of 512-token texts to each endpoint at the same moment;
+                                                                            exit 1 unless every one is answered in full within the node's 30 minutes
 """
 from __future__ import annotations
 
@@ -12,26 +13,50 @@ import json
 import pathlib
 import sys
 import time
+import urllib.error
 import urllib.request
 
 LENGTHS = (24, 150, 512, 512)
+NODE_SECONDS = 1800
 
 
 def text(length: int, step: int) -> list[int]:
     return [1] + [(i * step) % 9000 + 300 for i in range(length - 2)] + [2]
 
 
-def fetch(url: str, body: dict | None = None, timeout: float = 1800) -> dict:
+def fetch(url: str, body: dict | None = None, timeout: float = NODE_SECONDS) -> dict:
     request = urllib.request.Request(url, body and json.dumps(body).encode(), {"Content-Type": "application/json", "User-Agent": "gantang/0.1"})
     with urllib.request.urlopen(request, timeout=timeout) as reply:
         return json.load(reply)
 
 
-def ask(url: str, lengths=LENGTHS, timeout: float = 1800) -> dict:
+def ask(url: str, lengths=LENGTHS, timeout: float = NODE_SECONDS) -> dict:
     batch = [{"tokens": text(n, 37 + i)} for i, n in enumerate(lengths)]
     start = time.monotonic()
     got = fetch(url, {"batch": batch, "adapter_hash": "ask"}, timeout)
     return {"bits": [r["score"] for r in got["results"]], "adapter_hash": got["adapter_hash"], "seconds": round(time.monotonic() - start, 1)}
+
+
+def burst(texts: int, urls: list[str], ask_one=ask) -> list[dict]:
+    """One batch for each endpoint, all sent at the same moment. A refusal is a result, not a crash."""
+    def one(url: str) -> dict:
+        start = time.monotonic()
+        try:
+            answer = ask_one(url, (512,) * texts)
+            got = {"status": 200, "scored": sum(isinstance(b, int) for b in answer["bits"]), "bits": answer["bits"]}
+        except urllib.error.HTTPError as e:
+            got = {"status": e.code}
+        except (OSError, ValueError, KeyError) as e:
+            got = {"status": type(e).__name__}
+        return {"url": url, **got, "seconds": round(time.monotonic() - start, 1)}
+
+    with concurrent.futures.ThreadPoolExecutor(len(urls)) as pool:
+        return list(pool.map(one, urls))
+
+
+def unanswered(texts: int, results: list[dict]) -> list[str]:
+    return [f"{r['url']}: {r['status']} after {r['seconds']} s" for r in results
+            if r["status"] != 200 or r["scored"] != texts or r["seconds"] >= NODE_SECONDS]
 
 
 def faults(health: dict, foundation: str, ask_one) -> list[str]:
@@ -81,6 +106,7 @@ if __name__ == "__main__":
         sys.exit("\n".join(wrong) or print("same bits"))
     elif what == "live":
         sys.exit("\n".join(live(rest[0])) or print("scores twice the same"))
-    elif what == "long":
-        answer = ask(rest[0], (512,) * int(rest[1]))
-        print(json.dumps({"texts": len(answer["bits"]), "scored": sum(isinstance(b, int) for b in answer["bits"]), "seconds": answer["seconds"]}))
+    elif what == "burst":
+        results = burst(int(rest[0]), rest[1:])
+        print(json.dumps(results))
+        sys.exit("\n".join(unanswered(int(rest[0]), results)) or None)

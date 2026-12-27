@@ -13,7 +13,7 @@ http:
       entryPoints: [https]
       rule: Host(`gantang.aimanmalib.com`) && (PathPrefix(`/skor/`) || PathPrefix(`/adapter/`)) && Method(`POST`)
       service: gantang-skor
-      middlewares: [gantang-skor-headers, gantang-skor-rate, gantang-skor-share, gantang-skor-retry]
+      middlewares: [gantang-skor-headers, gantang-skor-rate, gantang-skor-retry]
       tls:
         certResolver: letsencrypt
   middlewares:
@@ -23,13 +23,7 @@ http:
         contentTypeNosniff: true
         referrerPolicy: no-referrer
         frameDeny: true
-    # The server holds four batches and one address gets two of them. The proxy forgets the count whenever any of its routes changes,
-    # so this keeps careless callers out, not determined ones. The node takes a 429 as "try again".
-    gantang-skor-share:
-      inFlightReq:
-        amount: 2
-        sourceCriterion:
-          ipStrategy: {depth: 0}
+    # How many batches one address may have waiting is decided in the server (caller_max), which also lets the addresses take turns.
     gantang-skor-rate:
       rateLimit:
         average: 30

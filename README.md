@@ -122,7 +122,7 @@ Malay measure for rice.
 
 ```sh
 bash scripts/gate.sh        # more than 700 Python tests and the linter; no model, no GPU
-bash scripts/gate-go.sh     # 17 Go tests of the server with the race detector; Linux, fetches Go when it is missing
+bash scripts/gate-go.sh     # 24 Go tests of the server with the race detector; Linux, fetches Go when it is missing
 ```
 
 Both run on every push. One of the tests fails when a figure on this page differs from the records.

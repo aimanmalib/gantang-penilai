@@ -167,3 +167,19 @@ copied by hand after every decision of the node.
 
 `skrip/tanya.py` writes the text of the node itself, against the rule that only the kit's renderer is used, because the kit needs numpy and more. It is never used for training or for a gate. For a held-out
 pair it compares the scores of the live server with the ones made through the kit's renderer, and ends with an error above the engine tolerance. `tokenizers` stays below 1.0, which dropped the calls used here.
+
+## D31. The node is never turned away: a queue in turns, a memory for scores, three CPUs
+
+Replaces the limits of D8 (three batches waiting, two CPUs) and D24 (two batches for one address). The node waits up to 30 minutes for a batch, and our fourteen
+adapters are registered one after the other, so it may ask for several at once. Before this change, three batches of 30 texts with 512 tokens sent at the same moment from
+one address gave 531 seconds, 1,032 seconds and a 429.
+
+- **Queue.** 20 batches fit, 15 of them from one address: one for each adapter and one to spare. The cap in the proxy is gone. The addresses take turns, so a stranger with many
+  batches delays the node by one batch, not by all of them. The address is the last entry of `X-Forwarded-For`, which the proxy writes itself. Someone with many addresses still
+  gets more turns; that is accepted.
+- **Memory.** The bits of 50,000 finished scores are kept by package hash and tokens; the foundation is fixed while the server runs. A batch whose caller gave up keeps what was
+  finished, so the next try is shorter. A batch that is known in full needs no turn. A restart forgets everything.
+- **Three CPUs, three texts at once.** On two CPUs the third batch would end after about 26 minutes, too close to 30 on a shared machine. Four CPUs would leave that
+  machine too little room when all fourteen adapters are asked for in a row. The bits do not depend on the number of texts at once: 1, 2 and 4 gave the same as `adapterexec`.
+
+Way back: `caller_max`, `waiting_max`, `scores_kept` and `lanes` in `config/pelayan.json`, `cpus` in `deploy/compose.yml`, or `deploy.sh --undur`.

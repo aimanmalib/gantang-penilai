@@ -210,16 +210,19 @@ def test_a_wrong_name_is_not_published(host, name):
     assert list(host.adapters.iterdir()) == []
 
 
-def test_routes_leave_the_api_alone_and_share_the_queue():
+def test_routes_leave_the_api_alone_and_never_turn_the_node_away():
     http = yaml.safe_load((ROOT / "deploy" / "traefik.yaml").read_text())["http"]
     names = [*http["routers"], *http["middlewares"], *http["services"]]
     assert all(name.startswith("gantang-skor") for name in names)  # one name space for every file of the proxy
     assert all("PathPrefix(`/skor/`) || PathPrefix(`/adapter/`)" in r["rule"] for r in http["routers"].values())
     batch = http["routers"]["gantang-skor-batch"]
-    assert "Method(`POST`)" in batch["rule"] and "gantang-skor-share" in batch["middlewares"]
-    places = 1 + json.loads((ROOT / "config" / "pelayan.json").read_text())["waiting_max"]
-    share = http["middlewares"]["gantang-skor-share"]["inFlightReq"]
-    assert share["amount"] < places and "ipStrategy" in share["sourceCriterion"]
+    assert "Method(`POST`)" in batch["rule"]
+    # A cap here answers 429 to the node, which asks for all adapters from one address. The server keeps that count itself.
+    assert not any("inFlightReq" in m for m in http["middlewares"].values())
+    settings = json.loads((ROOT / "config" / "pelayan.json").read_text())
+    families = len(json.loads((ROOT / "config" / "latihan.json").read_text())["families"])
+    assert families < settings["caller_max"] < 1 + settings["waiting_max"]
+    assert http["middlewares"]["gantang-skor-rate"]["rateLimit"]["burst"] >= settings["caller_max"]
 
 
 def test_the_container_has_the_limits_the_memory_settings_need():

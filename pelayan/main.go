@@ -82,7 +82,7 @@ func run(ctx context.Context, s settings, trainingPath, model, packages string) 
 	}
 	defer f.Close(context.Background())
 	log.Printf("foundation %s loaded in %s", f.Hash(), time.Since(start).Round(time.Millisecond))
-	v := &server{f: f, store: newStore(f, packages, s.Class), queue: newQueue(s.WaitingMax), s: s}
+	v := newServer(f, packages, s)
 	if err := v.store.scan(ctx); err != nil {
 		return err
 	}

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"sync"
@@ -34,40 +35,75 @@ func readItem(raw json.RawMessage, vocabulary int) ([]int64, error) {
 	return item.Tokens, nil
 }
 
-// scoreBatch scores every item, `lanes` at a time, and returns results in order plus the tokens that
-// were read. A bad input gets an error in its own place. A fault of the server fails the whole batch:
-// the node treats an item error as the adapter's answer, and must not record our fault as one.
-func scoreBatch(ctx context.Context, rt *wasmrt.LoRARuntime, batch []json.RawMessage, lanes int) ([]result, [][]int64, error) {
+// job is one batch: what was read, and the answers found so far. A bad input has its error in its own place.
+type job struct {
+	rt      *wasmrt.LoRARuntime
+	known   *memory
+	results []result
+	tokens  [][]int64
+	keys    [][sha256.Size]byte
+}
+
+func newJob(rt *wasmrt.LoRARuntime, known *memory, batch []json.RawMessage) *job {
+	j := &job{rt: rt, known: known, results: make([]result, len(batch)), tokens: make([][]int64, len(batch)), keys: make([][sha256.Size]byte, len(batch))}
+	vocabulary, hash := rt.Foundation().Manifest().VocabSize, rt.Identity().AdapterHash
+	for i, raw := range batch {
+		ids, err := readItem(raw, vocabulary)
+		j.tokens[i] = ids
+		if err != nil {
+			j.results[i].Error = err.Error()
+			continue
+		}
+		j.keys[i] = memoryKey(hash, ids)
+	}
+	return j
+}
+
+// recall fills in the scores that are in memory and returns the items that still need one.
+func (j *job) recall() []int {
+	var missing []int
+	for i := range j.results {
+		if j.results[i].Score != nil || j.results[i].Error != "" {
+			continue
+		}
+		if bits, ok := j.known.get(j.keys[i]); ok {
+			j.results[i].Score = &bits
+		} else {
+			missing = append(missing, i)
+		}
+	}
+	return missing
+}
+
+// score scores the given items, `lanes` at a time. A fault of the server fails the whole batch: the
+// node treats an item error as the adapter's answer, and must not record our fault as one. Scores
+// that were finished before the fault stay in memory.
+func (j *job) score(ctx context.Context, items []int, lanes int) error {
 	ctx, stop := context.WithCancelCause(ctx)
 	defer stop(nil)
-	results := make([]result, len(batch))
-	tokens := make([][]int64, len(batch))
-	vocabulary := rt.Foundation().Manifest().VocabSize
 	next := make(chan int)
 	var wg sync.WaitGroup
 	for range lanes {
 		wg.Go(func() {
 			for i := range next {
-				s, err := rt.ScoreTokens(ctx, tokens[i])
+				if ctx.Err() != nil {
+					continue
+				}
+				s, err := j.rt.ScoreTokens(ctx, j.tokens[i])
 				if err != nil {
 					stop(fmt.Errorf("item %d: %w", i, err))
 					continue
 				}
 				bits := s.Bits()
-				results[i].Score = &bits
+				j.results[i].Score = &bits
+				j.known.put(j.keys[i], bits)
 			}
 		})
 	}
-	for i, raw := range batch {
-		ids, err := readItem(raw, vocabulary)
-		tokens[i] = ids
-		if err != nil {
-			results[i].Error = err.Error()
-			continue
-		}
+	for _, i := range items {
 		next <- i
 	}
 	close(next)
 	wg.Wait()
-	return results, tokens, context.Cause(ctx)
+	return context.Cause(ctx)
 }

@@ -63,7 +63,7 @@ func tinyModel(t *testing.T) (model, training string) {
 
 func testSettings() settings {
 	return settings{Listen: "127.0.0.1:0", Class: wasmrt.ClassJudgment, FoundationVersion: "tiny-v3", Lanes: 2, MemoryMiB: 256,
-		ResidentAdaptersMax: 4, ScoreTimeoutSeconds: 60, WaitingMax: 2, BodyBytesMax: 1 << 20, BodySeconds: 5, ScanSeconds: 1, StopSeconds: 2}
+		ResidentAdaptersMax: 4, ScoreTimeoutSeconds: 60, WaitingMax: 2, CallerMax: 20, ScoresKept: 1000, BodyBytesMax: 1 << 20, BodySeconds: 5, ScanSeconds: 1, StopSeconds: 2}
 }
 
 type rig struct {
@@ -96,7 +96,7 @@ func newRig(t *testing.T, s settings) *rig {
 		t.Fatalf("the small foundation did not load: %v", tiny.err)
 	}
 	dir := t.TempDir()
-	v := &server{f: tiny.f, store: newStore(tiny.f, dir, s.Class), queue: newQueue(s.WaitingMax), s: s}
+	v := newServer(tiny.f, dir, s)
 	srv := httptest.NewUnstartedServer(nil)
 	srv.Config = v.httpServer()
 	srv.Start()
@@ -124,6 +124,11 @@ func (r *rig) scan(t *testing.T) {
 	if err := r.store.scan(context.Background()); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func (r *rig) places() int {
+	n, _ := r.queue.length()
+	return n
 }
 
 func (r *rig) refused(name string) string {

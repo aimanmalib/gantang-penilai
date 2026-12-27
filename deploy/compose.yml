@@ -12,7 +12,7 @@ services:
       - ${ADAPTERS_DIR:?set by deploy.sh}:/data/adapters:ro
     labels:
       entri: 2027-telegraph-season-ii-hackathon-part-2
-    cpus: 2
+    cpus: 3
     mem_limit: 5g
     pids_limit: 256
     read_only: true
