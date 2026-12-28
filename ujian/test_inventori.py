@@ -4,7 +4,7 @@ import json
 import pytest
 from palsu import CONFIG, record
 
-from penilai import bebas, inventori
+from penilai import bebas, inventori, tetapan
 
 TEXTS = json.loads(inventori.TEXTS.read_text())
 WON = {"status": "active", "outcome": "won", "reason": "promoted at 28 of 30 pairs"}
@@ -52,3 +52,9 @@ def test_the_file(tmp_path):
     (tmp_path / "rekod" / "hotel-availability-v1.json").write_text(json.dumps(record(registration_id=2100, decision=WON)))
     assert inventori.write(tmp_path / "rekod", tmp_path / "inventori.json") == "1 active"
     assert [u["id"] for u in json.loads((tmp_path / "inventori.json").read_text())["units"]] == ["2100"]
+
+
+@pytest.mark.usefixtures("records_of_the_repository")
+def test_the_kept_file_is_what_the_records_and_the_texts_give(tmp_path):
+    inventori.write(tetapan.RECORDS, tmp_path / "inventori.json")
+    assert json.loads((tmp_path / "inventori.json").read_text()) == json.loads((tetapan.RECORDS.parent / "inventori.json").read_text())

@@ -95,7 +95,7 @@ on the family is the opponent (`--active` takes its scores); it may have another
 
 On 300 held-out pairs, compare the adapter with its opponent: the adapter that is active on the family, or the foundation when there is none.
 Draw 30 pairs 2,000 times (fixed seed). The share of draws where the adapter wins at least 2 more pairs than the opponent must be 0.7 or higher.
-A family where the foundation already reaches 0.95 is skipped. These pairs are easier than the hidden ones, and every record says so.
+A family where the foundation already reaches 0.95 is skipped. Over the node's rounds with our adapters, these pairs were easier for ours than the hidden ones, and harder for the foundation. Every record says so.
 
 ## Registration
 

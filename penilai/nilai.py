@@ -18,6 +18,8 @@ import struct
 from penilai import banding, model, pasangan, tetapan
 
 FOUNDATION = "foundation"
+PAIRS_NOTE = ("The held-out pairs come from our own generators. Over the node's rounds with our adapters, they were easier for ours than the hidden pairs, "
+              "and harder for the foundation.")
 
 
 def digest(rows: list) -> str:

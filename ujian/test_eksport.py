@@ -110,7 +110,7 @@ def test_a_passing_adapter_gets_a_package_and_a_complete_record(setup):
     assert (record["family"], record["version"], record["opponent"], record["verdict"]) == (FAMILY, 1, "foundation", "pass")
     assert record["url"].endswith(f"/adapter/{SLUG}-v1.safetensors") and record["keccak256"] == "0x12" and record["registration_id"] is None
     assert record["gate"]["pairs"] == 300 and record["gate"]["probability"] >= 0.7 and record["engine_check"]["texts"] == 30
-    assert record["training"]["shared_start"]["steps"] == 1500 and "easier" in record["note"]
+    assert record["training"]["shared_start"]["steps"] == 1500 and record["note"] == nilai.PAIRS_NOTE
     raw = (out / f"{SLUG}-v1.safetensors").read_bytes()
     assert record["sha256"] == hashlib.sha256(raw).hexdigest()
     header, data = eksport.read_package(raw)

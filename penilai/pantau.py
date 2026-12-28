@@ -72,7 +72,7 @@ def publish_records(journal: Journal, source, target) -> list[str]:
     """Records of adapters that were registered or refused here, with what the node said, for the repository."""
     sent, written = {s["name"]: s for s in journal.sends() if s["id"]}, []
     for path in sorted(source.glob("*.json")):
-        record, send = json.loads(path.read_text()), sent.get(path.stem)
+        record, send = json.loads(path.read_text()) | {"note": nilai.PAIRS_NOTE}, sent.get(path.stem)
         if send:
             said = journal.last_status(send["id"])
             record |= {"registration_id": send["id"], "transaction": send["tx"], "registered_at": send["at"],

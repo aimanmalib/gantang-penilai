@@ -194,3 +194,10 @@
 - The scoring server answered each of the node's fourteen batches of 30 texts in at most 3 minutes 23 seconds of scoring, and none was refused.
 - What went wrong: the foundation had 94.3 % of the hidden pairs in its nine rounds, against 82.3 % of ours. Our slips are harder than the real ones, so the local lead did not carry over, and in seven rounds
   the adapter was worse than its opponent. A test by the author of the training data could not show that.
+
+## 29 December 2026: easier for whom
+
+- The inventory, the adapter records and the limits in both READMEs said that our held-out pairs are easier than the hidden ones. That holds for our adapters only: over their thirteen hidden rounds they had 266 of 296 pairs
+  (89.9 %), against 99.6 % of ours. For the foundation it is the other way round: 94.3 % there, 82.3 % here. The texts now say both, and a test compares the claim with the records.
+- The entries of 25 and 26 December in this log use the old sentence. They stay as they were written.
+- `python -m penilai.pantau catat` writes the sentence into every record, so an older export cannot bring the old one back. No figure changed.

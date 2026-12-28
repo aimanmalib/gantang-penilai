@@ -5,7 +5,7 @@ import pathlib
 import pytest
 from palsu import World
 
-from penilai import pantau
+from penilai import nilai, pantau
 from penilai.lejar import Journal
 
 ROWS = json.loads((pathlib.Path(__file__).parent / "fikstur" / "nod" / "keputusan.json").read_text())
@@ -86,4 +86,5 @@ def test_records_for_the_repository(world, tmp_path):
     hotel, credit = (json.loads((target / f"{n}-v1.json").read_text()) for n in ("hotel-availability", "credit-score-verify"))
     assert hotel["registration_id"] == 2100 and hotel["decision"]["outcome"] == "won" and hotel["transaction"] == "0xt7"
     assert credit["registration_id"] is None and credit["decision"] is None
+    assert hotel["note"] == credit["note"] == nilai.PAIRS_NOTE  # also when an older export says something else
     assert pantau.publish_records(world.journal, world.desk.records, target) == []

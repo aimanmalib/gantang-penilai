@@ -27,7 +27,6 @@ from penilai import latih, model, nilai, pasangan, tetapan
 
 CLASS = "judgment"
 ORIGIN = "pairs computed by code; no language model, no row of an evaluation pool"
-EASIER = "The held-out pairs come from our own generators and are easier than the hidden pairs of the node."
 ENGINE = "127.0.0.1:18080"
 
 
@@ -143,7 +142,7 @@ def adapter_record(slug: str, version: int, built: dict, sheets: dict, run: dict
                  "data": ORIGIN, "shared_start": {"steps": shared["step"], "pairs": shared["identity"]["pairs"], "pairs_sha256": shared["identity"]["pairs_sha256"]}}
     return {
         "family": tetapan.family_name(config, slug), "version": version, "url": f"{config['registration']['public_url']}/adapter/{slug}-v{version}.safetensors",
-        **built, "opponent": active["judge"] if active else nilai.FOUNDATION, "gate": result["gate"], "verdict": verdict, "note": EASIER,
+        **built, "opponent": active["judge"] if active else nilai.FOUNDATION, "gate": result["gate"], "verdict": verdict, "note": nilai.PAIRS_NOTE,
         "engine_check": checked, "training": made_from | {k: v for k, v in run["identity"].items() if k not in ("slug", "steps")}, "registration_id": None, "decision": None}
 
 

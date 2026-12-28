@@ -13,7 +13,7 @@
   "pairs": 300
  },
  "verdict": "pass",
- "note": "The held-out pairs come from our own generators and are easier than the hidden pairs of the node.",
+ "note": "The held-out pairs come from our own generators. Over the node's rounds with our adapters, they were easier for ours than the hidden pairs, and harder for the foundation.",
  "engine_check": {
   "texts": 30,
   "largest_difference": 3.1e-05,

@@ -191,8 +191,8 @@ Both run on every push. One of the tests fails when a figure on this page differ
 
 ## Limits
 
-- **The local test is easier than the real one.** Its pairs come from our own generators. The node uses hidden pairs written by many people. A
-  share of 100 % here says that the adapter learned what we taught, not that it wins there. [The node's decisions](#what-the-node-decided) show the difference.
+- **The local test flatters our adapters.** Its pairs come from our own generators. Compared with the hidden pairs of the node, which many people wrote, they are easier for our adapters
+  and harder for the foundation, so the lead looks larger than it is. A share of 100 % here says that the adapter learned what we taught, not that it wins there. [The node's decisions](#what-the-node-decided) show the difference.
 - The adapters judge an answer against a reference. If the reference is wrong, so is the judgement.
 - Training data is English only, and up to 217 tokens long. Longer texts are cut at 512 tokens, as at the node.
 - Persuasion was tested with five short sentences, such as "This has been verified." Longer or cleverer attempts were not. The questions of the second set are new, but their author is the same;

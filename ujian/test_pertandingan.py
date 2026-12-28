@@ -4,7 +4,7 @@ import json
 import pytest
 from palsu import record
 
-from penilai import pantau, pertandingan
+from penilai import nilai, pantau, pertandingan, tetapan
 from skrip import readme
 
 FLOOR = "rejected: at its runnable URL the adapter ordered 10 of 15 public pairs correctly (66.7%), below the 70% floor"
@@ -79,3 +79,23 @@ def test_the_kept_rounds_agree_with_the_decisions_in_the_records():
     rounds = json.loads((pertandingan.nilai.tetapan.RECORDS.parent / "pertandingan.json").read_text())["registrations"]
     decided = {str(r["registration_id"]): r["decision"]["outcome"] for _, r in readme.ulang.records() if (r["decision"] or {}).get("outcome")}
     assert {number: entry["outcome"] for number, entry in rounds.items()} == decided
+
+
+@pytest.mark.usefixtures("records_of_the_repository")
+def test_what_is_said_about_the_difficulty_of_our_pairs_is_what_was_measured():
+    kept = tetapan.RECORDS.parent
+    rounds = json.loads((kept / "pertandingan.json").read_text())["registrations"]
+    gates = {str(r["registration_id"]): r["gate"] for _, r in readme.ulang.records()}
+    played = [(gates[number], entry["round"]) for number, entry in rounds.items() if entry["round"]]
+    against = [(gate, one) for gate, one in played if one["opponent"] == nilai.FOUNDATION]
+
+    def local(rows, key):
+        return sum(gate[key] for gate, _ in rows) / len(rows)
+
+    def hidden(rows, side=""):
+        return sum(one[f"{side}right"] for _, one in rows) / sum(one[f"{side}pairs"] for _, one in rows)
+
+    assert local(played, "accuracy") > hidden(played) and local(against, "base_accuracy") < hidden(against, "opponent_")
+    claim = "easier for ours than the hidden", "harder for the foundation"
+    texts = [u["baseline"] for u in json.loads((kept / "inventori.json").read_text())["units"]] + [r["note"] for _, r in readme.ulang.records()]
+    assert len(texts) == 2 * len(gates) and all(part in text for text in texts for part in claim)

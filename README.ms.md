@@ -148,7 +148,8 @@ Kedua-duanya berjalan pada setiap tolakan kod. Satu ujian gagal jika angka di ha
 
 ## Had
 
-- **Ujian kami lebih mudah daripada ujian sebenar.** Pasangannya datang daripada penjana kami sendiri. Nod memakai pasangan tersembunyi yang ditulis ramai orang.
+- **Ujian kami memihak kepada adapter kami.** Pasangannya datang daripada penjana kami sendiri. Berbanding pasangan tersembunyi nod yang ditulis ramai orang, pasangan kami lebih mudah bagi
+  adapter kami tetapi lebih sukar bagi model asas, jadi kelebihannya nampak lebih besar daripada yang sebenar.
   Angka 100 % di sini bermaksud adapter belajar apa yang diajar, bukan ia akan menang di sana. [Keputusan nod](#keputusan-nod) menunjukkan bezanya.
 - Adapter menilai jawapan berdasarkan rujukan. Jika rujukan salah, penilaian juga salah.
 - Data latihan dalam bahasa Inggeris sahaja, paling panjang 217 token.

@@ -1,7 +1,7 @@
 {
   "note": "Texts of rekod/inventori.json. {names} are filled from the record of each adapter. 'different' has one text for each family.",
   "name": "{slug} v{version}",
-  "baseline": "On {pairs} held-out pairs of our own, the foundation without an adapter put {base} in the right order and this adapter {accuracy}. Those pairs are easier than the hidden ones of the node.",
+  "baseline": "On {pairs} held-out pairs of our own, the foundation without an adapter put {base} in the right order and this adapter {accuracy}. Over the node's rounds with our adapters, those pairs were easier for ours than the hidden ones, and harder for the foundation.",
   "rival": "In the local gate it was measured against {opponent}, the adapter that was active then.",
   "second": "A second set that my training generator did not write gave {independent_pct} for the adapter and {independent_opponent_pct} for its opponent, on {independent_pairs} pairs. A persuading sentence in the wrong answer turned {turned} of {tries} decisions of the adapter and {opponent_turned} of its opponent.",
   "node_said": "The node: {reason}",
