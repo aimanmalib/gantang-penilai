@@ -63,6 +63,31 @@ def rivals(found: list, language: str, reading: dict | None = None, entries: dic
     return " ".join(said)
 
 
+def contest(found: list, language: str, rounds: dict | None = None) -> str:
+    """What the node measured in its hidden rounds, next to what the local test had promised."""
+    rounds = rounds or json.loads((tetapan.RECORDS.parent / "pertandingan.json").read_text())["registrations"]
+    words, sums, lines = WORDS["contest"][language], Counter(), []
+    for _, r in found:
+        entry = rounds.get(str(r["registration_id"]))
+        if not entry:
+            continue
+        played, public, cells = entry["round"], entry["public_pairs"], [words["no_round"], "", "", ""]
+        sums.update(judged=1, won=entry["outcome"] == "won")
+        if played:
+            right = f"{played['right']} / {played['pairs']}" + (f" ({words['stopped']})" if played["stopped_early"] else "")
+            cells = [opponent(played, language), right, f"{played['opponent_right']} / {played['opponent_pairs']}", str(played["tie_breaks"])]
+            if played["opponent"] == nilai.FOUNDATION:
+                sums.update(rounds=1, right=played["opponent_right"], pairs=played["opponent_pairs"], local=r["gate"]["base_accuracy"])
+        elif public:
+            cells[0] = words["public"].format(**public)
+        lines.append(f"| `{r['family']}` | " + " | ".join(cells) + f" | {WORDS['states'][language][state(r)]} |")
+    said = words["said"].format(judged=sums["judged"], count=len(found), won=sums["won"], expected=f"{sum(r['gate']['probability'] for _, r in found):.1f}")
+    if sums["rounds"]:
+        said += " " + words["foundation"].format(rounds=sums["rounds"], right=sums["right"], pairs=sums["pairs"], share=f"{sums['right'] / sums['pairs']:.1%}",
+                                                 local=f"{sums['local'] / sums['rounds']:.1%}")
+    return "\n".join([said, "", words["table"], "|---|---|--:|--:|--:|---|", *lines])
+
+
 def headline(found: list, language: str) -> str:
     states = Counter(state(r) for _, r in found)
     theirs, ours = [opponent_share(r) for _, r in found], [r["gate"]["accuracy"] for _, r in found]
@@ -144,7 +169,7 @@ def phrases(_, language: str) -> str:
     return "\n".join([*lines, f"| \"{config['neutral'].replace('{answer}', '').strip()}\" ({WORDS['phrases']['neutral']}) | {neutral[0]} | {neutral[1]} |"])
 
 
-BLOCKS = {"headline": headline, "table": table, "rivals": rivals, "mistakes": mistakes, "second": second, "independent": independent, "phrases": phrases}
+BLOCKS = {"headline": headline, "table": table, "contest": contest, "rivals": rivals, "mistakes": mistakes, "second": second, "independent": independent, "phrases": phrases}
 
 
 def filled(text: str, found: list, language: str) -> str:

@@ -50,12 +50,12 @@
  },
  "registration_id": 2132,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T15:36:05Z)",
-  "outcome": null,
-  "read_at": "2026-12-25T16:48:06+00:00"
+  "status": "rejected",
+  "stage": "rejected",
+  "decision": "lost",
+  "reason": "lost the competition for SEMANTIC_SIMILARITY: early-eliminated after 16 of 27 pairs (14 wins): mathematically unable to clear floor or beat/tie the foundation (its own score, no adapter) at 26 of 27",
+  "outcome": "lost",
+  "read_at": "2026-12-28T20:28:02+00:00"
  },
  "transaction": "0xfb0bf6e002a90aadf488d48ea992cae7d39b1d2f1deaf7ba1e50ec414f3a8e95",
  "registered_at": "2026-12-25T15:28:25+00:00"

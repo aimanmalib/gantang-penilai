@@ -185,3 +185,12 @@
 - The decisions about 1905 and 1965 say that a level round goes to a tie-break on other pairs. Both won theirs by one pair. 2004 led by one pair in the main round and was refused.
 - The READMEs, `docs/EVALUATION.md` and `docs/ADAPTER-CONTRACT.md` named only the lead of 2. They now say both, and that our chance figure counts the main round only. No figure and no gate changed.
 - Read again at 00:07 UTC: all fourteen registrations are pending and wait for the node's next seed epoch.
+
+## 28 December 2026: the node has decided about all fourteen
+
+- Active: `CREDIT_SCORE_VERIFY` (2112, after two tie-break rounds), `CLOUD_RESOURCE_USAGE` (2120, 26 against 24 of 29), `FRAUD_DETECTION` (2124, 26 against 23 of 28, replacing 1905) and
+  `TASK_COMPLETION` (2133, 28 against 27 of 28).
+- Lost: the other ten. `HOTEL_AVAILABILITY` had 10 of 15 public pairs and needed 70 %. Seven rounds were stopped early. `AGENT_TASK` and `CARRIER_SERVICEABILITY` were level in the main round and did not win the tie-break.
+- The scoring server answered each of the node's fourteen batches of 30 texts in at most 3 minutes 23 seconds of scoring, and none was refused.
+- What went wrong: the foundation had 94.3 % of the hidden pairs in its nine rounds, against 82.3 % of ours. Our slips are harder than the real ones, so the local lead did not carry over, and in seven rounds
+  the adapter was worse than its opponent. A test by the author of the training data could not show that.

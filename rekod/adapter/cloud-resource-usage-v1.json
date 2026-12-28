@@ -50,12 +50,12 @@
  },
  "registration_id": 2120,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T08:27:17Z)",
-  "outcome": null,
-  "read_at": "2026-12-25T09:08:03+00:00"
+  "status": "active",
+  "stage": "canonical",
+  "decision": "first_canonical",
+  "reason": "promoted: first Canonical for CLOUD_RESOURCE_USAGE at 26 of 29 pairs, beating the foundation (its own score, no adapter) at 24 of 29 (margin 2 pairs, corpus 90d19f987e44)",
+  "outcome": "won",
+  "read_at": "2026-12-28T19:38:02+00:00"
  },
  "transaction": "0x3c3c85592355b8dd795f331de3fe2930d12a5167d876cfb97a8bf28d9c1f4d77",
  "registered_at": "2026-12-25T08:18:25+00:00"

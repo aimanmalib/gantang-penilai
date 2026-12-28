@@ -50,12 +50,12 @@
  },
  "registration_id": 2139,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-26T01:12:05Z)",
-  "outcome": null,
-  "read_at": "2026-12-26T01:18:06+00:00"
+  "status": "rejected",
+  "stage": "rejected",
+  "decision": "lost",
+  "reason": "lost the competition for AGENT_TASK: tied the foundation (its own score, no adapter) on the main sample, then lost tie-break round 1 at 27 of 28 vs 28 of 28",
+  "outcome": "lost",
+  "read_at": "2026-12-28T20:58:04+00:00"
  },
  "transaction": "0x23bb80a9e87a1639a7ab679f95f45d2dea89a24ea7b9f747927821d9ab8489f1",
  "registered_at": "2026-12-26T00:59:25+00:00"

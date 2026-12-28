@@ -1,20 +1,20 @@
 {
  "note": "The adapter that the node lists as active on each family; null: none. Written by python -m penilai.pantau catat.",
- "read_at": "2026-12-27T23:30:37+00:00",
+ "read_at": "2026-12-28T21:39:22+00:00",
  "families": {
   "HOTEL_AVAILABILITY": null,
-  "CREDIT_SCORE_VERIFY": null,
-  "CLOUD_RESOURCE_USAGE": null,
+  "CREDIT_SCORE_VERIFY": 2112,
+  "CLOUD_RESOURCE_USAGE": 2120,
   "FLIGHT_AVAILABILITY": 1965,
   "TRAVEL_TRANSIT_LOCK": null,
-  "FRAUD_DETECTION": 1905,
+  "FRAUD_DETECTION": 2124,
   "SEMANTIC_SIMILARITY": null,
-  "TASK_COMPLETION": null,
+  "TASK_COMPLETION": 2133,
   "AGENT_TASK": null,
   "PORT_SCAN_AUDIT": null,
   "CARRIER_SERVICEABILITY": null,
   "SHIP_RATE_ETA": null,
-  "COMMERCE_PURCHASE_VERIFY": null,
+  "COMMERCE_PURCHASE_VERIFY": 2104,
   "SOCIAL_BOT_DETECTION": 1021
  }
 }

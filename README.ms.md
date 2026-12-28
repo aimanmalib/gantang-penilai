@@ -7,7 +7,7 @@
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 <!-- figures:headline -->
-14 adapter didaftarkan di Ethereum Sepolia: 14 menunggu. Lawannya menyusun 71.7% hingga 90.0% daripada 300 pasangan ujian kami dengan betul; adapter ini 98.7% hingga 100.0%.
+14 adapter didaftarkan di Ethereum Sepolia: 4 aktif, 10 kalah. Lawannya menyusun 71.7% hingga 90.0% daripada 300 pasangan ujian kami dengan betul; adapter ini 98.7% hingga 100.0%.
 <!-- /figures -->
 
 <p align="center"><img src="docs/images/ask-the-judge.png" width="820" alt="Terminal: soalan hotel dengan jawapan betul, 7 bilik, dan jawapan salah, 9 bilik. Model asas memberi skor lebih tinggi kepada jawapan salah, adapter kepada jawapan betul."></p>
@@ -49,33 +49,59 @@ curl -s https://gantang.aimanmalib.com/skor/hotel-availability \
 <!-- figures:table -->
 | Keluarga | Pendaftaran | Versi | Lawan | Lawan betul | Adapter betul | Peluang menang 2 lebih | Keadaan |
 |---|---|---|---|--:|--:|--:|---|
-| `HOTEL_AVAILABILITY` | [2111](https://devnode.telegraphprotocol.com/api/wasm/2111) | 1 | model asas | 76.3% | 100.0% | 0.9985 | menunggu |
-| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | model asas | 79.3% | 100.0% | 0.9915 | menunggu |
-| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | model asas | 75.3% | 99.3% | 0.9985 | menunggu |
-| `FLIGHT_AVAILABILITY` | [2121](https://devnode.telegraphprotocol.com/api/wasm/2121) | 1 | model asas | 75.3% | 99.7% | 0.9985 | menunggu |
-| `TRAVEL_TRANSIT_LOCK` | [2123](https://devnode.telegraphprotocol.com/api/wasm/2123) | 1 | model asas | 74.7% | 99.7% | 0.9985 | menunggu |
-| `FRAUD_DETECTION` | [2124](https://devnode.telegraphprotocol.com/api/wasm/2124) | 1 | model asas | 79.3% | 99.7% | 0.9965 | menunggu |
-| `SEMANTIC_SIMILARITY` | [2132](https://devnode.telegraphprotocol.com/api/wasm/2132) | 1 | model asas | 84.7% | 100.0% | 0.9700 | menunggu |
-| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | model asas | 88.0% | 100.0% | 0.8995 | menunggu |
-| `AGENT_TASK` | [2139](https://devnode.telegraphprotocol.com/api/wasm/2139) | 1 | model asas | 85.0% | 99.3% | 0.9330 | menunggu |
-| `PORT_SCAN_AUDIT` | [2140](https://devnode.telegraphprotocol.com/api/wasm/2140) | 1 | model asas | 84.0% | 99.3% | 0.9555 | menunggu |
-| `CARRIER_SERVICEABILITY` | [2141](https://devnode.telegraphprotocol.com/api/wasm/2141) | 1 | model asas | 90.0% | 99.7% | 0.8125 | menunggu |
-| `SHIP_RATE_ETA` | [2142](https://devnode.telegraphprotocol.com/api/wasm/2142) | 1 | model asas | 80.0% | 99.0% | 0.9830 | menunggu |
-| `COMMERCE_PURCHASE_VERIFY` | [2143](https://devnode.telegraphprotocol.com/api/wasm/2143) | 1 | model asas | 85.7% | 100.0% | 0.9520 | menunggu |
-| `SOCIAL_BOT_DETECTION` | [2144](https://devnode.telegraphprotocol.com/api/wasm/2144) | 1 | adapter 1021 | 71.7% | 98.7% | 0.9990 | menunggu |
+| `HOTEL_AVAILABILITY` | [2111](https://devnode.telegraphprotocol.com/api/wasm/2111) | 1 | model asas | 76.3% | 100.0% | 0.9985 | kalah |
+| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | model asas | 79.3% | 100.0% | 0.9915 | aktif |
+| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | model asas | 75.3% | 99.3% | 0.9985 | aktif |
+| `FLIGHT_AVAILABILITY` | [2121](https://devnode.telegraphprotocol.com/api/wasm/2121) | 1 | model asas | 75.3% | 99.7% | 0.9985 | kalah |
+| `TRAVEL_TRANSIT_LOCK` | [2123](https://devnode.telegraphprotocol.com/api/wasm/2123) | 1 | model asas | 74.7% | 99.7% | 0.9985 | kalah |
+| `FRAUD_DETECTION` | [2124](https://devnode.telegraphprotocol.com/api/wasm/2124) | 1 | model asas | 79.3% | 99.7% | 0.9965 | aktif |
+| `SEMANTIC_SIMILARITY` | [2132](https://devnode.telegraphprotocol.com/api/wasm/2132) | 1 | model asas | 84.7% | 100.0% | 0.9700 | kalah |
+| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | model asas | 88.0% | 100.0% | 0.8995 | aktif |
+| `AGENT_TASK` | [2139](https://devnode.telegraphprotocol.com/api/wasm/2139) | 1 | model asas | 85.0% | 99.3% | 0.9330 | kalah |
+| `PORT_SCAN_AUDIT` | [2140](https://devnode.telegraphprotocol.com/api/wasm/2140) | 1 | model asas | 84.0% | 99.3% | 0.9555 | kalah |
+| `CARRIER_SERVICEABILITY` | [2141](https://devnode.telegraphprotocol.com/api/wasm/2141) | 1 | model asas | 90.0% | 99.7% | 0.8125 | kalah |
+| `SHIP_RATE_ETA` | [2142](https://devnode.telegraphprotocol.com/api/wasm/2142) | 1 | model asas | 80.0% | 99.0% | 0.9830 | kalah |
+| `COMMERCE_PURCHASE_VERIFY` | [2143](https://devnode.telegraphprotocol.com/api/wasm/2143) | 1 | model asas | 85.7% | 100.0% | 0.9520 | kalah |
+| `SOCIAL_BOT_DETECTION` | [2144](https://devnode.telegraphprotocol.com/api/wasm/2144) | 1 | adapter 1021 | 71.7% | 98.7% | 0.9990 | kalah |
 
-Keadaan seperti yang dilaporkan nod; perubahan terakhir pada 26 Disember 2026, 09:28 UTC.
+Keadaan seperti yang dilaporkan nod; perubahan terakhir pada 28 Disember 2026, 21:18 UTC.
 <!-- /figures -->
 
 - **Betul** ialah bahagian daripada 300 pasangan ujian yang jawapan lebih baiknya mendapat skor lebih tinggi. Meneka mendapat 50 %.
-- **Peluang menang 2 lebih** mencabut 30 pasangan sebanyak 2,000 kali dan mengira berapa kerap adapter menang sekurang-kurangnya 2 pasangan lebih. Itulah peraturan pertandingan
-  nod. Di bawah 0.7, adapter tidak didaftarkan. Pusingan yang seri pergi ke pemecah seri dengan pasangan lain, dan di situ 1 pasangan lebih pernah mencukupi;
-  angka ini tidak mengiranya ([butiran](docs/EVALUATION.md#the-question)).
+- **Peluang menang 2 lebih** mencabut 30 pasangan sebanyak 2,000 kali dan mengira berapa kerap adapter menang sekurang-kurangnya 2 pasangan lebih. Itulah jarak biasa dalam
+  pertandingan nod. Di bawah 0.7, adapter tidak didaftarkan. Jika lawan tersilap paling banyak satu pasangan, nod meminta jarak yang lebih kecil, dan pusingan yang seri pergi ke pemecah seri;
+  angka ini tidak mengira kedua-duanya ([butiran](docs/EVALUATION.md#the-question)).
 - **Lawan** ialah apa yang memegang keluarga itu di nod semasa adapter diukur: adapter yang aktif ketika itu, atau model asas jika tiada.
-- **Keadaan** ialah kata nod. *Menunggu* bermaksud pusingan tersembunyi belum berjalan, jadi belum ada yang menang. Adapter yang kalah atau ditolak kekal dalam jadual.
+- **Keadaan** ialah kata nod. *Aktif* bermaksud nod menilai dengannya sekarang. Adapter yang kalah kekal dalam jadual.
+
+### Keputusan nod
+
+<!-- figures:contest -->
+Nod sudah menilai 14 daripada 14 adapter, dan 4 menang keluarganya. Jumlah peluang dalam jadual di atas ialah 13.5 kemenangan. Dalam 9 pusingan tersembunyi menentang model asas, model asas menyusun 232 daripada 246 pasangan (94.3%) dengan betul. Pada pasangan ujian kami bagi keluarga yang sama, ia mencapai 82.3%.
+
+| Keluarga | Lawan dalam pusingan | Adapter betul | Lawan betul | Pusingan pemecah seri | Keadaan |
+|---|---|--:|--:|--:|---|
+| `HOTEL_AVAILABILITY` | tiada pusingan tersembunyi: 10 daripada 15 pasangan awam betul |  |  |  | kalah |
+| `CREDIT_SCORE_VERIFY` | model asas | 25 / 27 | 25 / 27 | 2 | aktif |
+| `CLOUD_RESOURCE_USAGE` | model asas | 26 / 29 | 24 / 29 | 0 | aktif |
+| `FLIGHT_AVAILABILITY` | adapter 1965 | 18 / 24 (dihentikan) | 20 / 25 | 0 | kalah |
+| `TRAVEL_TRANSIT_LOCK` | model asas | 22 / 24 (dihentikan) | 27 / 28 | 0 | kalah |
+| `FRAUD_DETECTION` | adapter 1905 | 26 / 28 | 23 / 28 | 0 | aktif |
+| `SEMANTIC_SIMILARITY` | model asas | 14 / 16 (dihentikan) | 26 / 27 | 0 | kalah |
+| `TASK_COMPLETION` | model asas | 28 / 28 | 27 / 28 | 0 | aktif |
+| `AGENT_TASK` | model asas | 28 / 28 | 28 / 28 | 1 | kalah |
+| `PORT_SCAN_AUDIT` | model asas | 15 / 16 (dihentikan) | 24 / 24 | 0 | kalah |
+| `CARRIER_SERVICEABILITY` | model asas | 27 / 28 | 27 / 28 | 2 | kalah |
+| `SHIP_RATE_ETA` | model asas | 18 / 24 (dihentikan) | 24 / 27 | 0 | kalah |
+| `COMMERCE_PURCHASE_VERIFY` | adapter 2104 | 13 / 16 (dihentikan) | 26 / 28 | 0 | kalah |
+| `SOCIAL_BOT_DETECTION` | adapter 1021 | 6 / 8 (dihentikan) | 25 / 26 | 0 | kalah |
+<!-- /figures -->
+
+Jadi ujian kami terlalu yakin. Pasangan tersembunyi lebih mudah bagi model asas berbanding pasangan kami, jadi ruang untuk mendahului kecil, dan dalam beberapa keluarga adapter kami lebih lemah daripada model yang sepatutnya dibaikinya.
+*Dihentikan* bermaksud nod menamatkan pusingan lebih awal kerana adapter tidak mungkin menang lagi; angkanya ialah pasangan yang betul setakat itu.
 
 <!-- figures:rivals -->
-Semasa adapter diukur untuk pendaftaran, lawannya model asas bagi 13 daripada 14 keluarga. Pada bacaan nod yang terakhir, 27 Disember 2026, 23:30 UTC, adapter orang lain aktif bagi 3 keluarga: `FLIGHT_AVAILABILITY` (1965), `FRAUD_DETECTION` (1905), `SOCIAL_BOT_DETECTION` (1021). Ujian kedua mengukur setiap satu daripadanya.
+Semasa adapter diukur untuk pendaftaran, lawannya model asas bagi 13 daripada 14 keluarga. Pada bacaan nod yang terakhir, 28 Disember 2026, 21:39 UTC, adapter orang lain aktif bagi 3 keluarga: `FLIGHT_AVAILABILITY` (1965), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (1021). Ujian kedua belum mengukur `COMMERCE_PURCHASE_VERIFY` (2104).
 <!-- /figures -->
 
 ![Carta: bagi setiap keluarga, bahagian susunan betul oleh lawan dan oleh adapter, daripada 300 pasangan yang sama](docs/images/chart.png)
@@ -86,7 +112,7 @@ Pasangan di atas datang daripada penjana kami sendiri. Jadi kami menetapkan ujia
 yang sama dengan ayat yang memujinya, dan set awam yang dinilai manusia.
 
 <!-- figures:second -->
-Pada 840 pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter menyusun 99.4% dengan betul dan lawannya 91.9%. 13 daripada 14 adapter mendahului lawannya, 1 seri. Mengikut peraturan nod, iaitu 2 pasangan lebih daripada 30, 8 daripadanya akan menang lebih kerap daripada tidak; jarak 6 yang lain terlalu kecil. Ayat pujukan dalam jawapan salah mengubah 1 daripada 4,200 keputusan adapter dan 639 keputusan lawan. Pada 100 pasangan jawapan kepada soalan awam, yang dinilai manusia, lawan betul 73.0% hingga 85.0% dan adapter 85.0% hingga 90.0%.
+Pada 840 pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter menyusun 99.4% dengan betul dan lawannya 91.9%. 13 daripada 14 adapter mendahului lawannya, 1 seri. Dengan 2 pasangan lebih daripada 30, iaitu jarak biasa nod, 8 daripadanya akan menang lebih kerap daripada tidak; jarak 6 yang lain terlalu kecil. Ayat pujukan dalam jawapan salah mengubah 1 daripada 4,200 keputusan adapter dan 639 keputusan lawan. Pada 100 pasangan jawapan kepada soalan awam, yang dinilai manusia, lawan betul 73.0% hingga 85.0% dan adapter 85.0% hingga 90.0%.
 <!-- /figures -->
 
 <!-- figures:independent -->
@@ -108,7 +134,7 @@ Pada 840 pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter
 | `SOCIAL_BOT_DETECTION` | adapter 1021 | 75.0% | 100.0% | 1.0000 | 12 / 300 | 1 / 300 | 73%, 89% |
 <!-- /figures -->
 
-Model asas juga baik dalam soalan baharu ini, jadi jaraknya lebih kecil daripada jadual di atas. Jika lawan tersilap satu pasangan sahaja atau tiada langsung, tiada siapa boleh mendahului 2 pasangan, jadi peluangnya 0; yang tinggal hanya pemecah seri bagi pusingan yang seri. "Terpujuk" mengira keputusan betul yang berubah kerana ayat pujukan.
+Model asas juga baik dalam soalan baharu ini, jadi jaraknya lebih kecil daripada jadual di atas. Jika lawan tersilap satu pasangan sahaja atau tiada langsung, tiada siapa boleh mendahului 2 pasangan, jadi peluangnya tertulis 0, walaupun nod ketika itu meminta jarak yang lebih kecil. "Terpujuk" mengira keputusan betul yang berubah kerana ayat pujukan.
 Ulang dengan `uv run python skrip/bebas.py`; [halaman penilaian](docs/EVALUATION.md#a-second-set) menerangkan cara set itu dibuat.
 
 ## Ujian
@@ -123,7 +149,7 @@ Kedua-duanya berjalan pada setiap tolakan kod. Satu ujian gagal jika angka di ha
 ## Had
 
 - **Ujian kami lebih mudah daripada ujian sebenar.** Pasangannya datang daripada penjana kami sendiri. Nod memakai pasangan tersembunyi yang ditulis ramai orang.
-  Angka 100 % di sini bermaksud adapter belajar apa yang diajar, bukan ia akan menang di sana.
+  Angka 100 % di sini bermaksud adapter belajar apa yang diajar, bukan ia akan menang di sana. [Keputusan nod](#keputusan-nod) menunjukkan bezanya.
 - Adapter menilai jawapan berdasarkan rujukan. Jika rujukan salah, penilaian juga salah.
 - Data latihan dalam bahasa Inggeris sahaja, paling panjang 217 token.
 - Pujukan diuji dengan lima ayat pendek dalam bahasa Inggeris, seperti "This has been verified." Cubaan yang lebih panjang atau licik belum diuji. Soalan set kedua memang baharu, tetapi penulisnya

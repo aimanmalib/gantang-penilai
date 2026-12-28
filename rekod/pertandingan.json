@@ -1,0 +1,210 @@
+{
+ "note": "What the node measured for each of our registrations. Written by python -m penilai.pantau catat.",
+ "read_at": "2026-12-28T21:39:27+00:00",
+ "registrations": {
+  "2111": {
+   "family": "HOTEL_AVAILABILITY",
+   "outcome": "lost",
+   "round": null,
+   "public_pairs": {
+    "right": 10,
+    "pairs": 15
+   }
+  },
+  "2112": {
+   "family": "CREDIT_SCORE_VERIFY",
+   "outcome": "won",
+   "round": {
+    "opponent": "foundation",
+    "right": 25,
+    "pairs": 27,
+    "opponent_right": 25,
+    "opponent_pairs": 27,
+    "lead_needed": 2,
+    "tie_breaks": 2,
+    "stopped_early": false
+   },
+   "public_pairs": null
+  },
+  "2120": {
+   "family": "CLOUD_RESOURCE_USAGE",
+   "outcome": "won",
+   "round": {
+    "opponent": "foundation",
+    "right": 26,
+    "pairs": 29,
+    "opponent_right": 24,
+    "opponent_pairs": 29,
+    "lead_needed": 2,
+    "tie_breaks": 0,
+    "stopped_early": false
+   },
+   "public_pairs": null
+  },
+  "2121": {
+   "family": "FLIGHT_AVAILABILITY",
+   "outcome": "lost",
+   "round": {
+    "opponent": "registration-1965",
+    "right": 18,
+    "pairs": 24,
+    "opponent_right": 20,
+    "opponent_pairs": 25,
+    "lead_needed": null,
+    "tie_breaks": 0,
+    "stopped_early": true
+   },
+   "public_pairs": null
+  },
+  "2123": {
+   "family": "TRAVEL_TRANSIT_LOCK",
+   "outcome": "lost",
+   "round": {
+    "opponent": "foundation",
+    "right": 22,
+    "pairs": 24,
+    "opponent_right": 27,
+    "opponent_pairs": 28,
+    "lead_needed": null,
+    "tie_breaks": 0,
+    "stopped_early": true
+   },
+   "public_pairs": null
+  },
+  "2124": {
+   "family": "FRAUD_DETECTION",
+   "outcome": "won",
+   "round": {
+    "opponent": "registration-1905",
+    "right": 26,
+    "pairs": 28,
+    "opponent_right": 23,
+    "opponent_pairs": 28,
+    "lead_needed": 2,
+    "tie_breaks": 0,
+    "stopped_early": false
+   },
+   "public_pairs": null
+  },
+  "2132": {
+   "family": "SEMANTIC_SIMILARITY",
+   "outcome": "lost",
+   "round": {
+    "opponent": "foundation",
+    "right": 14,
+    "pairs": 16,
+    "opponent_right": 26,
+    "opponent_pairs": 27,
+    "lead_needed": null,
+    "tie_breaks": 0,
+    "stopped_early": true
+   },
+   "public_pairs": null
+  },
+  "2133": {
+   "family": "TASK_COMPLETION",
+   "outcome": "won",
+   "round": {
+    "opponent": "foundation",
+    "right": 28,
+    "pairs": 28,
+    "opponent_right": 27,
+    "opponent_pairs": 28,
+    "lead_needed": 1,
+    "tie_breaks": 0,
+    "stopped_early": false
+   },
+   "public_pairs": null
+  },
+  "2139": {
+   "family": "AGENT_TASK",
+   "outcome": "lost",
+   "round": {
+    "opponent": "foundation",
+    "right": 28,
+    "pairs": 28,
+    "opponent_right": 28,
+    "opponent_pairs": 28,
+    "lead_needed": 0,
+    "tie_breaks": 1,
+    "stopped_early": false
+   },
+   "public_pairs": null
+  },
+  "2140": {
+   "family": "PORT_SCAN_AUDIT",
+   "outcome": "lost",
+   "round": {
+    "opponent": "foundation",
+    "right": 15,
+    "pairs": 16,
+    "opponent_right": 24,
+    "opponent_pairs": 24,
+    "lead_needed": null,
+    "tie_breaks": 0,
+    "stopped_early": true
+   },
+   "public_pairs": null
+  },
+  "2141": {
+   "family": "CARRIER_SERVICEABILITY",
+   "outcome": "lost",
+   "round": {
+    "opponent": "foundation",
+    "right": 27,
+    "pairs": 28,
+    "opponent_right": 27,
+    "opponent_pairs": 28,
+    "lead_needed": 1,
+    "tie_breaks": 2,
+    "stopped_early": false
+   },
+   "public_pairs": null
+  },
+  "2142": {
+   "family": "SHIP_RATE_ETA",
+   "outcome": "lost",
+   "round": {
+    "opponent": "foundation",
+    "right": 18,
+    "pairs": 24,
+    "opponent_right": 24,
+    "opponent_pairs": 27,
+    "lead_needed": null,
+    "tie_breaks": 0,
+    "stopped_early": true
+   },
+   "public_pairs": null
+  },
+  "2143": {
+   "family": "COMMERCE_PURCHASE_VERIFY",
+   "outcome": "lost",
+   "round": {
+    "opponent": "registration-2104",
+    "right": 13,
+    "pairs": 16,
+    "opponent_right": 26,
+    "opponent_pairs": 28,
+    "lead_needed": null,
+    "tie_breaks": 0,
+    "stopped_early": true
+   },
+   "public_pairs": null
+  },
+  "2144": {
+   "family": "SOCIAL_BOT_DETECTION",
+   "outcome": "lost",
+   "round": {
+    "opponent": "registration-1021",
+    "right": 6,
+    "pairs": 8,
+    "opponent_right": 25,
+    "opponent_pairs": 26,
+    "lead_needed": null,
+    "tie_breaks": 0,
+    "stopped_early": true
+   },
+   "public_pairs": null
+  }
+ }
+}

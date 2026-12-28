@@ -3,6 +3,7 @@
   python -m penilai.pantau            one round
   python -m penilai.pantau catat      copies the records with their registration ids and decisions to rekod/adapter/,
                                     and writes rekod/inventori.json from them; then asks which adapter is active on each family (rekod/juara.json)
+                                    and how the hidden rounds went (rekod/pertandingan.json)
 """
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ import json
 import re
 import sys
 
-from penilai import inventori, nilai, tetapan
+from penilai import inventori, nilai, pertandingan, tetapan
 from penilai.lejar import Journal
 from penilai.nod import CHAIN, Node
 from penilai.rantai import Refused
@@ -95,8 +96,11 @@ def main(argv: list[str]) -> int:
     if argv == ["catat"]:
         print("written:", ", ".join(publish_records(journal, STATE / "adapter", tetapan.RECORDS)) or "nothing new")
         print("inventory:", inventori.write(tetapan.RECORDS, tetapan.RECORDS.parent / "inventori.json") or "no registration")
-        found = champions(Node(json.loads(CHAIN.read_text())), [f["name"] for f in tetapan.load()["families"]])  # a refusal ends here and the old reading stays
+        node = Node(json.loads(CHAIN.read_text()))  # a refusal ends here and the old readings stay
+        found = champions(node, [f["name"] for f in tetapan.load()["families"]])
+        rounds = pertandingan.collect(node, [s["id"] for s in journal.sends() if s["id"]], lambda row: reading(row)["outcome"])
         nilai.write_json(tetapan.RECORDS.parent / "juara.json", found)
+        nilai.write_json(tetapan.RECORDS.parent / "pertandingan.json", rounds)
         print("active:", ", ".join(f"{name} {number}" for name, number in found["families"].items() if number) or "none")
     elif argv:
         print(__doc__, file=sys.stderr)

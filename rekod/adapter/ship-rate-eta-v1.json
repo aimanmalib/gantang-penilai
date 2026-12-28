@@ -50,12 +50,12 @@
  },
  "registration_id": 2142,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-26T05:08:55Z)",
-  "outcome": null,
-  "read_at": "2026-12-26T05:18:08+00:00"
+  "status": "rejected",
+  "stage": "rejected",
+  "decision": "lost",
+  "reason": "lost the competition for SHIP_RATE_ETA: early-eliminated after 24 of 27 pairs (18 wins): mathematically unable to clear floor or beat/tie the foundation (its own score, no adapter) at 24 of 27",
+  "outcome": "lost",
+  "read_at": "2026-12-28T21:08:04+00:00"
  },
  "transaction": "0x9f701045978487c2fbff44040a156958089a3f1ca5602e3cd720ae6534c71bfa",
  "registered_at": "2026-12-26T04:58:37+00:00"

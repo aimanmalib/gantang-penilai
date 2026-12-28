@@ -50,12 +50,12 @@
  },
  "registration_id": 2143,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-26T08:20:53Z)",
-  "outcome": null,
-  "read_at": "2026-12-26T08:28:07+00:00"
+  "status": "rejected",
+  "stage": "rejected",
+  "decision": "lost",
+  "reason": "lost the competition for COMMERCE_PURCHASE_VERIFY: early-eliminated after 16 of 28 pairs (13 wins): mathematically unable to clear floor or beat/tie the incumbent (registration 2104) at 26 of 28",
+  "outcome": "lost",
+  "read_at": "2026-12-28T21:18:04+00:00"
  },
  "transaction": "0x6b8a74922bef985e80a45dd4f6a6f93d7294d78eda7233d7a09571bcfc65d277",
  "registered_at": "2026-12-26T08:08:37+00:00"

@@ -50,12 +50,12 @@
  },
  "registration_id": 2121,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T08:59:17Z)",
-  "outcome": null,
-  "read_at": "2026-12-25T09:08:03+00:00"
+  "status": "rejected",
+  "stage": "rejected",
+  "decision": "lost",
+  "reason": "lost the competition for FLIGHT_AVAILABILITY: early-eliminated after 24 of 25 pairs (18 wins): mathematically unable to clear floor or beat/tie the incumbent (registration 1965) at 20 of 25",
+  "outcome": "lost",
+  "read_at": "2026-12-28T19:48:02+00:00"
  },
  "transaction": "0xd047fb5fb23ac62e0bf052ca9d7c54dd72adf812a46b5a2ed47cccf8f10fdeb7",
  "registered_at": "2026-12-25T08:49:02+00:00"

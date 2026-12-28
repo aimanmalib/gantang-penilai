@@ -50,12 +50,12 @@
  },
  "registration_id": 2111,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T03:58:31Z)",
-  "outcome": null,
-  "read_at": "2026-12-25T04:58:02+00:00"
+  "status": "rejected",
+  "stage": "rejected",
+  "decision": null,
+  "reason": "remote executor check failed before download: rejected: at its runnable URL the adapter ordered 10 of 15 public pairs correctly (66.7%), below the 70% floor [the node ran the Evaluator adapter check (scores of public pairs) because HOTEL_AVAILABILITY's on-chain class is judgment; a module of another type cannot pass it, and a wrong class is corrected on chain by an owner kind change]",
+  "outcome": "lost",
+  "read_at": "2026-12-28T18:58:03+00:00"
  },
  "transaction": "0x1c7ab0854da750316afeb89f1c9bddd235a3e96266b7a26de9c3ab8530155ab0",
  "registered_at": "2026-12-25T03:49:01+00:00"

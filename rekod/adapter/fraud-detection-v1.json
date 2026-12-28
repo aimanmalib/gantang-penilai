@@ -50,12 +50,12 @@
  },
  "registration_id": 2124,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T12:30:29Z)",
-  "outcome": null,
-  "read_at": "2026-12-25T12:38:04+00:00"
+  "status": "active",
+  "stage": "canonical",
+  "decision": "won",
+  "reason": "promoted: won the competition for FRAUD_DETECTION at 26 of 28 pairs vs the incumbent (registration 1905) at 23 of 28 (margin 2 pairs, corpus fa2dd9c50fe4)",
+  "outcome": "won",
+  "read_at": "2026-12-28T20:18:03+00:00"
  },
  "transaction": "0x69d65624f73d0b47e2c7c770f5d0a9094eca5f1a2c076766e319b9d997ac3a21",
  "registered_at": "2026-12-25T12:18:25+00:00"

@@ -201,3 +201,15 @@ neutral sentence for comparison. A third set, 100 pairs from QA-Eval, was judged
 - **What it is not.** The new questions have the same author as the training data. Only the public set has other authors, and it tests ordinary judgement, not the families.
 
 Way back: remove `ukur/bebas/`, `rekod/bebas*`, `penilai/bebas.py`, `skrip/bebas.py`, and the blocks `second`, `independent` and `phrases`.
+
+## D33. The node's own numbers stand next to ours, also where they contradict them
+
+The node judged all fourteen adapters on 28 December 2026: 4 active, 10 lost, none refused for a technical reason. Our chance figures had added up to 13.5 wins.
+
+- **Shown, not explained away.** `penilai/pertandingan.py` keeps the pairs of every hidden round in `rekod/pertandingan.json`, and the block `contest` puts them under the table of the local test, in both READMEs
+  and in `docs/EVALUATION.md`. The local figures stay as they were measured.
+- **No new attempt.** All 14 attempts of `config/latihan.json` are used, and the limit is not raised. The losses are losses of quality, so there is nothing to repair and send again.
+- **The margin.** The node asks for a lead of 1 when the opponent missed one pair only. The texts said that nobody could win then; they are corrected. The local gate keeps its lead of 2.
+- **The server stays up for all fourteen**, because the pages and `skrip/tanya.py` ask it about lost adapters too.
+
+Way back: remove the block `contest`, `rekod/pertandingan.json` and `penilai/pertandingan.py`.

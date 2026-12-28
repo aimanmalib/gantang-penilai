@@ -50,12 +50,12 @@
  },
  "registration_id": 2123,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T12:11:17Z)",
-  "outcome": null,
-  "read_at": "2026-12-25T12:18:05+00:00"
+  "status": "rejected",
+  "stage": "rejected",
+  "decision": "lost",
+  "reason": "lost the competition for TRAVEL_TRANSIT_LOCK: early-eliminated after 24 of 28 pairs (22 wins): mathematically unable to clear floor or beat/tie the foundation (its own score, no adapter) at 27 of 28",
+  "outcome": "lost",
+  "read_at": "2026-12-28T19:58:03+00:00"
  },
  "transaction": "0x4d0fab0e80898a16e1c590d1b04dca60730f36f0d4703ed1050d13340a3c71dc",
  "registered_at": "2026-12-25T11:58:24+00:00"

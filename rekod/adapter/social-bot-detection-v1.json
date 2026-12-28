@@ -51,12 +51,12 @@
  },
  "registration_id": 2144,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-26T08:40:11Z)",
-  "outcome": null,
-  "read_at": "2026-12-26T09:28:07+00:00"
+  "status": "rejected",
+  "stage": "rejected",
+  "decision": "lost",
+  "reason": "lost the competition for SOCIAL_BOT_DETECTION: early-eliminated after 8 of 26 pairs (6 wins): mathematically unable to clear floor or beat/tie the incumbent (registration 1021) at 25 of 26",
+  "outcome": "lost",
+  "read_at": "2026-12-28T21:18:04+00:00"
  },
  "transaction": "0x32a10d29ff5ebd70dd48077c5843c4bb72fa306ad9446d05a00d18b047d2e364",
  "registered_at": "2026-12-26T08:28:37+00:00"

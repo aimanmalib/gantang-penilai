@@ -22,6 +22,24 @@
     "en": "States as the node reported them; the last change is from {when} UTC.",
     "ms": "Keadaan seperti yang dilaporkan nod; perubahan terakhir pada {when} UTC."
   },
+  "contest": {
+    "en": {
+      "said": "The node has judged {judged} of the {count} adapters, and {won} won their family. The chances in the table above add up to {expected} wins.",
+      "foundation": "In the {rounds} hidden rounds against the foundation, the foundation put {right} of {pairs} pairs ({share}) in the right order. On our held-out pairs of the same families it reached {local}.",
+      "table": "| Family | Opponent in the round | Adapter right | Opponent right | Tie-break rounds | State |",
+      "stopped": "stopped",
+      "no_round": "no hidden round",
+      "public": "no hidden round: {right} of {pairs} public pairs right"
+    },
+    "ms": {
+      "said": "Nod sudah menilai {judged} daripada {count} adapter, dan {won} menang keluarganya. Jumlah peluang dalam jadual di atas ialah {expected} kemenangan.",
+      "foundation": "Dalam {rounds} pusingan tersembunyi menentang model asas, model asas menyusun {right} daripada {pairs} pasangan ({share}) dengan betul. Pada pasangan ujian kami bagi keluarga yang sama, ia mencapai {local}.",
+      "table": "| Keluarga | Lawan dalam pusingan | Adapter betul | Lawan betul | Pusingan pemecah seri | Keadaan |",
+      "stopped": "dihentikan",
+      "no_round": "tiada pusingan tersembunyi",
+      "public": "tiada pusingan tersembunyi: {right} daripada {pairs} pasangan awam betul"
+    }
+  },
   "rivals": {
     "en": {
       "gate": "When the adapters were measured for registration, the opponent was the foundation on {n} of {count} families.",
@@ -39,8 +57,8 @@
     }
   },
   "second": {
-    "en": "On {pairs} new pairs of question types that training never had, the adapters put {ours} in the right order and their opponents {theirs}. {lead}. By the rule of the node, a lead of 2 in 30 pairs, {likely} of them would win more often than not; the lead of the other {unlikely} is too small for that. A persuading sentence in the wrong answer turned {ours_turned} of {tries} decisions of the adapters and {theirs_turned} of the opponents. On {public} pairs of answers to public questions, judged by people, the opponents get {public_theirs} right and the adapters {public_ours}.",
-    "ms": "Pada {pairs} pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter menyusun {ours} dengan betul dan lawannya {theirs}. {lead}. Mengikut peraturan nod, iaitu 2 pasangan lebih daripada 30, {likely} daripadanya akan menang lebih kerap daripada tidak; jarak {unlikely} yang lain terlalu kecil. Ayat pujukan dalam jawapan salah mengubah {ours_turned} daripada {tries} keputusan adapter dan {theirs_turned} keputusan lawan. Pada {public} pasangan jawapan kepada soalan awam, yang dinilai manusia, lawan betul {public_theirs} dan adapter {public_ours}."
+    "en": "On {pairs} new pairs of question types that training never had, the adapters put {ours} in the right order and their opponents {theirs}. {lead}. With a lead of 2 in 30 pairs, the usual margin of the node, {likely} of them would win more often than not; the lead of the other {unlikely} is too small for that. A persuading sentence in the wrong answer turned {ours_turned} of {tries} decisions of the adapters and {theirs_turned} of the opponents. On {public} pairs of answers to public questions, judged by people, the opponents get {public_theirs} right and the adapters {public_ours}.",
+    "ms": "Pada {pairs} pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter menyusun {ours} dengan betul dan lawannya {theirs}. {lead}. Dengan 2 pasangan lebih daripada 30, iaitu jarak biasa nod, {likely} daripadanya akan menang lebih kerap daripada tidak; jarak {unlikely} yang lain terlalu kecil. Ayat pujukan dalam jawapan salah mengubah {ours_turned} daripada {tries} keputusan adapter dan {theirs_turned} keputusan lawan. Pada {public} pasangan jawapan kepada soalan awam, yang dinilai manusia, lawan betul {public_theirs} dan adapter {public_ours}."
   },
   "lead": {
     "en": {"ahead": "{n} of {count} adapters are ahead of their opponent", "level": "{n} level with it", "behind": "{n} behind ({named})", "span": "{low} to {high}"},

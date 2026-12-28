@@ -50,12 +50,12 @@
  },
  "registration_id": 2141,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-26T04:36:59Z)",
-  "outcome": null,
-  "read_at": "2026-12-26T04:58:06+00:00"
+  "status": "rejected",
+  "stage": "rejected",
+  "decision": "lost",
+  "reason": "lost the competition for CARRIER_SERVICEABILITY: tied the foundation (its own score, no adapter) at 27 of 28 on the main sample, then stayed tied in 2 tie-break rounds; the foundation (its own score, no adapter) stays",
+  "outcome": "lost",
+  "read_at": "2026-12-28T21:08:03+00:00"
  },
  "transaction": "0x751a6c8e2d4672fe0fd4b481cfdeda6ba48867d2bfc9b8ea76c996b9ed9011f1",
  "registered_at": "2026-12-26T04:28:25+00:00"

@@ -5,14 +5,16 @@ How the adapters were tested before registration, what the test proves, and what
 
 ## The question
 
-The node keeps an adapter when it wins at least 2 more of 30 hidden pairs than its opponent. A pair is won when the better answer gets the strictly higher score. Before that, the
+The node keeps an adapter when it wins at least 2 more of up to 30 hidden pairs than its opponent. A pair is won when the better answer gets the strictly higher score. Before that, the
 adapter must put 70 % of 15 public pairs in the right order. The local test asks the same question on pairs of our own.
 
-The node's published decisions show two details that the local test leaves out (read on 28 December 2026):
+The node's published decisions show three details that the local test leaves out (read on 28 December 2026):
 
 - **A level round goes to a tie-break.** [1905](https://devnode.telegraphprotocol.com/api/wasm/1905) had 23 of 28 pairs, like the foundation, and became active after a tie-break of 24 against 23.
   [1965](https://devnode.telegraphprotocol.com/api/wasm/1965) had 22 of 23, like the foundation, and won its tie-break by 20 against 19. The node allows two such rounds.
-- **A lead of 1 is not level.** [2004](https://devnode.telegraphprotocol.com/api/wasm/2004) led the foundation by 24 to 23 of 27 pairs and was refused.
+- **The margin shrinks when the opponent leaves no room.** Our registration 2133 became active with 28 of 28 pairs against 27: the opponent had missed one pair, so a lead of 1 was
+  enough (`effective_margin_pairs` in the node's answer).
+- **Otherwise a lead of 1 is not enough.** [2004](https://devnode.telegraphprotocol.com/api/wasm/2004) led the foundation by 24 to 23 of 27 pairs and was refused.
 
 So "chance of winning by 2" is not the chance of becoming active. It counts the main round only, and it was not changed: the gate of 0.7 stays as strict as it was.
 
@@ -47,26 +49,58 @@ Both sides score the same 300 pairs with the same text, the same tokenizer and 5
 <!-- figures:table -->
 | Family | Registration | Version | Opponent | Opponent right | Adapter right | Chance of winning by 2 | State |
 |---|---|---|---|--:|--:|--:|---|
-| `HOTEL_AVAILABILITY` | [2111](https://devnode.telegraphprotocol.com/api/wasm/2111) | 1 | foundation | 76.3% | 100.0% | 0.9985 | pending |
-| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | foundation | 79.3% | 100.0% | 0.9915 | pending |
-| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | foundation | 75.3% | 99.3% | 0.9985 | pending |
-| `FLIGHT_AVAILABILITY` | [2121](https://devnode.telegraphprotocol.com/api/wasm/2121) | 1 | foundation | 75.3% | 99.7% | 0.9985 | pending |
-| `TRAVEL_TRANSIT_LOCK` | [2123](https://devnode.telegraphprotocol.com/api/wasm/2123) | 1 | foundation | 74.7% | 99.7% | 0.9985 | pending |
-| `FRAUD_DETECTION` | [2124](https://devnode.telegraphprotocol.com/api/wasm/2124) | 1 | foundation | 79.3% | 99.7% | 0.9965 | pending |
-| `SEMANTIC_SIMILARITY` | [2132](https://devnode.telegraphprotocol.com/api/wasm/2132) | 1 | foundation | 84.7% | 100.0% | 0.9700 | pending |
-| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | foundation | 88.0% | 100.0% | 0.8995 | pending |
-| `AGENT_TASK` | [2139](https://devnode.telegraphprotocol.com/api/wasm/2139) | 1 | foundation | 85.0% | 99.3% | 0.9330 | pending |
-| `PORT_SCAN_AUDIT` | [2140](https://devnode.telegraphprotocol.com/api/wasm/2140) | 1 | foundation | 84.0% | 99.3% | 0.9555 | pending |
-| `CARRIER_SERVICEABILITY` | [2141](https://devnode.telegraphprotocol.com/api/wasm/2141) | 1 | foundation | 90.0% | 99.7% | 0.8125 | pending |
-| `SHIP_RATE_ETA` | [2142](https://devnode.telegraphprotocol.com/api/wasm/2142) | 1 | foundation | 80.0% | 99.0% | 0.9830 | pending |
-| `COMMERCE_PURCHASE_VERIFY` | [2143](https://devnode.telegraphprotocol.com/api/wasm/2143) | 1 | foundation | 85.7% | 100.0% | 0.9520 | pending |
-| `SOCIAL_BOT_DETECTION` | [2144](https://devnode.telegraphprotocol.com/api/wasm/2144) | 1 | adapter 1021 | 71.7% | 98.7% | 0.9990 | pending |
+| `HOTEL_AVAILABILITY` | [2111](https://devnode.telegraphprotocol.com/api/wasm/2111) | 1 | foundation | 76.3% | 100.0% | 0.9985 | lost |
+| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | foundation | 79.3% | 100.0% | 0.9915 | active |
+| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | foundation | 75.3% | 99.3% | 0.9985 | active |
+| `FLIGHT_AVAILABILITY` | [2121](https://devnode.telegraphprotocol.com/api/wasm/2121) | 1 | foundation | 75.3% | 99.7% | 0.9985 | lost |
+| `TRAVEL_TRANSIT_LOCK` | [2123](https://devnode.telegraphprotocol.com/api/wasm/2123) | 1 | foundation | 74.7% | 99.7% | 0.9985 | lost |
+| `FRAUD_DETECTION` | [2124](https://devnode.telegraphprotocol.com/api/wasm/2124) | 1 | foundation | 79.3% | 99.7% | 0.9965 | active |
+| `SEMANTIC_SIMILARITY` | [2132](https://devnode.telegraphprotocol.com/api/wasm/2132) | 1 | foundation | 84.7% | 100.0% | 0.9700 | lost |
+| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | foundation | 88.0% | 100.0% | 0.8995 | active |
+| `AGENT_TASK` | [2139](https://devnode.telegraphprotocol.com/api/wasm/2139) | 1 | foundation | 85.0% | 99.3% | 0.9330 | lost |
+| `PORT_SCAN_AUDIT` | [2140](https://devnode.telegraphprotocol.com/api/wasm/2140) | 1 | foundation | 84.0% | 99.3% | 0.9555 | lost |
+| `CARRIER_SERVICEABILITY` | [2141](https://devnode.telegraphprotocol.com/api/wasm/2141) | 1 | foundation | 90.0% | 99.7% | 0.8125 | lost |
+| `SHIP_RATE_ETA` | [2142](https://devnode.telegraphprotocol.com/api/wasm/2142) | 1 | foundation | 80.0% | 99.0% | 0.9830 | lost |
+| `COMMERCE_PURCHASE_VERIFY` | [2143](https://devnode.telegraphprotocol.com/api/wasm/2143) | 1 | foundation | 85.7% | 100.0% | 0.9520 | lost |
+| `SOCIAL_BOT_DETECTION` | [2144](https://devnode.telegraphprotocol.com/api/wasm/2144) | 1 | adapter 1021 | 71.7% | 98.7% | 0.9990 | lost |
 
-States as the node reported them; the last change is from 26 December 2026, 09:28 UTC.
+States as the node reported them; the last change is from 28 December 2026, 21:18 UTC.
 <!-- /figures -->
 
 The chance of winning draws 30 pairs 2,000 times without replacement, with a fixed seed. An adapter below 0.7 is not registered, and a family where the foundation alone reaches 95 % is
 skipped. Neither happened. The limits stand in `config/latihan.json`; code refuses a file that loosens them.
+
+## What the node decided
+
+<!-- figures:contest -->
+The node has judged 14 of the 14 adapters, and 4 won their family. The chances in the table above add up to 13.5 wins. In the 9 hidden rounds against the foundation, the foundation put 232 of 246 pairs (94.3%) in the right order. On our held-out pairs of the same families it reached 82.3%.
+
+| Family | Opponent in the round | Adapter right | Opponent right | Tie-break rounds | State |
+|---|---|--:|--:|--:|---|
+| `HOTEL_AVAILABILITY` | no hidden round: 10 of 15 public pairs right |  |  |  | lost |
+| `CREDIT_SCORE_VERIFY` | foundation | 25 / 27 | 25 / 27 | 2 | active |
+| `CLOUD_RESOURCE_USAGE` | foundation | 26 / 29 | 24 / 29 | 0 | active |
+| `FLIGHT_AVAILABILITY` | adapter 1965 | 18 / 24 (stopped) | 20 / 25 | 0 | lost |
+| `TRAVEL_TRANSIT_LOCK` | foundation | 22 / 24 (stopped) | 27 / 28 | 0 | lost |
+| `FRAUD_DETECTION` | adapter 1905 | 26 / 28 | 23 / 28 | 0 | active |
+| `SEMANTIC_SIMILARITY` | foundation | 14 / 16 (stopped) | 26 / 27 | 0 | lost |
+| `TASK_COMPLETION` | foundation | 28 / 28 | 27 / 28 | 0 | active |
+| `AGENT_TASK` | foundation | 28 / 28 | 28 / 28 | 1 | lost |
+| `PORT_SCAN_AUDIT` | foundation | 15 / 16 (stopped) | 24 / 24 | 0 | lost |
+| `CARRIER_SERVICEABILITY` | foundation | 27 / 28 | 27 / 28 | 2 | lost |
+| `SHIP_RATE_ETA` | foundation | 18 / 24 (stopped) | 24 / 27 | 0 | lost |
+| `COMMERCE_PURCHASE_VERIFY` | adapter 2104 | 13 / 16 (stopped) | 26 / 28 | 0 | lost |
+| `SOCIAL_BOT_DETECTION` | adapter 1021 | 6 / 8 (stopped) | 25 / 26 | 0 | lost |
+<!-- /figures -->
+
+The numbers are the node's own (`rekod/pertandingan.json`). *Stopped* means that the node ended the round early because the adapter could no longer win; the opponent's figure is always for the whole round.
+
+The local test did not foresee this. Two things can be read from the table:
+
+- The foundation does better on the hidden pairs than on ours. Our slips are harder for it, so our pairs showed a lead that the hidden ones have little room for.
+- That is not all. Where the round was stopped, our adapter made more mistakes than the opponent. It learned our slips, and on pairs by other people it was worse than what it was meant to improve.
+
+The second set below, with its new questions, did not foresee it either: it has the same author. No adapter was trained or registered again after these decisions.
 
 ## What the adapters still get wrong
 
@@ -108,11 +142,11 @@ The opponent is the adapter that was active on the family on 27 December 2026, o
 Adapter 1905 became active on `FRAUD_DETECTION` at 21:17 UTC that day, while the test was running. It was scored a few hours later on the same pairs, and it replaced the foundation as the opponent.
 
 <!-- figures:rivals -->
-When the adapters were measured for registration, the opponent was the foundation on 13 of 14 families. At the last reading of the node, 27 December 2026, 23:30 UTC, an adapter of someone else was active on 3: `FLIGHT_AVAILABILITY` (1965), `FRAUD_DETECTION` (1905), `SOCIAL_BOT_DETECTION` (1021). The second test measures against each of them.
+When the adapters were measured for registration, the opponent was the foundation on 13 of 14 families. At the last reading of the node, 28 December 2026, 21:39 UTC, an adapter of someone else was active on 3: `FLIGHT_AVAILABILITY` (1965), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (1021). The second test has not measured against `COMMERCE_PURCHASE_VERIFY` (2104).
 <!-- /figures -->
 
 <!-- figures:second -->
-On 840 new pairs of question types that training never had, the adapters put 99.4% in the right order and their opponents 91.9%. 13 of 14 adapters are ahead of their opponent, 1 level with it. By the rule of the node, a lead of 2 in 30 pairs, 8 of them would win more often than not; the lead of the other 6 is too small for that. A persuading sentence in the wrong answer turned 1 of 4,200 decisions of the adapters and 639 of the opponents. On 100 pairs of answers to public questions, judged by people, the opponents get 73.0% to 85.0% right and the adapters 85.0% to 90.0%.
+On 840 new pairs of question types that training never had, the adapters put 99.4% in the right order and their opponents 91.9%. 13 of 14 adapters are ahead of their opponent, 1 level with it. With a lead of 2 in 30 pairs, the usual margin of the node, 8 of them would win more often than not; the lead of the other 6 is too small for that. A persuading sentence in the wrong answer turned 1 of 4,200 decisions of the adapters and 639 of the opponents. On 100 pairs of answers to public questions, judged by people, the opponents get 73.0% to 85.0% right and the adapters 85.0% to 90.0%.
 <!-- /figures -->
 
 <!-- figures:independent -->
@@ -157,7 +191,7 @@ difference was 0.000105 (`engine_check` in each record; the limit is 0.001). `sk
 
 ## What this does not prove
 
-- The hidden pairs are written by many people in many styles. Ours come from generators, so a share near 100 % is a sign of learning, not a forecast.
+- The hidden pairs are written by many people in many styles. Ours come from generators, so a share near 100 % is a sign of learning, not a forecast. The node's decisions above confirm that.
 - The chance of winning inherits that. It compares with the opponent on our pairs only.
 - 300 pairs leave room for chance: a true share of 98 % shows up as 96.4 to 99.6 % in 95 of 100 tests.
 - The second set asks new questions, but its author is the same. 60 pairs are few: between 57 and 60 right there is no clear difference.

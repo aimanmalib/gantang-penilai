@@ -50,12 +50,12 @@
  },
  "registration_id": 2112,
  "decision": {
-  "status": "pending",
-  "stage": "awaiting_compatible_material",
-  "decision": "awaiting_material",
-  "reason": "awaiting_compatible_material: awaiting_seed_epoch: no confirmed epoch recorded after the registration (2026-12-25T04:36:53Z)",
-  "outcome": null,
-  "read_at": "2026-12-25T04:58:02+00:00"
+  "status": "active",
+  "stage": "canonical",
+  "decision": "first_canonical",
+  "reason": "promoted: first Canonical for CREDIT_SCORE_VERIFY at 25 of 27 pairs, beating the foundation (its own score, no adapter) at 25 of 27 (margin 2 pairs, corpus a4d40a3d24c2); tied the foundation (its own score, no adapter) on the main sample, then won tie-break round 2 at 24 of 27 vs 23 of 27",
+  "outcome": "won",
+  "read_at": "2026-12-28T18:58:03+00:00"
  },
  "transaction": "0x1ba56c91568bed013f30b04c0e4ea8509f2d35115cb57870a3d03a573ed72c24",
  "registered_at": "2026-12-25T04:28:13+00:00"
