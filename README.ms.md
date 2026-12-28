@@ -69,7 +69,8 @@ Keadaan seperti yang dilaporkan nod; perubahan terakhir pada 26 Disember 2026, 0
 
 - **Betul** ialah bahagian daripada 300 pasangan ujian yang jawapan lebih baiknya mendapat skor lebih tinggi. Meneka mendapat 50 %.
 - **Peluang menang 2 lebih** mencabut 30 pasangan sebanyak 2,000 kali dan mengira berapa kerap adapter menang sekurang-kurangnya 2 pasangan lebih. Itulah peraturan pertandingan
-  nod. Di bawah 0.7, adapter tidak didaftarkan.
+  nod. Di bawah 0.7, adapter tidak didaftarkan. Pusingan yang seri pergi ke pemecah seri dengan pasangan lain, dan di situ 1 pasangan lebih pernah mencukupi;
+  angka ini tidak mengiranya ([butiran](docs/EVALUATION.md#the-question)).
 - **Lawan** ialah apa yang memegang keluarga itu di nod semasa adapter diukur: adapter yang aktif ketika itu, atau model asas jika tiada.
 - **Keadaan** ialah kata nod. *Menunggu* bermaksud pusingan tersembunyi belum berjalan, jadi belum ada yang menang. Adapter yang kalah atau ditolak kekal dalam jadual.
 
@@ -107,7 +108,7 @@ Pada 840 pasangan baharu daripada jenis soalan yang tiada dalam latihan, adapter
 | `SOCIAL_BOT_DETECTION` | adapter 1021 | 75.0% | 100.0% | 1.0000 | 12 / 300 | 1 / 300 | 73%, 89% |
 <!-- /figures -->
 
-Model asas juga baik dalam soalan baharu ini, jadi jaraknya lebih kecil daripada jadual di atas. Jika lawan tersilap satu pasangan sahaja atau tiada langsung, tiada siapa boleh mendahului 2 pasangan, jadi peluangnya 0. "Terpujuk" mengira keputusan betul yang berubah kerana ayat pujukan.
+Model asas juga baik dalam soalan baharu ini, jadi jaraknya lebih kecil daripada jadual di atas. Jika lawan tersilap satu pasangan sahaja atau tiada langsung, tiada siapa boleh mendahului 2 pasangan, jadi peluangnya 0; yang tinggal hanya pemecah seri bagi pusingan yang seri. "Terpujuk" mengira keputusan betul yang berubah kerana ayat pujukan.
 Ulang dengan `uv run python skrip/bebas.py`; [halaman penilaian](docs/EVALUATION.md#a-second-set) menerangkan cara set itu dibuat.
 
 ## Ujian

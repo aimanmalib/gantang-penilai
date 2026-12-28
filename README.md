@@ -82,7 +82,8 @@ States as the node reported them; the last change is from 26 December 2026, 09:2
 
 - **Right** is the share of 300 held-out pairs in which the better answer got the higher score. A coin gets 50 %.
 - **Chance of winning by 2** draws 30 of those pairs 2,000 times and counts how often the adapter wins at least 2 more than its opponent.
-  That is the rule of the node's own contest. Below 0.7 nothing is registered.
+  That is the rule of the node's own contest. Below 0.7 nothing is registered. A round that ends level goes to a tie-break on other pairs, where a lead of 1 has been enough;
+  this figure leaves that out ([details](docs/EVALUATION.md#the-question)).
 - **Opponent** is whatever held the family at the node when the adapter was measured: the adapter that was active then, or else the foundation.
 - **State** is the node's word. *Pending* means that its hidden round has not run, so nothing is won yet. A lost or refused adapter stays in the table.
 
@@ -123,7 +124,7 @@ On 840 new pairs of question types that training never had, the adapters put 99.
 | `SOCIAL_BOT_DETECTION` | adapter 1021 | 75.0% | 100.0% | 1.0000 | 12 / 300 | 1 / 300 | 73%, 89% |
 <!-- /figures -->
 
-The foundation is good at these new questions too, so the lead is smaller than in the table above. Where the opponent misses one pair or none, nobody can lead by 2, and the chance is 0. "Talked round" counts right decisions that a persuading sentence turned.
+The foundation is good at these new questions too, so the lead is smaller than in the table above. Where the opponent misses one pair or none, nobody can lead by 2, and the chance is 0; only the tie-break of a level round is left. "Talked round" counts right decisions that a persuading sentence turned.
 Repeat it with `uv run python skrip/bebas.py`; [the evaluation](docs/EVALUATION.md#a-second-set) says how the sets were made.
 
 ## What the track asks, and where to look

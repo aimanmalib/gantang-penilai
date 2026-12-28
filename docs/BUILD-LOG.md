@@ -179,3 +179,9 @@
 - The READMEs said in a typed sentence that no adapter was active on 13 of the 14 families. That was no longer true. `python -m penilai.pantau catat` now writes who is active to `rekod/juara.json`, and
   `skrip/readme.py` writes the sentence, with the time of the reading and the name of every active adapter that the second test has not measured.
 - No decision of the node about our fourteen registrations yet.
+
+## 28 December 2026: the node has a tie-break
+
+- The decisions about 1905 and 1965 say that a level round goes to a tie-break on other pairs. Both won theirs by one pair. 2004 led by one pair in the main round and was refused.
+- The READMEs, `docs/EVALUATION.md` and `docs/ADAPTER-CONTRACT.md` named only the lead of 2. They now say both, and that our chance figure counts the main round only. No figure and no gate changed.
+- Read again at 00:07 UTC: all fourteen registrations are pending and wait for the node's next seed epoch.

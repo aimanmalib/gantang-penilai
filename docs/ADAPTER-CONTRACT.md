@@ -103,7 +103,9 @@ A family where the foundation already reaches 0.95 is skipped. These pairs are e
 - Dry run first, intent record on disk before sending, one sender at a time.
 - Two per window, windows at least 3 hours apart. Send the second one only after the node has finished checking the first endpoint, or after 30 minutes: both share one queue.
 - The node first asks the runnable URL for 30 texts (15 public pairs) and needs 70 % in the right order. Then it downloads the package,
-  repeats the scores bit for bit, and runs 30 hidden pairs against the opponent. The adapter must win at least 2 more.
+  repeats the scores bit for bit, and runs up to 30 hidden pairs against the opponent. The adapter must win at least 2 more.
+  An exact tie goes to a tie-break of at most two rounds on other pairs. Two adapters became active there with a lead of 1; a lead of 1 in the main round was refused
+  (`eval` of registrations 1905, 1965 and 2004, read on 28 December 2026). The local gate does not count on a tie-break.
 
 `python -m penilai.daftar <slug>-v<n>` checks everything and sends nothing; `--hidup` sends. It refuses a record that did not pass the gate, a shortened trial run
 (fewer planned steps than `training` asks for, in the family or in the shared start), an opponent that has changed since the measurement, a public address with other

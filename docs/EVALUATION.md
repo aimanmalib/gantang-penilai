@@ -8,6 +8,14 @@ How the adapters were tested before registration, what the test proves, and what
 The node keeps an adapter when it wins at least 2 more of 30 hidden pairs than its opponent. A pair is won when the better answer gets the strictly higher score. Before that, the
 adapter must put 70 % of 15 public pairs in the right order. The local test asks the same question on pairs of our own.
 
+The node's published decisions show two details that the local test leaves out (read on 28 December 2026):
+
+- **A level round goes to a tie-break.** [1905](https://devnode.telegraphprotocol.com/api/wasm/1905) had 23 of 28 pairs, like the foundation, and became active after a tie-break of 24 against 23.
+  [1965](https://devnode.telegraphprotocol.com/api/wasm/1965) had 22 of 23, like the foundation, and won its tie-break by 20 against 19. The node allows two such rounds.
+- **A lead of 1 is not level.** [2004](https://devnode.telegraphprotocol.com/api/wasm/2004) led the foundation by 24 to 23 of 27 pairs and was refused.
+
+So "chance of winning by 2" is not the chance of becoming active. It counts the main round only, and it was not changed: the gate of 0.7 stays as strict as it was.
+
 ## The pairs
 
 Each family has a generator (`penjana/<family>.py`) and a second program (`penjana/kedua/<family>.py`) that computes the same values by another method and may not import the first.
