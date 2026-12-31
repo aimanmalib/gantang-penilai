@@ -5,6 +5,7 @@
   "rival": "In the local gate it was measured against {opponent}, the adapter that was active then.",
   "second": "A second set that my training generator did not write gave {independent_pct} for the adapter and {independent_opponent_pct} for its opponent, on {independent_pairs} pairs. A persuading sentence in the wrong answer turned {turned} of {tries} decisions of the adapter and {opponent_turned} of its opponent.",
   "node_said": "The node: {reason}",
+  "replaced": "Another adapter has won the family since, so the node no longer judges with this one.",
   "different": {
     "hotel-availability": "Judges answers about hotel availability: free rooms night by night, rooms left after bookings and closed periods, the cheapest rate that can be booked, and the day of departure. It was trained on slips such as a rate that is sold out or a total that is one night short.",
     "credit-score-verify": "Judges credit score checks: the middle of three scores, a score after several changes, card utilisation, and how long a report stays valid. It was trained on slips such as another bureau's score or a change with the wrong sign.",

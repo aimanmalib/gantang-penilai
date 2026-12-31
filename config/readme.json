@@ -46,6 +46,8 @@
       "active": "At the last reading of the node, {when} UTC, an adapter of someone else was active on {n}: {named}.",
       "none": "At the last reading of the node, {when} UTC, no adapter of anyone else was active on these families.",
       "measured": "The second test measures against each of them.",
+      "none_measured": "The second test has not measured any of them.",
+      "few_measured": "Of these, the second test has measured only {named}.",
       "unmeasured": "The second test has not measured against {named}."
     },
     "ms": {
@@ -53,6 +55,8 @@
       "active": "Pada bacaan nod yang terakhir, {when} UTC, adapter orang lain aktif bagi {n} keluarga: {named}.",
       "none": "Pada bacaan nod yang terakhir, {when} UTC, tiada adapter orang lain aktif bagi keluarga-keluarga ini.",
       "measured": "Ujian kedua mengukur setiap satu daripadanya.",
+      "none_measured": "Ujian kedua belum mengukur satu pun daripadanya.",
+      "few_measured": "Daripada semua ini, ujian kedua hanya mengukur {named}.",
       "unmeasured": "Ujian kedua belum mengukur {named}."
     }
   },

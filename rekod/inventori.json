@@ -23,11 +23,11 @@
    "intent": [
     "CREDIT_SCORE_VERIFY"
    ],
-   "keadaan": "active",
+   "keadaan": "superseded",
    "why_distinct": "Judges credit score checks: the middle of three scores, a score after several changes, card utilisation, and how long a report stays valid. It was trained on slips such as another bureau's score or a change with the wrong sign.",
    "access_url": "https://gantang.aimanmalib.com/skor/credit-score-verify",
    "versi": "1",
-   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 79.3% in the right order and this adapter 100.0%. Over the node's rounds with our adapters, those pairs were easier for ours than the hidden ones, and harder for the foundation. A second set that my training generator did not write gave 95.0% for the adapter and 83.3% for its opponent, on 60 pairs. A persuading sentence in the wrong answer turned 0 of 300 decisions of the adapter and 59 of its opponent. The node: promoted: first Canonical for CREDIT_SCORE_VERIFY at 25 of 27 pairs, beating the foundation (its own score, no adapter) at 25 of 27 (margin 2 pairs, corpus a4d40a3d24c2); tied the foundation (its own score, no adapter) on the main sample, then won tie-break round 2 at 24 of 27 vs 23 of 27",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 79.3% in the right order and this adapter 100.0%. Over the node's rounds with our adapters, those pairs were easier for ours than the hidden ones, and harder for the foundation. A second set that my training generator did not write gave 95.0% for the adapter and 83.3% for its opponent, on 60 pairs. A persuading sentence in the wrong answer turned 0 of 300 decisions of the adapter and 59 of its opponent. The node: promoted: first Canonical for CREDIT_SCORE_VERIFY at 25 of 27 pairs, beating the foundation (its own score, no adapter) at 25 of 27 (margin 2 pairs, corpus a4d40a3d24c2); tied the foundation (its own score, no adapter) on the main sample, then won tie-break round 2 at 24 of 27 vs 23 of 27 Another adapter has won the family since, so the node no longer judges with this one.",
    "package_url": "https://gantang.aimanmalib.com/adapter/credit-score-verify-v1.safetensors",
    "keccak256": "0xa87699520410f7cdc0385ae8e6996b9cf463f9c94561c4e6d9c03f0d802daa03",
    "independent_pairs": 60,
@@ -40,11 +40,11 @@
    "intent": [
     "CLOUD_RESOURCE_USAGE"
    ],
-   "keadaan": "active",
+   "keadaan": "superseded",
    "why_distinct": "Judges answers about cloud usage: storage against a quota, a bill after free hours, average load, and the day a volume fills up. It was trained on slips such as decimal units taken for binary ones or the peak given as the average.",
    "access_url": "https://gantang.aimanmalib.com/skor/cloud-resource-usage",
    "versi": "1",
-   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 75.3% in the right order and this adapter 99.3%. Over the node's rounds with our adapters, those pairs were easier for ours than the hidden ones, and harder for the foundation. A second set that my training generator did not write gave 100.0% for the adapter and 96.7% for its opponent, on 60 pairs. A persuading sentence in the wrong answer turned 0 of 300 decisions of the adapter and 53 of its opponent. The node: promoted: first Canonical for CLOUD_RESOURCE_USAGE at 26 of 29 pairs, beating the foundation (its own score, no adapter) at 24 of 29 (margin 2 pairs, corpus 90d19f987e44)",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 75.3% in the right order and this adapter 99.3%. Over the node's rounds with our adapters, those pairs were easier for ours than the hidden ones, and harder for the foundation. A second set that my training generator did not write gave 100.0% for the adapter and 96.7% for its opponent, on 60 pairs. A persuading sentence in the wrong answer turned 0 of 300 decisions of the adapter and 53 of its opponent. The node: promoted: first Canonical for CLOUD_RESOURCE_USAGE at 26 of 29 pairs, beating the foundation (its own score, no adapter) at 24 of 29 (margin 2 pairs, corpus 90d19f987e44) Another adapter has won the family since, so the node no longer judges with this one.",
    "package_url": "https://gantang.aimanmalib.com/adapter/cloud-resource-usage-v1.safetensors",
    "keccak256": "0xc2996427ec08feecfd6fc2261a2fc19dcad950dfa5511601d8865396046febf3",
    "independent_pairs": 60,
@@ -125,11 +125,11 @@
    "intent": [
     "TASK_COMPLETION"
    ],
-   "keadaan": "active",
+   "keadaan": "superseded",
    "why_distinct": "Judges whether a task is finished: a checklist with optional steps, progress against a target, a chain of steps with a deadline, and the time spent. It was trained on slips such as optional steps counted as open ones.",
    "access_url": "https://gantang.aimanmalib.com/skor/task-completion",
    "versi": "1",
-   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 88.0% in the right order and this adapter 100.0%. Over the node's rounds with our adapters, those pairs were easier for ours than the hidden ones, and harder for the foundation. A second set that my training generator did not write gave 96.7% for the adapter and 86.7% for its opponent, on 60 pairs. A persuading sentence in the wrong answer turned 0 of 300 decisions of the adapter and 45 of its opponent. The node: promoted: first Canonical for TASK_COMPLETION at 28 of 28 pairs, beating the foundation (its own score, no adapter) at 27 of 28 (margin 1 pairs, corpus fc876e4baf28)",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 88.0% in the right order and this adapter 100.0%. Over the node's rounds with our adapters, those pairs were easier for ours than the hidden ones, and harder for the foundation. A second set that my training generator did not write gave 96.7% for the adapter and 86.7% for its opponent, on 60 pairs. A persuading sentence in the wrong answer turned 0 of 300 decisions of the adapter and 45 of its opponent. The node: promoted: first Canonical for TASK_COMPLETION at 28 of 28 pairs, beating the foundation (its own score, no adapter) at 27 of 28 (margin 1 pairs, corpus fc876e4baf28) Another adapter has won the family since, so the node no longer judges with this one.",
    "package_url": "https://gantang.aimanmalib.com/adapter/task-completion-v1.safetensors",
    "keccak256": "0xf5942c07f5bb124c15a8d600527d91d945bb24ba727930cf292f03ca912b563b",
    "independent_pairs": 60,

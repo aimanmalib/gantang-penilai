@@ -59,7 +59,14 @@ def rivals(found: list, language: str, reading: dict | None = None, entries: dic
     said = [words["gate"].format(n=sum(r["opponent"] == nilai.FOUNDATION for _, r in found), count=len(found)),
             words["active" if others else "none"].format(when=moment(reading["read_at"], language), n=len(others), named=named(others))]
     if others:
-        said.append(words["unmeasured"].format(named=named(unmeasured)) if unmeasured else words["measured"])
+        measured = [name for name in others if name not in unmeasured]
+        if not unmeasured:
+            said.append(words["measured"])
+        elif not measured:
+            said.append(words["none_measured"])
+        else:  # the shorter list is named
+            few = len(measured) < len(unmeasured)
+            said.append(words["few_measured" if few else "unmeasured"].format(named=named(measured if few else unmeasured)))
     return " ".join(said)
 
 

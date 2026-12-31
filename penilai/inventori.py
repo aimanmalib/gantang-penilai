@@ -1,7 +1,7 @@
 """rekod/inventori.json: one unit for each registration, made from rekod/adapter/ and rekod/bebas.json, for whoever writes the entries of the hackathon.
 
-`keadaan` is the word of the node (`active`, `pending`, `superseded`, `rejected`, `deregistered`). Only `active` is a claim that the adapter won;
-an adapter that lost stays in the list. The texts are in config/inventori.json. `python -m penilai.pantau catat` writes the file.
+`keadaan` is the word of the node (`active`, `pending`, `superseded`, `rejected`, `deregistered`). `active` and `superseded` adapters won their family;
+only an `active` one still holds it. An adapter that lost stays in the list. The texts are in config/inventori.json. `python -m penilai.pantau catat` writes the file.
 """
 from __future__ import annotations
 
@@ -24,6 +24,8 @@ def unit(record: dict, slug: str, texts: dict, public_url: str, second: dict) ->
     baseline.append(texts["second"].format(**measured, turned=bebas.persuaded(second, "ours"), opponent_turned=bebas.persuaded(second, "theirs"), tries=second["tries"]))
     if said.get("outcome") and said.get("reason"):
         baseline.append(texts["node_said"].format(reason=said["reason"]))
+    if said.get("status") == "superseded":
+        baseline.append(texts["replaced"])
     return {"id": str(record["registration_id"]), "nama": texts["name"].format(slug=slug, version=record["version"]), "intent": [record["family"]],
             "keadaan": said.get("status") or "pending", "why_distinct": texts["different"][slug], "access_url": f"{public_url}/skor/{slug}",
             "versi": str(record["version"]), "baseline": " ".join(baseline), "package_url": record["url"], "keccak256": record["keccak256"]} | measured

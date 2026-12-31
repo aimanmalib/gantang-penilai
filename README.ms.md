@@ -3,11 +3,11 @@
 <h1 align="center">Gantang Penilai</h1>
 
 <p align="center"><b>Empat belas hakim kecil yang nampak bila jawapan hampir betul.</b><br>
-<a href="https://gantang.aimanmalib.com/skor/healthz">Pelayan skor langsung</a> · <a href="#cara-jalan">Cara jalan</a> · <a href="#adapter">Adapter</a> · <a href="#had">Had</a> · <a href="docs/EVALUATION.md">Penilaian</a> · <a href="README.md">English</a><br>
+<a href="https://youtu.be/9ZrYU2tZSmw">▶︎ Video demo (2:39, angka 28 Disember 2026)</a> · <a href="https://gantang.aimanmalib.com/skor/healthz">Pelayan skor langsung</a> · <a href="#cara-jalan">Cara jalan</a> · <a href="#adapter">Adapter</a> · <a href="#had">Had</a> · <a href="docs/EVALUATION.md">Penilaian</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 <!-- figures:headline -->
-14 adapter didaftarkan di Ethereum Sepolia: 4 aktif, 10 kalah. Lawannya menyusun 71.7% hingga 90.0% daripada 300 pasangan ujian kami dengan betul; adapter ini 98.7% hingga 100.0%.
+14 adapter didaftarkan di Ethereum Sepolia: 1 aktif, 3 digantikan, 10 kalah. Lawannya menyusun 71.7% hingga 90.0% daripada 300 pasangan ujian kami dengan betul; adapter ini 98.7% hingga 100.0%.
 <!-- /figures -->
 
 <p align="center"><img src="docs/images/ask-the-judge.png" width="820" alt="Terminal: soalan hotel dengan jawapan betul, 7 bilik, dan jawapan salah, 9 bilik. Model asas memberi skor lebih tinggi kepada jawapan salah, adapter kepada jawapan betul."></p>
@@ -50,13 +50,13 @@ curl -s https://gantang.aimanmalib.com/skor/hotel-availability \
 | Keluarga | Pendaftaran | Versi | Lawan | Lawan betul | Adapter betul | Peluang menang 2 lebih | Keadaan |
 |---|---|---|---|--:|--:|--:|---|
 | `HOTEL_AVAILABILITY` | [2111](https://devnode.telegraphprotocol.com/api/wasm/2111) | 1 | model asas | 76.3% | 100.0% | 0.9985 | kalah |
-| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | model asas | 79.3% | 100.0% | 0.9915 | aktif |
-| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | model asas | 75.3% | 99.3% | 0.9985 | aktif |
+| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | model asas | 79.3% | 100.0% | 0.9915 | digantikan |
+| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | model asas | 75.3% | 99.3% | 0.9985 | digantikan |
 | `FLIGHT_AVAILABILITY` | [2121](https://devnode.telegraphprotocol.com/api/wasm/2121) | 1 | model asas | 75.3% | 99.7% | 0.9985 | kalah |
 | `TRAVEL_TRANSIT_LOCK` | [2123](https://devnode.telegraphprotocol.com/api/wasm/2123) | 1 | model asas | 74.7% | 99.7% | 0.9985 | kalah |
 | `FRAUD_DETECTION` | [2124](https://devnode.telegraphprotocol.com/api/wasm/2124) | 1 | model asas | 79.3% | 99.7% | 0.9965 | aktif |
 | `SEMANTIC_SIMILARITY` | [2132](https://devnode.telegraphprotocol.com/api/wasm/2132) | 1 | model asas | 84.7% | 100.0% | 0.9700 | kalah |
-| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | model asas | 88.0% | 100.0% | 0.8995 | aktif |
+| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | model asas | 88.0% | 100.0% | 0.8995 | digantikan |
 | `AGENT_TASK` | [2139](https://devnode.telegraphprotocol.com/api/wasm/2139) | 1 | model asas | 85.0% | 99.3% | 0.9330 | kalah |
 | `PORT_SCAN_AUDIT` | [2140](https://devnode.telegraphprotocol.com/api/wasm/2140) | 1 | model asas | 84.0% | 99.3% | 0.9555 | kalah |
 | `CARRIER_SERVICEABILITY` | [2141](https://devnode.telegraphprotocol.com/api/wasm/2141) | 1 | model asas | 90.0% | 99.7% | 0.8125 | kalah |
@@ -64,7 +64,7 @@ curl -s https://gantang.aimanmalib.com/skor/hotel-availability \
 | `COMMERCE_PURCHASE_VERIFY` | [2143](https://devnode.telegraphprotocol.com/api/wasm/2143) | 1 | model asas | 85.7% | 100.0% | 0.9520 | kalah |
 | `SOCIAL_BOT_DETECTION` | [2144](https://devnode.telegraphprotocol.com/api/wasm/2144) | 1 | adapter 1021 | 71.7% | 98.7% | 0.9990 | kalah |
 
-Keadaan seperti yang dilaporkan nod; perubahan terakhir pada 28 Disember 2026, 21:18 UTC.
+Keadaan seperti yang dilaporkan nod; perubahan terakhir pada 30 Disember 2026, 03:18 UTC.
 <!-- /figures -->
 
 - **Betul** ialah bahagian daripada 300 pasangan ujian yang jawapan lebih baiknya mendapat skor lebih tinggi. Meneka mendapat 50 %.
@@ -72,7 +72,7 @@ Keadaan seperti yang dilaporkan nod; perubahan terakhir pada 28 Disember 2026, 2
   pertandingan nod. Di bawah 0.7, adapter tidak didaftarkan. Jika lawan tersilap paling banyak satu pasangan, nod meminta jarak yang lebih kecil, dan pusingan yang seri pergi ke pemecah seri;
   angka ini tidak mengira kedua-duanya ([butiran](docs/EVALUATION.md#the-question)).
 - **Lawan** ialah apa yang memegang keluarga itu di nod semasa adapter diukur: adapter yang aktif ketika itu, atau model asas jika tiada.
-- **Keadaan** ialah kata nod. *Aktif* bermaksud nod menilai dengannya sekarang. Adapter yang kalah kekal dalam jadual.
+- **Keadaan** ialah kata nod. *Aktif* bermaksud nod menilai dengannya sekarang. *Digantikan* bermaksud ia memenangi keluarga itu, kemudian adapter lain pula memenanginya. Adapter yang kalah kekal dalam jadual.
 
 ### Keputusan nod
 
@@ -82,13 +82,13 @@ Nod sudah menilai 14 daripada 14 adapter, dan 4 menang keluarganya. Jumlah pelua
 | Keluarga | Lawan dalam pusingan | Adapter betul | Lawan betul | Pusingan pemecah seri | Keadaan |
 |---|---|--:|--:|--:|---|
 | `HOTEL_AVAILABILITY` | tiada pusingan tersembunyi: 10 daripada 15 pasangan awam betul |  |  |  | kalah |
-| `CREDIT_SCORE_VERIFY` | model asas | 25 / 27 | 25 / 27 | 2 | aktif |
-| `CLOUD_RESOURCE_USAGE` | model asas | 26 / 29 | 24 / 29 | 0 | aktif |
+| `CREDIT_SCORE_VERIFY` | model asas | 25 / 27 | 25 / 27 | 2 | digantikan |
+| `CLOUD_RESOURCE_USAGE` | model asas | 26 / 29 | 24 / 29 | 0 | digantikan |
 | `FLIGHT_AVAILABILITY` | adapter 1965 | 18 / 24 (dihentikan) | 20 / 25 | 0 | kalah |
 | `TRAVEL_TRANSIT_LOCK` | model asas | 22 / 24 (dihentikan) | 27 / 28 | 0 | kalah |
 | `FRAUD_DETECTION` | adapter 1905 | 26 / 28 | 23 / 28 | 0 | aktif |
 | `SEMANTIC_SIMILARITY` | model asas | 14 / 16 (dihentikan) | 26 / 27 | 0 | kalah |
-| `TASK_COMPLETION` | model asas | 28 / 28 | 27 / 28 | 0 | aktif |
+| `TASK_COMPLETION` | model asas | 28 / 28 | 27 / 28 | 0 | digantikan |
 | `AGENT_TASK` | model asas | 28 / 28 | 28 / 28 | 1 | kalah |
 | `PORT_SCAN_AUDIT` | model asas | 15 / 16 (dihentikan) | 24 / 24 | 0 | kalah |
 | `CARRIER_SERVICEABILITY` | model asas | 27 / 28 | 27 / 28 | 2 | kalah |
@@ -101,7 +101,7 @@ Jadi ujian kami terlalu yakin. Pasangan tersembunyi lebih mudah bagi model asas 
 *Dihentikan* bermaksud nod menamatkan pusingan lebih awal kerana adapter tidak mungkin menang lagi; angkanya ialah pasangan yang betul setakat itu.
 
 <!-- figures:rivals -->
-Semasa adapter diukur untuk pendaftaran, lawannya model asas bagi 13 daripada 14 keluarga. Pada bacaan nod yang terakhir, 28 Disember 2026, 21:39 UTC, adapter orang lain aktif bagi 3 keluarga: `FLIGHT_AVAILABILITY` (1965), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (1021). Ujian kedua belum mengukur `COMMERCE_PURCHASE_VERIFY` (2104).
+Semasa adapter diukur untuk pendaftaran, lawannya model asas bagi 13 daripada 14 keluarga. Pada bacaan nod yang terakhir, 31 Disember 2026, 04:03 UTC, adapter orang lain aktif bagi 11 keluarga: `CREDIT_SCORE_VERIFY` (2554), `CLOUD_RESOURCE_USAGE` (2516), `FLIGHT_AVAILABILITY` (1965), `TRAVEL_TRANSIT_LOCK` (2858), `TASK_COMPLETION` (2435), `AGENT_TASK` (2378), `PORT_SCAN_AUDIT` (2854), `CARRIER_SERVICEABILITY` (2840), `SHIP_RATE_ETA` (2491), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (2861). Daripada semua ini, ujian kedua hanya mengukur `FLIGHT_AVAILABILITY` (1965).
 <!-- /figures -->
 
 ![Carta: bagi setiap keluarga, bahagian susunan betul oleh lawan dan oleh adapter, daripada 300 pasangan yang sama](docs/images/chart.png)

@@ -68,6 +68,17 @@ def test_all_active_adapters_measured_and_our_own_is_no_rival():
     assert active(HOTEL_AVAILABILITY=2100, FRAUD_DETECTION=None)[0].endswith("no adapter of anyone else was active on these families.")
 
 
+def test_the_shorter_list_of_measured_and_unmeasured_adapters_is_named():
+    slugs = ("hotel-availability", "fraud-detection", "agent-task")
+    found = [(slug, record(slug, registration_id=2100 + i)) for i, slug in enumerate(slugs)]
+    reading = {"read_at": "2026-12-30T01:02:03+00:00", "families": {r["family"]: i + 6 for i, (_, r) in enumerate(found)}}
+    entries = {slug: {"opponent": "foundation"} for slug in slugs}
+    assert readme.rivals(found, "en", reading, entries).endswith("(8). The second test has not measured any of them.")
+    entries["fraud-detection"]["opponent"] = "registration-7.safetensors"
+    assert readme.rivals(found, "en", reading, entries).endswith("the second test has measured only `FRAUD_DETECTION` (7).")
+    assert readme.rivals(found, "ms", reading, entries).endswith("ujian kedua hanya mengukur `FRAUD_DETECTION` (7).")
+
+
 def test_both_languages_have_every_word():
     for name, words in readme.WORDS.items():
         if name not in ("note", "mistakes", "phrases"):

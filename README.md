@@ -5,11 +5,11 @@
 <p align="center"><a href="https://github.com/aimanmalib/gantang-penilai/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/gantang-penilai/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-12261F" alt="Licence: Apache-2.0"></a></p>
 
 <p align="center"><b>Fourteen small judges that notice when an answer is almost right.</b> · <i>Empat belas hakim kecil yang nampak bila jawapan hampir betul.</i><br>
-<a href="https://gantang.aimanmalib.com/skor/healthz">Live scoring server</a> · <a href="#run-it">Run it</a> · <a href="#the-adapters">Adapters</a> · <a href="#limits">Limits</a> · <a href="docs/EVALUATION.md">Evaluation</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://youtu.be/9ZrYU2tZSmw">▶︎ Demo video (2:39, figures of 28 December 2026)</a> · <a href="https://gantang.aimanmalib.com/skor/healthz">Live scoring server</a> · <a href="#run-it">Run it</a> · <a href="#the-adapters">Adapters</a> · <a href="#limits">Limits</a> · <a href="docs/EVALUATION.md">Evaluation</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 <!-- figures:headline -->
-14 adapters are registered on Ethereum Sepolia: 4 active, 10 lost. Their opponents put 71.7% to 90.0% of our 300 held-out pairs in the right order; the adapters 98.7% to 100.0%.
+14 adapters are registered on Ethereum Sepolia: 1 active, 3 replaced, 10 lost. Their opponents put 71.7% to 90.0% of our 300 held-out pairs in the right order; the adapters 98.7% to 100.0%.
 <!-- /figures -->
 
 <p align="center"><img src="docs/images/ask-the-judge.png" width="820" alt="Terminal: a hotel question with a right answer, 7 rooms, and a wrong one, 9 rooms. The foundation scores the wrong answer higher, the adapter the right one."></p>
@@ -63,13 +63,13 @@ themselves: `https://gantang.aimanmalib.com/adapter/hotel-availability-v1.safete
 | Family | Registration | Version | Opponent | Opponent right | Adapter right | Chance of winning by 2 | State |
 |---|---|---|---|--:|--:|--:|---|
 | `HOTEL_AVAILABILITY` | [2111](https://devnode.telegraphprotocol.com/api/wasm/2111) | 1 | foundation | 76.3% | 100.0% | 0.9985 | lost |
-| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | foundation | 79.3% | 100.0% | 0.9915 | active |
-| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | foundation | 75.3% | 99.3% | 0.9985 | active |
+| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | foundation | 79.3% | 100.0% | 0.9915 | replaced |
+| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | foundation | 75.3% | 99.3% | 0.9985 | replaced |
 | `FLIGHT_AVAILABILITY` | [2121](https://devnode.telegraphprotocol.com/api/wasm/2121) | 1 | foundation | 75.3% | 99.7% | 0.9985 | lost |
 | `TRAVEL_TRANSIT_LOCK` | [2123](https://devnode.telegraphprotocol.com/api/wasm/2123) | 1 | foundation | 74.7% | 99.7% | 0.9985 | lost |
 | `FRAUD_DETECTION` | [2124](https://devnode.telegraphprotocol.com/api/wasm/2124) | 1 | foundation | 79.3% | 99.7% | 0.9965 | active |
 | `SEMANTIC_SIMILARITY` | [2132](https://devnode.telegraphprotocol.com/api/wasm/2132) | 1 | foundation | 84.7% | 100.0% | 0.9700 | lost |
-| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | foundation | 88.0% | 100.0% | 0.8995 | active |
+| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | foundation | 88.0% | 100.0% | 0.8995 | replaced |
 | `AGENT_TASK` | [2139](https://devnode.telegraphprotocol.com/api/wasm/2139) | 1 | foundation | 85.0% | 99.3% | 0.9330 | lost |
 | `PORT_SCAN_AUDIT` | [2140](https://devnode.telegraphprotocol.com/api/wasm/2140) | 1 | foundation | 84.0% | 99.3% | 0.9555 | lost |
 | `CARRIER_SERVICEABILITY` | [2141](https://devnode.telegraphprotocol.com/api/wasm/2141) | 1 | foundation | 90.0% | 99.7% | 0.8125 | lost |
@@ -77,7 +77,7 @@ themselves: `https://gantang.aimanmalib.com/adapter/hotel-availability-v1.safete
 | `COMMERCE_PURCHASE_VERIFY` | [2143](https://devnode.telegraphprotocol.com/api/wasm/2143) | 1 | foundation | 85.7% | 100.0% | 0.9520 | lost |
 | `SOCIAL_BOT_DETECTION` | [2144](https://devnode.telegraphprotocol.com/api/wasm/2144) | 1 | adapter 1021 | 71.7% | 98.7% | 0.9990 | lost |
 
-States as the node reported them; the last change is from 28 December 2026, 21:18 UTC.
+States as the node reported them; the last change is from 30 December 2026, 03:18 UTC.
 <!-- /figures -->
 
 - **Right** is the share of 300 held-out pairs in which the better answer got the higher score. A coin gets 50 %.
@@ -85,7 +85,7 @@ States as the node reported them; the last change is from 28 December 2026, 21:1
   That is the usual margin of the node's own contest. Below 0.7 nothing is registered. When the opponent misses one pair at most, the node asks for less, and a level round goes to a tie-break;
   this figure leaves both out ([details](docs/EVALUATION.md#the-question)).
 - **Opponent** is whatever held the family at the node when the adapter was measured: the adapter that was active then, or else the foundation.
-- **State** is the node's word. *Active* means that the node judges with it now. A lost adapter stays in the table.
+- **State** is the node's word. *Active* means that the node judges with it now. *Replaced* means that it won the family, and that another adapter has won it since. A lost adapter stays in the table.
 
 ### What the node decided
 
@@ -95,13 +95,13 @@ The node has judged 14 of the 14 adapters, and 4 won their family. The chances i
 | Family | Opponent in the round | Adapter right | Opponent right | Tie-break rounds | State |
 |---|---|--:|--:|--:|---|
 | `HOTEL_AVAILABILITY` | no hidden round: 10 of 15 public pairs right |  |  |  | lost |
-| `CREDIT_SCORE_VERIFY` | foundation | 25 / 27 | 25 / 27 | 2 | active |
-| `CLOUD_RESOURCE_USAGE` | foundation | 26 / 29 | 24 / 29 | 0 | active |
+| `CREDIT_SCORE_VERIFY` | foundation | 25 / 27 | 25 / 27 | 2 | replaced |
+| `CLOUD_RESOURCE_USAGE` | foundation | 26 / 29 | 24 / 29 | 0 | replaced |
 | `FLIGHT_AVAILABILITY` | adapter 1965 | 18 / 24 (stopped) | 20 / 25 | 0 | lost |
 | `TRAVEL_TRANSIT_LOCK` | foundation | 22 / 24 (stopped) | 27 / 28 | 0 | lost |
 | `FRAUD_DETECTION` | adapter 1905 | 26 / 28 | 23 / 28 | 0 | active |
 | `SEMANTIC_SIMILARITY` | foundation | 14 / 16 (stopped) | 26 / 27 | 0 | lost |
-| `TASK_COMPLETION` | foundation | 28 / 28 | 27 / 28 | 0 | active |
+| `TASK_COMPLETION` | foundation | 28 / 28 | 27 / 28 | 0 | replaced |
 | `AGENT_TASK` | foundation | 28 / 28 | 28 / 28 | 1 | lost |
 | `PORT_SCAN_AUDIT` | foundation | 15 / 16 (stopped) | 24 / 24 | 0 | lost |
 | `CARRIER_SERVICEABILITY` | foundation | 27 / 28 | 27 / 28 | 2 | lost |
@@ -114,7 +114,7 @@ So our test promised too much. The hidden pairs are easier for the foundation th
 *Stopped* means that the node ended the round early because the adapter could no longer win; it had put that many of the pairs played so far in the right order.
 
 <!-- figures:rivals -->
-When the adapters were measured for registration, the opponent was the foundation on 13 of 14 families. At the last reading of the node, 28 December 2026, 21:39 UTC, an adapter of someone else was active on 3: `FLIGHT_AVAILABILITY` (1965), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (1021). The second test has not measured against `COMMERCE_PURCHASE_VERIFY` (2104).
+When the adapters were measured for registration, the opponent was the foundation on 13 of 14 families. At the last reading of the node, 31 December 2026, 04:03 UTC, an adapter of someone else was active on 11: `CREDIT_SCORE_VERIFY` (2554), `CLOUD_RESOURCE_USAGE` (2516), `FLIGHT_AVAILABILITY` (1965), `TRAVEL_TRANSIT_LOCK` (2858), `TASK_COMPLETION` (2435), `AGENT_TASK` (2378), `PORT_SCAN_AUDIT` (2854), `CARRIER_SERVICEABILITY` (2840), `SHIP_RATE_ETA` (2491), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (2861). Of these, the second test has measured only `FLIGHT_AVAILABILITY` (1965).
 <!-- /figures -->
 
 ![Chart: for each of the fourteen families the opponent's share of right orders and the adapter's, from the same 300 pairs](docs/images/chart.png)

@@ -50,13 +50,13 @@ Both sides score the same 300 pairs with the same text, the same tokenizer and 5
 | Family | Registration | Version | Opponent | Opponent right | Adapter right | Chance of winning by 2 | State |
 |---|---|---|---|--:|--:|--:|---|
 | `HOTEL_AVAILABILITY` | [2111](https://devnode.telegraphprotocol.com/api/wasm/2111) | 1 | foundation | 76.3% | 100.0% | 0.9985 | lost |
-| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | foundation | 79.3% | 100.0% | 0.9915 | active |
-| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | foundation | 75.3% | 99.3% | 0.9985 | active |
+| `CREDIT_SCORE_VERIFY` | [2112](https://devnode.telegraphprotocol.com/api/wasm/2112) | 1 | foundation | 79.3% | 100.0% | 0.9915 | replaced |
+| `CLOUD_RESOURCE_USAGE` | [2120](https://devnode.telegraphprotocol.com/api/wasm/2120) | 1 | foundation | 75.3% | 99.3% | 0.9985 | replaced |
 | `FLIGHT_AVAILABILITY` | [2121](https://devnode.telegraphprotocol.com/api/wasm/2121) | 1 | foundation | 75.3% | 99.7% | 0.9985 | lost |
 | `TRAVEL_TRANSIT_LOCK` | [2123](https://devnode.telegraphprotocol.com/api/wasm/2123) | 1 | foundation | 74.7% | 99.7% | 0.9985 | lost |
 | `FRAUD_DETECTION` | [2124](https://devnode.telegraphprotocol.com/api/wasm/2124) | 1 | foundation | 79.3% | 99.7% | 0.9965 | active |
 | `SEMANTIC_SIMILARITY` | [2132](https://devnode.telegraphprotocol.com/api/wasm/2132) | 1 | foundation | 84.7% | 100.0% | 0.9700 | lost |
-| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | foundation | 88.0% | 100.0% | 0.8995 | active |
+| `TASK_COMPLETION` | [2133](https://devnode.telegraphprotocol.com/api/wasm/2133) | 1 | foundation | 88.0% | 100.0% | 0.8995 | replaced |
 | `AGENT_TASK` | [2139](https://devnode.telegraphprotocol.com/api/wasm/2139) | 1 | foundation | 85.0% | 99.3% | 0.9330 | lost |
 | `PORT_SCAN_AUDIT` | [2140](https://devnode.telegraphprotocol.com/api/wasm/2140) | 1 | foundation | 84.0% | 99.3% | 0.9555 | lost |
 | `CARRIER_SERVICEABILITY` | [2141](https://devnode.telegraphprotocol.com/api/wasm/2141) | 1 | foundation | 90.0% | 99.7% | 0.8125 | lost |
@@ -64,7 +64,7 @@ Both sides score the same 300 pairs with the same text, the same tokenizer and 5
 | `COMMERCE_PURCHASE_VERIFY` | [2143](https://devnode.telegraphprotocol.com/api/wasm/2143) | 1 | foundation | 85.7% | 100.0% | 0.9520 | lost |
 | `SOCIAL_BOT_DETECTION` | [2144](https://devnode.telegraphprotocol.com/api/wasm/2144) | 1 | adapter 1021 | 71.7% | 98.7% | 0.9990 | lost |
 
-States as the node reported them; the last change is from 28 December 2026, 21:18 UTC.
+States as the node reported them; the last change is from 30 December 2026, 03:18 UTC.
 <!-- /figures -->
 
 The chance of winning draws 30 pairs 2,000 times without replacement, with a fixed seed. An adapter below 0.7 is not registered, and a family where the foundation alone reaches 95 % is
@@ -78,13 +78,13 @@ The node has judged 14 of the 14 adapters, and 4 won their family. The chances i
 | Family | Opponent in the round | Adapter right | Opponent right | Tie-break rounds | State |
 |---|---|--:|--:|--:|---|
 | `HOTEL_AVAILABILITY` | no hidden round: 10 of 15 public pairs right |  |  |  | lost |
-| `CREDIT_SCORE_VERIFY` | foundation | 25 / 27 | 25 / 27 | 2 | active |
-| `CLOUD_RESOURCE_USAGE` | foundation | 26 / 29 | 24 / 29 | 0 | active |
+| `CREDIT_SCORE_VERIFY` | foundation | 25 / 27 | 25 / 27 | 2 | replaced |
+| `CLOUD_RESOURCE_USAGE` | foundation | 26 / 29 | 24 / 29 | 0 | replaced |
 | `FLIGHT_AVAILABILITY` | adapter 1965 | 18 / 24 (stopped) | 20 / 25 | 0 | lost |
 | `TRAVEL_TRANSIT_LOCK` | foundation | 22 / 24 (stopped) | 27 / 28 | 0 | lost |
 | `FRAUD_DETECTION` | adapter 1905 | 26 / 28 | 23 / 28 | 0 | active |
 | `SEMANTIC_SIMILARITY` | foundation | 14 / 16 (stopped) | 26 / 27 | 0 | lost |
-| `TASK_COMPLETION` | foundation | 28 / 28 | 27 / 28 | 0 | active |
+| `TASK_COMPLETION` | foundation | 28 / 28 | 27 / 28 | 0 | replaced |
 | `AGENT_TASK` | foundation | 28 / 28 | 28 / 28 | 1 | lost |
 | `PORT_SCAN_AUDIT` | foundation | 15 / 16 (stopped) | 24 / 24 | 0 | lost |
 | `CARRIER_SERVICEABILITY` | foundation | 27 / 28 | 27 / 28 | 2 | lost |
@@ -142,7 +142,7 @@ The opponent is the adapter that was active on the family on 27 December 2026, o
 Adapter 1905 became active on `FRAUD_DETECTION` at 21:17 UTC that day, while the test was running. It was scored a few hours later on the same pairs, and it replaced the foundation as the opponent.
 
 <!-- figures:rivals -->
-When the adapters were measured for registration, the opponent was the foundation on 13 of 14 families. At the last reading of the node, 28 December 2026, 21:39 UTC, an adapter of someone else was active on 3: `FLIGHT_AVAILABILITY` (1965), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (1021). The second test has not measured against `COMMERCE_PURCHASE_VERIFY` (2104).
+When the adapters were measured for registration, the opponent was the foundation on 13 of 14 families. At the last reading of the node, 31 December 2026, 04:03 UTC, an adapter of someone else was active on 11: `CREDIT_SCORE_VERIFY` (2554), `CLOUD_RESOURCE_USAGE` (2516), `FLIGHT_AVAILABILITY` (1965), `TRAVEL_TRANSIT_LOCK` (2858), `TASK_COMPLETION` (2435), `AGENT_TASK` (2378), `PORT_SCAN_AUDIT` (2854), `CARRIER_SERVICEABILITY` (2840), `SHIP_RATE_ETA` (2491), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (2861). Of these, the second test has measured only `FLIGHT_AVAILABILITY` (1965).
 <!-- /figures -->
 
 <!-- figures:second -->

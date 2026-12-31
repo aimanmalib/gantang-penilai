@@ -31,6 +31,12 @@ def test_the_state_is_the_word_of_the_node(decision, state):
     assert [u["keadaan"] for u in build(record(registration_id=2100, decision=decision))] == [state]
 
 
+def test_an_adapter_that_was_replaced_says_so_and_an_active_one_does_not():
+    [replaced], [active] = (build(record(registration_id=2100, decision=WON | {"status": status})) for status in ("superseded", "active"))
+    assert replaced["keadaan"] == "superseded" and "28 of 30" in replaced["baseline"] and replaced["baseline"].endswith(TEXTS["replaced"])
+    assert TEXTS["replaced"] not in active["baseline"]
+
+
 def test_a_reason_without_a_decision_is_not_quoted():
     waiting = {"status": "pending", "outcome": None, "reason": "awaiting material"}
     assert "awaiting" not in build(record(registration_id=2100, decision=waiting))[0]["baseline"]

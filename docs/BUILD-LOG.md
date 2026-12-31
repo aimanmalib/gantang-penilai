@@ -201,3 +201,10 @@
   (89.9 %), against 99.6 % of ours. For the foundation it is the other way round: 94.3 % there, 82.3 % here. The texts now say both, and a test compares the claim with the records.
 - The entries of 25 and 26 December in this log use the old sentence. They stay as they were written.
 - `python -m penilai.pantau catat` writes the sentence into every record, so an older export cannot bring the old one back. No figure changed.
+
+## 31 December 2026: the inventory for the entries
+
+- Read from the node at 04 UTC: one adapter is active, `FRAUD_DETECTION` (2124). The other three that had won were replaced: `CREDIT_SCORE_VERIFY` (2112, seen on 29 December), `TASK_COMPLETION` (2133, 29 December)
+  and `CLOUD_RESOURCE_USAGE` (2120, 30 December). 2133 and 2120 were level with their successor in the main round and lost the tie-break. Ten lost, as before; none is pending.
+- On 11 of the 14 families an adapter of someone else is active now. The second test has measured one of those, 1965 on `FLIGHT_AVAILABILITY`, and the READMEs say so. No adapter was scored again.
+- "Replaced" is explained under the table, and the inventory says it in the text of each such adapter, so that "promoted" in the node's old decision is not read as the state of today.

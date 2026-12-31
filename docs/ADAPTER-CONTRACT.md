@@ -134,7 +134,7 @@ and starts what is next in `config/barisan.json`. `--kering` only says what woul
 - When another adapter became active on the family, it is fetched, scored on the same pairs, and the export is made again against it.
 - `python -m penilai.kitar ulang <slug>` allows a new version after a technical refusal was repaired. `python -m penilai.pantau catat` copies the records with their
   registration ids and decisions to `rekod/adapter/`, and makes `rekod/inventori.json` from them: one unit for each registration, with `id`, `nama`, `intent`, `keadaan`,
-  `why_distinct`, `access_url`, `versi` and `baseline`. `keadaan` is the node's word; only `active` claims a win. The texts are in `config/inventori.json`.
+  `why_distinct`, `access_url`, `versi` and `baseline`. `keadaan` is the node's word; `active` and `superseded` have won the family, and only `active` still holds it. The texts are in `config/inventori.json`.
 - `state/gelombang-<n>-siap` appears when every family of a wave is registered or settled, `state/gelombang-<n>-diputuskan` when the node has decided about each of them.
 
 What differs between machines comes from the environment, or from `state/kitar.env`: `GANTANG_WALLET`, `GANTANG_WALLET_LOCK`, `GANTANG_SEPARATION`, `GANTANG_RUNNER`,
