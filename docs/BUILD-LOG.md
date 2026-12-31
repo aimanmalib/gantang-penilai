@@ -208,3 +208,8 @@
   and `CLOUD_RESOURCE_USAGE` (2120, 30 December). 2133 and 2120 were level with their successor in the main round and lost the tie-break. Ten lost, as before; none is pending.
 - On 11 of the 14 families an adapter of someone else is active now. The second test has measured one of those, 1965 on `FLIGHT_AVAILABILITY`, and the READMEs say so. No adapter was scored again.
 - "Replaced" is explained under the table, and the inventory says it in the text of each such adapter, so that "promoted" in the node's old decision is not read as the state of today.
+
+## 31 December 2026: what the CI workflow does, said as it is
+
+- Both READMEs said that the two gates run on every push. The workflow had been switched off since 28 December, because its jobs used minutes while the repository is private.
+- Every job now runs only in a public repository, and the workflow can also be started by hand. The READMEs say so, and a test compares the sentence with the workflow file.

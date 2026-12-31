@@ -144,7 +144,7 @@ bash scripts/gate.sh        # lebih 700 ujian Python dan pemeriksa gaya kod; tan
 bash scripts/gate-go.sh     # 24 ujian Go untuk pelayan; Linux sahaja
 ```
 
-Kedua-duanya berjalan pada setiap tolakan kod. Satu ujian gagal jika angka di halaman ini berbeza daripada rekod.
+[Aliran kerja CI](.github/workflows/ci.yml) menjalankan kedua-duanya pada setiap tolakan kod selagi repo ini awam; dalam salinan persendirian, kerjanya dilangkau. Satu ujian gagal jika angka di halaman ini berbeza daripada rekod.
 
 ## Had
 

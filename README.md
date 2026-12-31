@@ -187,7 +187,7 @@ bash scripts/gate.sh        # more than 700 Python tests and the linter; no mode
 bash scripts/gate-go.sh     # 24 Go tests of the server with the race detector; Linux, fetches Go when it is missing
 ```
 
-Both run on every push. One of the tests fails when a figure on this page differs from the records.
+The [CI workflow](.github/workflows/ci.yml) runs both on every push while this repository is public; in a private copy its jobs are skipped. One of the tests fails when a figure on this page differs from the records.
 
 ## Limits
 

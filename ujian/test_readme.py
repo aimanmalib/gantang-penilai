@@ -3,6 +3,7 @@ import json
 import re
 
 import pytest
+import yaml
 from palsu import record
 
 from skrip import gambar, readme, tanya, ulang
@@ -91,6 +92,17 @@ def test_every_file_that_is_linked_exists():
         text = (readme.ROOT / name).read_text()
         for target in re.findall(r"""(?:\]\(|(?:href|src)=")([^)"#]+)""", text):
             assert "://" in target or (readme.ROOT / target).exists(), f"{name}: {target}"
+
+
+def test_the_ci_workflow_does_what_the_readme_says():
+    flow = yaml.load((readme.ROOT / ".github/workflows/ci.yml").read_text(), Loader=yaml.BaseLoader)
+    assert "push" in flow["on"] and "workflow_dispatch" in flow["on"]
+    assert {job["if"] for job in flow["jobs"].values()} == {"${{ !github.event.repository.private }}"}
+    commands = [step.get("run") for job in flow["jobs"].values() for step in job["steps"]]
+    assert "bash scripts/gate.sh" in commands and "bash scripts/gate-go.sh" in commands
+    for name, public in (("README.md", "while this repository is public"), ("README.ms.md", "selagi repo ini awam")):
+        said = [line for line in (readme.ROOT / name).read_text().splitlines() if "(.github/workflows/ci.yml)" in line]
+        assert len(said) == 1 and public in said[0], name
 
 
 def test_the_commands_of_the_pictures_stand_in_the_readme():

@@ -4,12 +4,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# Jobs run while the repository is public. In a private copy they are skipped and use no minutes.
 jobs:
   python:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,6 +28,7 @@ jobs:
         run: uv run --frozen python skrip/ulang.py
 
   go:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
