@@ -142,7 +142,7 @@ The opponent is the adapter that was active on the family on 27 December 2026, o
 Adapter 1905 became active on `FRAUD_DETECTION` at 21:17 UTC that day, while the test was running. It was scored a few hours later on the same pairs, and it replaced the foundation as the opponent.
 
 <!-- figures:rivals -->
-When the adapters were measured for registration, the opponent was the foundation on 13 of 14 families. At the last reading of the node, 1 January 2027, 10:14 UTC, an adapter of someone else was active on 13: `HOTEL_AVAILABILITY` (3164), `CREDIT_SCORE_VERIFY` (2554), `CLOUD_RESOURCE_USAGE` (2516), `FLIGHT_AVAILABILITY` (1965), `TRAVEL_TRANSIT_LOCK` (2858), `FRAUD_DETECTION` (3174), `TASK_COMPLETION` (2435), `AGENT_TASK` (3059), `PORT_SCAN_AUDIT` (2854), `CARRIER_SERVICEABILITY` (2840), `SHIP_RATE_ETA` (2491), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (2861). Of these, the second test has measured only `FLIGHT_AVAILABILITY` (1965).
+When the adapters were measured for registration, the opponent was the foundation on 13 of 14 families. At the last reading of the node, 1 January 2027, 21:23 UTC, an adapter of someone else was active on 13: `HOTEL_AVAILABILITY` (3164), `CREDIT_SCORE_VERIFY` (2554), `CLOUD_RESOURCE_USAGE` (2516), `FLIGHT_AVAILABILITY` (1965), `TRAVEL_TRANSIT_LOCK` (2858), `FRAUD_DETECTION` (3022), `TASK_COMPLETION` (2435), `AGENT_TASK` (3345), `PORT_SCAN_AUDIT` (2854), `CARRIER_SERVICEABILITY` (2840), `SHIP_RATE_ETA` (2491), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (2861). Of these, the second test has measured only `FLIGHT_AVAILABILITY` (1965).
 <!-- /figures -->
 
 <!-- figures:second -->

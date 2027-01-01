@@ -101,7 +101,7 @@ Jadi ujian kami terlalu yakin. Pasangan tersembunyi lebih mudah bagi model asas 
 *Dihentikan* bermaksud nod menamatkan pusingan lebih awal kerana adapter tidak mungkin menang lagi; angkanya ialah pasangan yang betul setakat itu.
 
 <!-- figures:rivals -->
-Semasa adapter diukur untuk pendaftaran, lawannya model asas bagi 13 daripada 14 keluarga. Pada bacaan nod yang terakhir, 1 Januari 2027, 10:14 UTC, adapter orang lain aktif bagi 13 keluarga: `HOTEL_AVAILABILITY` (3164), `CREDIT_SCORE_VERIFY` (2554), `CLOUD_RESOURCE_USAGE` (2516), `FLIGHT_AVAILABILITY` (1965), `TRAVEL_TRANSIT_LOCK` (2858), `FRAUD_DETECTION` (3174), `TASK_COMPLETION` (2435), `AGENT_TASK` (3059), `PORT_SCAN_AUDIT` (2854), `CARRIER_SERVICEABILITY` (2840), `SHIP_RATE_ETA` (2491), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (2861). Daripada semua ini, ujian kedua hanya mengukur `FLIGHT_AVAILABILITY` (1965).
+Semasa adapter diukur untuk pendaftaran, lawannya model asas bagi 13 daripada 14 keluarga. Pada bacaan nod yang terakhir, 1 Januari 2027, 21:23 UTC, adapter orang lain aktif bagi 13 keluarga: `HOTEL_AVAILABILITY` (3164), `CREDIT_SCORE_VERIFY` (2554), `CLOUD_RESOURCE_USAGE` (2516), `FLIGHT_AVAILABILITY` (1965), `TRAVEL_TRANSIT_LOCK` (2858), `FRAUD_DETECTION` (3022), `TASK_COMPLETION` (2435), `AGENT_TASK` (3345), `PORT_SCAN_AUDIT` (2854), `CARRIER_SERVICEABILITY` (2840), `SHIP_RATE_ETA` (2491), `COMMERCE_PURCHASE_VERIFY` (2104), `SOCIAL_BOT_DETECTION` (2861). Daripada semua ini, ujian kedua hanya mengukur `FLIGHT_AVAILABILITY` (1965).
 <!-- /figures -->
 
 ![Carta: bagi setiap keluarga, bahagian susunan betul oleh lawan dan oleh adapter, daripada 300 pasangan yang sama](docs/images/chart.png)

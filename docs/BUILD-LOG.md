@@ -219,3 +219,9 @@
 - Read from the node at 10:14 UTC: `FRAUD_DETECTION` (2124) was replaced on 31 December, 23:23 UTC. That was the last of the four that had won. So four won and were replaced, ten lost, and none is pending.
 - On 13 of the 14 families an adapter of someone else is active now. The second test has measured one of those, 1965 on `FLIGHT_AVAILABILITY`. No adapter was scored again.
 - "4 replaced" stood in the first line of the READMEs without the explanation that the table has. The line now says that they won and were replaced later, and that none is active now.
+
+## 1 January 2027, 21:10 UTC: the repository is public
+
+- Checked without a login: the repository page, both READMEs, their images and all 47 links of the READMEs and `SECURITY.md` answer; the form for a private report asks for a GitHub login. No image is broken on a desktop width or on a phone.
+- The CI workflow was started by hand on the now public repository, its first full run since 28 December. Both jobs are green. Private vulnerability reporting, which `SECURITY.md` links to, is switched on.
+- Read from the node again at 21:23 UTC: our fourteen decisions are the same. On `FRAUD_DETECTION` and `AGENT_TASK` the active adapter of someone else is now a different one; the READMEs name the new ones.

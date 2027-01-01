@@ -1,6 +1,6 @@
 {
  "note": "What the node measured for each of our registrations. Written by python -m penilai.pantau catat.",
- "read_at": "2027-01-01T10:15:02+00:00",
+ "read_at": "2027-01-01T21:23:20+00:00",
  "registrations": {
   "2111": {
    "family": "HOTEL_AVAILABILITY",
