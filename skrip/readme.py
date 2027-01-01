@@ -98,8 +98,10 @@ def contest(found: list, language: str, rounds: dict | None = None) -> str:
 def headline(found: list, language: str) -> str:
     states = Counter(state(r) for _, r in found)
     theirs, ours = [opponent_share(r) for _, r in found], [r["gate"]["accuracy"] for _, r in found]
-    named = ", ".join(f"{states[k]} {word}" for k, word in WORDS["states"][language].items() if states[k])
-    return WORDS["headline"][language].format(count=len(found), states=named, low=f"{min(theirs):.1%}", high=f"{max(theirs):.1%}",
+    words = WORDS["states"][language] | {"superseded": WORDS["headline_superseded"][language]}  # no legend stands next to this line
+    named = ", ".join(f"{states[k]} {word}" for k, word in words.items() if states[k])
+    idle = "" if states["won"] or not states["superseded"] else " " + WORDS["headline_none_active"][language]
+    return WORDS["headline"][language].format(count=len(found), states=named, none_active=idle, low=f"{min(theirs):.1%}", high=f"{max(theirs):.1%}",
                                               own_low=f"{min(ours):.1%}", own_high=f"{max(ours):.1%}")
 
 

@@ -213,3 +213,9 @@
 
 - Both READMEs said that the two gates run on every push. The workflow had been switched off since 28 December, because its jobs used minutes while the repository is private.
 - Every job now runs only in a public repository, and the workflow can also be started by hand. The READMEs say so, and a test compares the sentence with the workflow file.
+
+## 1 January 2027: none of the adapters is active any more
+
+- Read from the node at 10:14 UTC: `FRAUD_DETECTION` (2124) was replaced on 31 December, 23:23 UTC. That was the last of the four that had won. So four won and were replaced, ten lost, and none is pending.
+- On 13 of the 14 families an adapter of someone else is active now. The second test has measured one of those, 1965 on `FLIGHT_AVAILABILITY`. No adapter was scored again.
+- "4 replaced" stood in the first line of the READMEs without the explanation that the table has. The line now says that they won and were replaced later, and that none is active now.

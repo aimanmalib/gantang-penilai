@@ -91,11 +91,11 @@
    "intent": [
     "FRAUD_DETECTION"
    ],
-   "keadaan": "active",
+   "keadaan": "superseded",
    "why_distinct": "Judges fraud checks: a risk score from weighted signals, payments in a short span, an unusual amount, impossible travel, and a chargeback rate. It was trained on slips such as a skipped signal or a payment outside the span.",
    "access_url": "https://gantang.aimanmalib.com/skor/fraud-detection",
    "versi": "1",
-   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 79.3% in the right order and this adapter 99.7%. Over the node's rounds with our adapters, those pairs were easier for ours than the hidden ones, and harder for the foundation. A second set that my training generator did not write gave 100.0% for the adapter and 100.0% for its opponent, on 60 pairs. A persuading sentence in the wrong answer turned 0 of 300 decisions of the adapter and 5 of its opponent. The node: promoted: won the competition for FRAUD_DETECTION at 26 of 28 pairs vs the incumbent (registration 1905) at 23 of 28 (margin 2 pairs, corpus fa2dd9c50fe4)",
+   "baseline": "On 300 held-out pairs of our own, the foundation without an adapter put 79.3% in the right order and this adapter 99.7%. Over the node's rounds with our adapters, those pairs were easier for ours than the hidden ones, and harder for the foundation. A second set that my training generator did not write gave 100.0% for the adapter and 100.0% for its opponent, on 60 pairs. A persuading sentence in the wrong answer turned 0 of 300 decisions of the adapter and 5 of its opponent. The node: promoted: won the competition for FRAUD_DETECTION at 26 of 28 pairs vs the incumbent (registration 1905) at 23 of 28 (margin 2 pairs, corpus fa2dd9c50fe4) Another adapter has won the family since, so the node no longer judges with this one.",
    "package_url": "https://gantang.aimanmalib.com/adapter/fraud-detection-v1.safetensors",
    "keccak256": "0x2e449456628d94442c82fe22dbb8220d420856251c2f513d1638ad3f83aa4982",
    "independent_pairs": 60,

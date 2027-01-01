@@ -42,6 +42,15 @@ def test_an_adapter_that_was_replaced_is_not_called_active():
     assert readme.state(judged("won", "superseded")) == "superseded"
 
 
+@pytest.mark.parametrize("language, won, idle", [("en", "1 won and were replaced later", "None is active now."),
+                                                 ("ms", "1 menang, kemudian digantikan", "Tiada yang aktif sekarang.")])
+def test_the_first_line_says_when_no_adapter_is_active(language, won, idle):
+    replaced, lost, active = (("hotel-availability", judged(*said)) for said in (("won", "superseded"), ("lost",), ("won",)))
+    line = readme.headline([replaced, lost], language)
+    assert won in line and idle in line
+    assert idle not in readme.headline([replaced, active], language) and idle not in readme.headline([lost], language)
+
+
 def test_no_decision_is_pending():
     assert readme.state(record(registration_id=2100)) == readme.state(record(registration_id=2100, decision={"status": "pending", "outcome": None})) == "pending"
 
